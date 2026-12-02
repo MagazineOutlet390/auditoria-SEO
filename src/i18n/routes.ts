@@ -10,6 +10,7 @@ export const ROUTES_BY_LANG: Record<Language, RouteMapping> = {
     blog: '/blog',
     blogPost: '/blog/:slug',
     usaAgency: '/agencia-seo-eua',
+    gscRegex: '/regex-google-search-console',
   },
   es: {
     home: '/es',
@@ -20,6 +21,7 @@ export const ROUTES_BY_LANG: Record<Language, RouteMapping> = {
     blog: '/es/blog',
     blogPost: '/es/blog/:slug',
     usaAgency: '/es/agencia-seo-estados-unidos',
+    gscRegex: '/es/regex-google-search-console',
   },
   en: {
     home: '/en',
@@ -30,6 +32,7 @@ export const ROUTES_BY_LANG: Record<Language, RouteMapping> = {
     blog: '/en/blog',
     blogPost: '/en/blog/:slug',
     usaAgency: '/en/seo-agency-usa',
+    gscRegex: '/en/google-search-console-regex',
   },
 };
 
@@ -71,6 +74,9 @@ function isKnownRoutePathname(pathname: string): boolean {
     clean === '/blog' ||
     clean === '/es/blog' ||
     clean === '/en/blog' ||
+    clean === '/regex-google-search-console' ||
+    clean === '/es/regex-google-search-console' ||
+    clean === '/en/google-search-console-regex' ||
     /^\/blog\/[^/]+$/.test(clean) ||
     /^\/es\/blog\/[^/]+$/.test(clean) ||
     /^\/en\/blog\/[^/]+$/.test(clean)
@@ -126,6 +132,14 @@ export function getRouteKeyFromPathname(pathname: string): keyof RouteMapping {
     clean === '/en/seo-agency-usa'
   ) {
     return 'usaAgency';
+  }
+
+  if (
+    clean === '/regex-google-search-console' ||
+    clean === '/es/regex-google-search-console' ||
+    clean === '/en/google-search-console-regex'
+  ) {
+    return 'gscRegex';
   }
 
   if (clean === '/blog' || clean === '/es/blog' || clean === '/en/blog') {

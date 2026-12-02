@@ -5,6 +5,7 @@ import { JSDOM } from 'jsdom';
 import { getArticlesByLanguage } from '../src/lib/blogArticles';
 import { TRANSLATIONS } from '../src/i18n/translations';
 import { USA_AGENCY_DATA } from '../src/i18n/usaAgencyData';
+import { GSC_REGEX_CONTENT_BY_LANG } from '../src/i18n/gscRegex';
 import { ROUTES_BY_LANG, getHreflangs } from '../src/i18n/routes';
 import { Language } from '../src/i18n/types';
 import { initSsrRegistry, renderPageHtml } from '../src/entry-server';
@@ -15,6 +16,7 @@ import {
   buildModernizationJsonLd,
   buildBlogListJsonLd,
   buildUsaAgencyJsonLd,
+  buildGscRegexJsonLd,
 } from '../src/lib/seoSchemas';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -30,6 +32,7 @@ type PrerenderPageType =
   | 'googleAds'
   | 'modernization'
   | 'usaAgency'
+  | 'gscRegex'
   | 'blog'
   | 'blogPost'
   | 'notFound';
@@ -70,6 +73,8 @@ function buildPageJsonLd(
       return buildModernizationJsonLd(p.lang, canonicalUrl);
     case 'usaAgency':
       return buildUsaAgencyJsonLd(p.lang, canonicalUrl);
+    case 'gscRegex':
+      return buildGscRegexJsonLd(p.lang, canonicalUrl);
     case 'blog':
       return buildBlogListJsonLd(p.lang, canonicalUrl);
     case 'blogPost': {
@@ -236,6 +241,27 @@ async function prerenderAllPages() {
       ogImageAlt: usaData.meta.ogImageAlt,
       ogType: 'website',
       hreflangs: getHreflangs(routes.usaAgency),
+    });
+
+    // GSC Regex Pillar + Tool Page (PT / ES / EN)
+    const regexData = GSC_REGEX_CONTENT_BY_LANG[lang];
+    pages.push({
+      relPath: routes.gscRegex,
+      pageType: 'gscRegex',
+      lang,
+      htmlLang: regexData.htmlLang,
+      ogLocale: regexData.ogLocale,
+      ogLocaleAlternates: regexData.ogLocaleAlternates,
+      title: regexData.meta.title,
+      description: regexData.meta.description,
+      ogTitle: regexData.meta.ogTitle,
+      ogDescription: regexData.meta.ogDescription,
+      ogImage: `${DOMAIN}/images/tools/og-regex-gsc.png`,
+      ogImageAlt: regexData.meta.ogImageAlt,
+      ogType: 'article',
+      publishedAt: regexData.meta.publishedAt,
+      updatedAt: regexData.meta.updatedAt,
+      hreflangs: getHreflangs(routes.gscRegex),
     });
   }
 

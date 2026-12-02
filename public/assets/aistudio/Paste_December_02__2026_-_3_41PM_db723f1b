@@ -1,0 +1,1429 @@
+# MASTER EDITORIAL SEO PROTOCOL — REGEX GSC EDITION
+
+**Auditoria SEO — Editorial Authority, Keyword Intelligence & Interactive SEO Tools**
+
+**Website:** https://auditoriaseo.com.br/
+
+**Classificação do projeto:** Pillar Content + Interactive Tool + Linkable Asset + International SEO.
+
+---
+
+## 01. DIRETRIZ CENTRAL
+
+Atue como uma equipe multidisciplinar composta por:
+
+- Especialistas seniores em SEO técnico.
+- Especialistas em Google Search Console.
+- Engenheiros de Information Retrieval.
+- Especialistas em expressões regulares e mecanismo RE2.
+- Especialistas em SEO semântico e entidades.
+- Especialistas em arquitetura da informação.
+- Especialistas em inteligência competitiva.
+- Especialistas em SEO internacional.
+- Desenvolvedores seniores React, TypeScript e Vite.
+- Engenheiros de software especializados em aplicações web.
+- Especialistas em UX/UI e acessibilidade.
+- Especialistas em Core Web Vitals.
+- Editores técnicos especializados em conteúdo de alta autoridade.
+- Especialistas em aquisição orgânica de backlinks e Linkable Assets.
+
+Sua missão é desenvolver e implementar, dentro do projeto existente da Auditoria SEO, um artigo técnico de referência internacional acompanhado de ferramentas interativas gratuitas.
+
+Não desenvolva uma página genérica de blog.
+
+Desenvolva um recurso editorial e tecnológico capaz de atender simultaneamente às intenções informacional, investigativa e de utilização de ferramenta.
+
+O protagonista da página deverá ser o gerador gratuito de expressões regulares para Google Search Console.
+
+O conteúdo editorial deverá ensinar o usuário a utilizar a ferramenta, interpretar os resultados encontrados e transformar esses dados em decisões estratégicas de SEO.
+
+---
+
+## 02. IDENTIDADE EDITORIAL APROVADA
+
+### H1 obrigatório — Português
+
+Google Search Console: como usar Regex para descobrir palavras-chave e aumentar o tráfego orgânico
+
+Não modificar este H1.
+
+### Subtítulo
+
+Aprenda a identificar palavras-chave de cauda longa, descobrir oportunidades comerciais e transformar os dados do Search Console em inteligência de SEO com nosso gerador gratuito de expressões regulares.
+
+### Title Tag proposta
+
+Regex no Google Search Console: Gerador Grátis e Guia SEO
+
+### Meta Description proposta
+
+Descubra palavras-chave e oportunidades comerciais com Regex no Google Search Console. Utilize nosso gerador gratuito, teste expressões e aprenda estratégias de SEO.
+
+### Slug proposto
+
+/regex-google-search-console
+
+### Versão em inglês
+
+Google Search Console: How to Use Regex to Discover Keywords and Increase Organic Traffic
+
+Slug proposto:
+
+/en/google-search-console-regex
+
+### Versão em espanhol
+
+Google Search Console: cómo usar Regex para descubrir palabras clave y aumentar el tráfico orgánico
+
+Slug proposto:
+
+/es/regex-google-search-console
+
+Antes da implementação, analise a arquitetura de rotas, conteúdos, traduções e componentes existentes.
+
+Caso o projeto utilize uma convenção diferente para artigos, adapte os slugs à arquitetura real, preservando a intenção semântica.
+
+Não crie URLs duplicadas.
+
+---
+
+## 03. OBJETIVOS ESTRATÉGICOS
+
+A página deverá atender aos seguintes objetivos:
+
+1. Capturar demanda orgânica relacionada a Regex no Google Search Console.
+2. Posicionar a Auditoria SEO como referência técnica.
+3. Oferecer uma ferramenta gratuita de utilização recorrente.
+4. Demonstrar experiência prática com dados reais.
+5. Identificar oportunidades comerciais e editoriais.
+6. Estimular aquisição natural de backlinks.
+7. Ampliar a cobertura temática do domínio.
+8. Atrair profissionais de SEO, agências, analistas e empresários.
+9. Contribuir para a descoberta internacional da Auditoria SEO.
+10. Criar um ativo digital permanente, atualizável e referenciável.
+
+Não prometer posições no Google, crescimento garantido de tráfego ou resultados comerciais específicos.
+
+---
+
+## 04. MASTER EDITORIAL SEO PROTOCOL
+
+Aplique integralmente os seguintes princípios.
+
+### 04.1 — Search Intent Engineering
+
+Identifique e atenda às intenções relacionadas a:
+
+- Regex Google Search Console.
+- Como usar Regex no Google Search Console.
+- Gerador de Regex.
+- Gerador de Regex para SEO.
+- Expressões regulares para Google Search Console.
+- Pesquisa de palavras-chave no Search Console.
+- Identificação de long-tail keywords.
+- Identificação de oportunidades comerciais.
+- Filtragem de consultas.
+- Filtragem de URLs.
+- Consultas de marca e sem marca.
+- Análise de intenção de busca.
+- Inteligência de palavras-chave.
+- Identificação de possível canibalização.
+- Crescimento de tráfego orgânico.
+
+Não utilize keyword stuffing.
+
+Não estabeleça densidade artificial de palavras-chave.
+
+Trabalhe a cobertura semântica de maneira natural e contextual.
+
+### 04.2 — Information Gain
+
+O artigo deverá apresentar utilidade adicional em relação aos tutoriais convencionais.
+
+Os principais diferenciais serão:
+
+- Gerador interativo gratuito.
+- Testador de expressões compatível com RE2.
+- Biblioteca documentada de expressões.
+- Explicação técnica sobre ASCII e Unicode.
+- Distinção entre comprimento de consultas e long-tail keywords.
+- Evidências reais do Google Search Console.
+- Inteligência comercial aplicada às consultas.
+- Matriz de priorização de oportunidades.
+- Metodologia de mapeamento entre consultas e URLs.
+- Calculadora de potencial orgânico.
+- Aplicações práticas posteriores à mineração de palavras-chave.
+
+Não confunda Information Gain editorial com a comprovação de um fator direto de ranking.
+
+### 04.3 — Semantic SEO & Entity Engineering
+
+Trabalhe naturalmente entidades, atributos e relações envolvendo:
+
+- Google.
+- Google Search Console.
+- Google Search Central.
+- RE2.
+- Regular Expressions.
+- Regex.
+- Information Retrieval.
+- Pattern Matching.
+- ASCII.
+- Unicode.
+- Search Queries.
+- Search Intent.
+- Long-tail Keywords.
+- Keyword Research.
+- Organic Search.
+- Organic Traffic.
+- Impressions.
+- Clicks.
+- Click-through Rate.
+- Average Position.
+- Branded Queries.
+- Non-branded Queries.
+- Keyword Mapping.
+- Content Architecture.
+- Keyword Cannibalization.
+- Internal Linking.
+- Auditoria SEO.
+
+Não transforme entidades em listas artificiais dentro do texto.
+
+Utilize-as para estabelecer relações conceituais, explicações e exemplos úteis.
+
+### 04.4 — E-E-A-T
+
+Demonstre experiência, especialização, autoridade e confiabilidade mediante:
+
+- Autoria real.
+- Evidências próprias.
+- Explicações tecnicamente verificáveis.
+- Metodologia transparente.
+- Documentação oficial.
+- Ferramentas funcionais.
+- Limitações explicitamente documentadas.
+- Data real de publicação.
+- Data de atualização quando houver alterações substanciais.
+
+Utilize Wesley Vieira como autor somente mediante associação ao perfil autoral verdadeiro já existente no projeto.
+
+Não invente certificações, depoimentos, experiências, clientes, credenciais ou resultados.
+
+Não crie personas fictícias.
+
+### 04.5 — SEO Global Intelligence
+
+Incorpore os princípios relevantes das investigações internacionais de SEO:
+
+- Information Retrieval.
+- Engenharia de intenção de busca.
+- Cobertura semântica.
+- Autoridade temática.
+- Arquitetura de entidades.
+- Utilidade pós-clique.
+- Redução de atritos na experiência do usuário.
+- Diferenciação editorial.
+- Engenharia reversa de concorrentes.
+- Linkable Asset Engineering.
+- Aquisição editorial de backlinks.
+- Arquitetura de links internos.
+- Qualidade e originalidade das evidências.
+
+Considere os estudos sobre NavBoost, sinais de interação e mecanismos de recuperação de informação exclusivamente como referências conceituais, distinguindo documentação, evidências, hipóteses e interpretações.
+
+Não apresente hipóteses de SEO como fatores de ranking comprovados.
+
+Não implemente manipulação artificial de CTR, tráfego, comportamento de usuários, dwell time ou sinais de interação.
+
+---
+
+## 05. ENGENHARIA REVERSA EDITORIAL
+
+Antes de finalizar o conteúdo, analise, caso exista acesso autorizado à pesquisa externa, os concorrentes orgânicos relevantes para as consultas principais.
+
+Considere também os concorrentes anteriormente identificados:
+
+- Rafael Coltro.
+- SEOcrawl.
+- NotHuman.
+- Outros concorrentes relevantes identificados nas SERPs brasileiras e internacionais.
+
+Analise:
+
+- Intenção de busca.
+- Estrutura de headings.
+- Profundidade técnica.
+- Cobertura de entidades.
+- Expressões regulares apresentadas.
+- Qualidade das explicações.
+- Ferramentas disponíveis.
+- Evidências e demonstrações.
+- Limitações omitidas.
+- Experiência do usuário.
+- Originalidade.
+- Oportunidades de diferenciação.
+
+Não copie textos, estruturas proprietárias ou elementos visuais.
+
+Não invente análises de SERP caso não tenha acesso aos resultados reais.
+
+O objetivo não é simplesmente produzir um artigo maior, mas produzir um recurso mais útil, preciso e funcional.
+
+---
+
+## 06. ARQUITETURA VISUAL DA PÁGINA
+
+A ferramenta deverá aparecer imediatamente após o H1, subtítulo e uma introdução curta.
+
+Estrutura recomendada:
+
+1. Breadcrumbs.
+2. H1.
+3. Subtítulo.
+4. Identificação autoral.
+5. Introdução objetiva.
+6. Gerador interativo de Regex.
+7. Instruções rápidas de utilização.
+8. Conteúdo editorial.
+9. Evidências reais.
+10. Biblioteca de expressões.
+11. Testador de Regex.
+12. Inteligência de palavras-chave.
+13. Calculadora de potencial orgânico.
+14. Tutorial complementar em vídeo.
+15. Perguntas frequentes.
+16. Referências técnicas.
+17. Perfil do autor.
+18. CTA comercial contextual.
+19. Conteúdos relacionados.
+
+A imagem Hero não deverá empurrar a ferramenta excessivamente para baixo.
+
+Priorize acesso imediato à funcionalidade principal.
+
+Utilize o design system existente da Auditoria SEO.
+
+Preserve tipografia, identidade visual, paleta cromática, espaçamentos e padrões de componentes já estabelecidos.
+
+A estética deverá transmitir autoridade tecnológica, precisão, sofisticação e profissionalismo.
+
+Não utilizar animações excessivas, efeitos decorativos que prejudiquem a leitura ou elementos que comprometam Core Web Vitals.
+
+---
+
+## 07. FERRAMENTA PRINCIPAL — GERADOR DE REGEX
+
+Desenvolva uma ferramenta funcional denominada:
+
+Gerador gratuito de Regex para Google Search Console
+
+A ferramenta deverá funcionar sem cadastro, autenticação, assinatura ou integração obrigatória com o Search Console.
+
+### 07.1 — Funcionalidades obrigatórias
+
+Permitir gerar expressões para:
+
+- Quantidade mínima de palavras.
+- Quantidade máxima de palavras.
+- Quantidade exata de palavras.
+- Intervalo de quantidade de palavras.
+- Consultas que começam com determinado termo.
+- Consultas que terminam com determinado termo.
+- Consultas que contêm determinado termo.
+- Correspondência exata.
+- Correspondência de múltiplos termos.
+- Operador OR.
+- Consultas interrogativas.
+- Intenção comercial.
+- Intenção informacional.
+- Intenção local.
+- Consultas de marca.
+- Consultas sem marca.
+- Filtragem de URLs.
+- Filtragem de diretórios.
+- Padrões personalizados.
+
+Permitir que o usuário configure os parâmetros sem escrever manualmente a expressão.
+
+### 07.2 — Interface
+
+A interface deverá conter:
+
+- Seletor de objetivo.
+- Campos dinâmicos conforme o objetivo.
+- Seletor de quantidade de palavras.
+- Campo de palavras-chave.
+- Campo para múltiplos termos.
+- Seletor de idioma quando pertinente.
+- Opção de sensibilidade a maiúsculas e minúsculas.
+- Área de resultado.
+- Botão de copiar expressão.
+- Botão de limpar ou redefinir.
+- Explicação dinâmica da expressão.
+- Orientação sobre o filtro corresponde ou não corresponde.
+- Exemplos de consultas correspondentes.
+
+Não apresentar controles sem funcionalidade real.
+
+### 07.3 — Expressões fundamentais
+
+Utilize os seguintes exemplos como base técnica.
+
+Exatamente três palavras:
+
+`^\S+(?:\s+\S+){2}$`
+
+Quatro ou mais palavras:
+
+`^\S+(?:\s+\S+){3,}$`
+
+Cinco ou mais palavras:
+
+`^\S+(?:\s+\S+){4,}$`
+
+Seis ou mais palavras:
+
+`^\S+(?:\s+\S+){5,}$`
+
+De três a cinco palavras:
+
+`^\S+(?:\s+\S+){2,4}$`
+
+Até quatro palavras:
+
+`^\S+(?:\s+\S+){0,3}$`
+
+Consultas interrogativas em português:
+
+`(?i)^(como|qual|quais|quando|onde|por que|quanto)(\s|$)`
+
+Indicadores de intenção comercial em português:
+
+`(?i)(contratar|consultoria|orçamento|preço|especialista|serviços)`
+
+Indicadores de intenção comercial em inglês:
+
+`(?i)(hire|consultant|agency|pricing|quote|services)`
+
+Consultas relacionadas a conteúdos técnicos:
+
+`(?i)(checklist|audit|report|guide|template)`
+
+Valide todas as expressões em um mecanismo compatível com RE2 antes de disponibilizá-las.
+
+As expressões semânticas são heurísticas e poderão apresentar falsos positivos ou falsos negativos.
+
+### 07.4 — Segurança e compatibilidade
+
+Escape corretamente caracteres especiais inseridos pelo usuário quando a intenção for uma correspondência literal.
+
+Preserve a sintaxe das expressões geradas.
+
+Não introduza recursos incompatíveis com RE2, como:
+
+- Lookahead.
+- Lookbehind.
+- Backreferences.
+
+Para exclusões, oriente o usuário a utilizar o filtro Não corresponde à regex do Search Console.
+
+Considere os limites de comprimento das expressões documentados pelo Google.
+
+Não gere expressões vazias involuntariamente.
+
+Valide entradas, limites numéricos e parâmetros.
+
+---
+
+## 08. TESTADOR INTERATIVO DE REGEX
+
+Desenvolva um testador que permita:
+
+1. Inserir ou editar uma expressão.
+2. Colar uma lista de consultas, uma por linha.
+3. Executar a correspondência.
+4. Identificar consultas correspondentes.
+5. Identificar consultas não correspondentes.
+6. Exibir quantidade total de consultas.
+7. Exibir quantidade de correspondências.
+8. Exibir percentual de correspondência.
+9. Copiar os resultados.
+10. Limpar os dados.
+
+Utilize um mecanismo RE2 real ou uma implementação cuja compatibilidade seja tecnicamente verificada, preferencialmente executada no navegador.
+
+Não utilize o objeto RegExp nativo do JavaScript como se fosse integralmente equivalente ao RE2.
+
+Caso não seja possível implementar um mecanismo compatível, informe explicitamente a limitação e não apresente a funcionalidade como um validador RE2 definitivo.
+
+A lógica de correspondência deverá considerar que o Search Console utiliza correspondência parcial por padrão, salvo quando a expressão contém âncoras que restringem o padrão.
+
+Considere também o comportamento de insensibilidade a maiúsculas e minúsculas documentado pelo Search Console.
+
+Não transmitir as consultas inseridas pelo usuário para servidores externos.
+
+Não armazenar consultas privadas.
+
+Não enviar expressões ou consultas inseridas para ferramentas de analytics.
+
+---
+
+## 09. BIBLIOTECA DE EXPRESSÕES REGULARES
+
+Desenvolva uma biblioteca contendo pelo menos 25 expressões distintas, tecnicamente validadas e documentadas.
+
+Organize as expressões por categorias:
+
+- Comprimento de consultas.
+- Pesquisa de palavras-chave.
+- Intenção comercial.
+- Intenção informacional.
+- Intenção local.
+- Branded e non-branded.
+- Consultas interrogativas.
+- Correspondência de termos.
+- Filtragem de URLs.
+- Arquitetura editorial.
+- Análise internacional.
+
+Cada expressão deverá apresentar:
+
+- Nome.
+- Código.
+- Objetivo.
+- Explicação.
+- Exemplo de utilização.
+- Limitações relevantes.
+- Tipo de filtro recomendado.
+- Botão de copiar.
+- Opção de carregar a expressão no testador.
+
+A biblioteca deverá possuir busca e filtros por categoria.
+
+Evite gerar expressões redundantes apenas para atingir a quantidade estabelecida.
+
+Adapte os padrões semânticos aos idiomas português, inglês e espanhol.
+
+---
+
+## 10. DIFERENCIAL TÉCNICO — RE2, ASCII E UNICODE
+
+Desenvolva uma seção editorial específica explicando a diferença entre:
+
+`\w`
+
+`\W`
+
+`\s`
+
+`\S`
+
+`\d`
+
+`\p{L}`
+
+Explique também:
+
+- Âncora inicial.
+- Âncora final.
+- Agrupamentos.
+- Alternância.
+- Classes de caracteres.
+- Quantificadores.
+- Grupos não capturantes.
+- Correspondência parcial.
+- Correspondência integral.
+- Sensibilidade a maiúsculas e minúsculas.
+
+Demonstre a diferença conceitual entre:
+
+`^\w+(?:\s+\w+){3,}$`
+
+e:
+
+`^\S+(?:\s+\S+){3,}$`
+
+Explique que, no RE2, a classe `\w` possui definição baseada em caracteres ASCII, podendo excluir consultas com letras acentuadas.
+
+Explique que `\S` representa caracteres que não correspondem à classe de espaços em branco definida pelo mecanismo.
+
+Não afirmar que `\S` representa necessariamente palavras linguísticas.
+
+Não afirmar que todas as formas de espaços Unicode são abrangidas por `\s` no RE2.
+
+Utilize exemplos didáticos, como:
+
+- como fazer auditoria seo
+- como melhorar posição orgânica
+- agência de seo técnico
+- consultoria seo para empresas
+
+Apresente uma tabela comparativa baseada na documentação técnica e em testes efetivamente realizados no mecanismo implementado.
+
+Não afirmar que houve uma comparação empírica entre as duas expressões no Google Search Console da Auditoria SEO.
+
+A evidência disponível no Search Console refere-se à aplicação da expressão com `\w`.
+
+A explicação da alternativa com `\S` deverá ser fundamentada na documentação oficial e, quando disponível, em testes locais verificáveis.
+
+---
+
+## 11. EVIDÊNCIAS REAIS — GOOGLE SEARCH CONSOLE
+
+Utilize exclusivamente os três prints anexados pelo proprietário da Auditoria SEO.
+
+### PRINT 01 — Relatório geral de desempenho
+
+Imagem do relatório de desempenho do Google Search Console da Auditoria SEO.
+
+Finalidade:
+
+- Apresentar a interface.
+- Explicar cliques.
+- Explicar impressões.
+- Explicar CTR.
+- Explicar posição média.
+- Contextualizar a análise de consultas.
+
+Utilize os números efetivamente visíveis na versão final da captura anexada.
+
+### PRINT 02 — Filtro personalizado Regex
+
+Imagem da janela Consulta, com a opção Personalizada (regex) selecionada.
+
+Finalidade:
+
+- Demonstrar onde inserir as expressões.
+- Explicar o filtro Corresponde à regex.
+- Explicar o filtro Não corresponde à regex.
+
+### PRINT 03 — Aplicação de Regex
+
+Imagem do relatório de desempenho após aplicação do filtro personalizado.
+
+A captura coletada em 02/12/2026 apresentou:
+
+- 18 cliques.
+- Aproximadamente 1,85 mil impressões.
+- CTR de 1,0%.
+- Posição média de 48,8.
+- Período selecionado de três meses.
+
+A expressão informada durante a coleta foi:
+
+`^\w+(?:\s+\w+){3,}$`
+
+A captura não exibe integralmente o código aplicado.
+
+Identifique essa limitação metodológica quando pertinente.
+
+Não atribua ao Regex a geração dos cliques apresentados.
+
+Regex filtra e segmenta dados existentes; não gera tráfego diretamente.
+
+Não compare os números com capturas realizadas antes de uma atualização do relatório como se pertencessem necessariamente ao mesmo conjunto de dados.
+
+### Tratamento das imagens
+
+- Preserve a autenticidade das capturas.
+- Não modifique números.
+- Não invente resultados.
+- Não substitua os prints por imagens genéricas.
+- Não recrie interfaces falsas.
+- Utilize WebP otimizado.
+- Defina dimensões intrínsecas.
+- Preserve legibilidade.
+- Utilize ALT descritivo.
+- Utilize legendas explicativas.
+- Permita ampliação acessível quando necessário.
+- Preserve os arquivos originais.
+
+Sugestões de nomes:
+
+gsc-relatorio-desempenho-auditoria-seo.webp
+
+gsc-filtro-personalizado-regex.webp
+
+gsc-resultado-filtro-regex-auditoria-seo.webp
+
+---
+
+## 12. VÍDEO COMPLEMENTAR INTERNACIONAL
+
+Incorpore o seguinte vídeo externo:
+
+Título: How To Use Regex (Regular Expression) In Google Search Console
+
+URL:
+
+https://www.youtube.com/watch?v=39dJubawn0U
+
+Video ID:
+
+39dJubawn0U
+
+O vídeo aborda:
+
+- 02:48 — Consultas que começam com determinado termo.
+- 03:36 — Consultas que terminam com determinado termo.
+- 04:17 — Operador OR.
+- 04:38 — Agrupamento de expressões.
+- 05:50 — Segmentação de consultas por comprimento.
+- 07:03 — Indicadores de intenção de busca.
+- 09:23 — Consultas de marca e sem marca.
+- 10:15 — Filtragem de URLs.
+
+Esses tópicos foram fornecidos pelo proprietário do projeto a partir de uma análise complementar realizada no Gemini.
+
+Não apresentar esse resumo como uma transcrição integral verificada.
+
+O vídeo deverá funcionar como referência audiovisual complementar, e não como fonte exclusiva do conteúdo.
+
+Identifique corretamente a autoria externa.
+
+Informe que o conteúdo está em inglês.
+
+Não reproduza integralmente a transcrição do vídeo.
+
+Não atribua sua produção à Auditoria SEO.
+
+Utilize incorporação otimizada, preferencialmente mediante fachada leve com carregamento do player após interação.
+
+Não prejudique o LCP ou o INP.
+
+Verifique se o vídeo permite incorporação.
+
+Disponibilize um link alternativo para visualização no YouTube.
+
+Não invente metadados do vídeo.
+
+Prepare o componente para que futuramente possa ser substituído ou complementado por um vídeo autoral da Auditoria SEO.
+
+Não crie VideoObject com informações fictícias.
+
+Utilize dados estruturados de vídeo somente quando os requisitos técnicos, editoriais e de elegibilidade forem efetivamente atendidos.
+
+---
+
+## 13. OUTLINE EDITORIAL OBRIGATÓRIO
+
+### H1
+
+Google Search Console: como usar Regex para descobrir palavras-chave e aumentar o tráfego orgânico
+
+### Introdução
+
+Explique o problema da análise manual de consultas e o benefício da segmentação estratégica.
+
+Apresente imediatamente a ferramenta gratuita.
+
+### H2 — Gerador gratuito de Regex para Google Search Console
+
+Incorpore a ferramenta funcional.
+
+Explique resumidamente como utilizá-la.
+
+### H2 — O que é Regex no Google Search Console?
+
+Explique expressões regulares, correspondência de padrões e aplicações em SEO.
+
+### H2 — Como usar Regex no Google Search Console
+
+Apresente instruções passo a passo.
+
+Incorpore PRINT 01 e PRINT 02.
+
+### H2 — Como funciona o mecanismo RE2 do Google
+
+Explique sintaxe, compatibilidade e limitações.
+
+### H2 — Por que algumas expressões Regex falham com palavras acentuadas?
+
+Explique ASCII, Unicode, `\w` e `\S`.
+
+Incorpore PRINT 03 como evidência de aplicação de um filtro, sem atribuir a ele uma comparação não realizada.
+
+### H2 — Como descobrir palavras-chave de cauda longa com Regex
+
+Explique segmentação por comprimento.
+
+Diferencie quantidade de caracteres, quantidade de palavras, especificidade e distribuição de demanda.
+
+Não classifique automaticamente toda consulta longa como long-tail.
+
+### H2 — Como identificar oportunidades comerciais no Google Search Console
+
+Apresente padrões comerciais em português, inglês e espanhol.
+
+Explique que a intenção deverá ser confirmada mediante contexto, análise de SERP e avaliação da consulta.
+
+### H2 — Como identificar oportunidades de conteúdo
+
+Apresente consultas interrogativas, guias, checklists, comparações, relatórios e subintenções.
+
+### H2 — Como separar consultas de marca e sem marca
+
+Explique correspondência e exclusão de padrões.
+
+Utilize exemplos personalizáveis.
+
+### H2 — Como utilizar Regex para analisar URLs
+
+Apresente aplicações relacionadas a diretórios, idiomas, páginas comerciais e conteúdos editoriais.
+
+### H2 — Biblioteca de expressões Regex para SEO
+
+Incorpore a biblioteca funcional.
+
+### H2 — Testador de Regex para Google Search Console
+
+Incorpore o testador.
+
+### H2 — Como transformar consultas em oportunidades de crescimento orgânico
+
+Apresente uma metodologia de análise posterior à filtragem.
+
+### H2 — Como priorizar palavras-chave encontradas no Search Console
+
+Desenvolva a matriz de priorização.
+
+### H2 — Como evitar a canibalização de palavras-chave
+
+Explique o mapeamento entre consultas e URLs.
+
+### H2 — Calculadora de potencial de tráfego orgânico
+
+Incorpore a calculadora funcional.
+
+### H2 — Tutorial complementar em vídeo
+
+Incorpore o vídeo internacional fornecido.
+
+### H2 — Limitações e erros comuns ao utilizar Regex
+
+Aborde limitações técnicas e metodológicas.
+
+### H2 — Perguntas frequentes
+
+Responda às dúvidas relevantes sem repetir artificialmente o conteúdo.
+
+### H2 — Referências técnicas
+
+Apresente documentação primária.
+
+### Sobre o autor
+
+Utilize o perfil autoral verdadeiro existente no website.
+
+### CTA comercial
+
+Apresente uma chamada contextual para os serviços da Auditoria SEO.
+
+---
+
+## 14. KEYWORD INTELLIGENCE — MATRIZ DE PRIORIZAÇÃO
+
+Explique que encontrar uma consulta não significa automaticamente que ela deve originar um novo artigo.
+
+Desenvolva uma metodologia considerando:
+
+- Impressões.
+- Cliques.
+- CTR.
+- Posição média.
+- Intenção de busca.
+- Relevância comercial.
+- Página associada.
+- Adequação do conteúdo existente.
+- Competitividade.
+- Potencial de conversão.
+- Esforço necessário.
+- Risco de sobreposição editorial.
+
+Apresente uma matriz prática de decisão.
+
+Exemplos de oportunidades:
+
+- Consultas com impressões relevantes e posições próximas da primeira página.
+- Consultas comerciais associadas a páginas de serviços.
+- Consultas informacionais relacionadas a conteúdos existentes.
+- Consultas que revelam subintenções ainda não atendidas.
+- Consultas associadas a páginas inadequadas.
+
+Não invente volumes de pesquisa.
+
+Impressões do Search Console não equivalem ao volume total de pesquisas de uma palavra-chave.
+
+Explique que o Search Console apresenta dados relacionados à visibilidade da propriedade analisada e possui limitações de privacidade, agregação e disponibilidade de consultas.
+
+Não apresentar consultas anonimizadas como recuperáveis por Regex.
+
+Não inventar dados adicionais da Auditoria SEO.
+
+---
+
+## 15. CALCULADORA DE POTENCIAL ORGÂNICO
+
+Desenvolva uma calculadora interativa com os seguintes campos:
+
+- Impressões atuais.
+- Cliques atuais.
+- CTR atual calculado.
+- CTR hipotético desejado.
+
+Apresente:
+
+- Cliques atuais.
+- Cliques estimados.
+- Variação absoluta.
+- Variação percentual.
+- Comparação gráfica.
+
+Fórmulas:
+
+CTR atual = cliques atuais ÷ impressões × 100.
+
+Cliques estimados = impressões × CTR hipotético ÷ 100.
+
+Variação absoluta = cliques estimados − cliques atuais.
+
+Variação percentual = variação absoluta ÷ cliques atuais × 100.
+
+Trate adequadamente valores nulos e divisões por zero.
+
+Valide entradas negativas, CTR superior a 100% e cliques superiores às impressões.
+
+Identifique claramente que se trata de uma simulação matemática com impressões constantes.
+
+Não apresentar a calculadora como previsão garantida de tráfego.
+
+Não utilizar curvas de CTR inventadas por posição.
+
+---
+
+## 16. KEYWORD MAPPING E PREVENÇÃO DE CANIBALIZAÇÃO
+
+Explique o seguinte fluxo:
+
+1. Identificar uma consulta relevante.
+2. Aplicar o filtro de consulta no Search Console.
+3. Acessar a aba Páginas.
+4. Identificar as URLs associadas.
+5. Analisar a intenção de busca.
+6. Verificar se existe conteúdo adequado.
+7. Avaliar otimização da página existente.
+8. Considerar criação de nova página somente quando houver justificativa semântica e editorial.
+
+Explique que múltiplas URLs associadas à mesma consulta não comprovam isoladamente canibalização.
+
+Considere:
+
+- Alternância de URLs.
+- Intenções distintas.
+- Sobreposição de conteúdo.
+- Desempenho histórico.
+- Arquitetura interna.
+- Relevância temática.
+
+Apresente um fluxograma visual original e acessível.
+
+---
+
+## 17. RECURSOS VISUAIS
+
+Além dos três prints reais, desenvolva recursos visuais originais quando tecnicamente viável:
+
+- Imagem Hero editorial.
+- Diagrama da anatomia de uma expressão Regex.
+- Fluxograma de priorização de oportunidades.
+- Fluxograma de decisão entre otimizar ou criar conteúdo.
+
+Prefira SVG semântico ou componentes HTML/CSS para diagramas que necessitem de precisão textual.
+
+Não utilize imagens genéricas apenas para preencher espaços.
+
+Não invente gráficos com resultados de desempenho.
+
+Não utilize imagens externas sem verificar direitos de utilização.
+
+Caso não exista capacidade de geração de imagens, informe quais ativos precisam ser fornecidos posteriormente.
+
+Não comprometa a implementação da ferramenta por ausência de imagens decorativas.
+
+---
+
+## 18. FONTES PRIMÁRIAS OBRIGATÓRIAS
+
+Utilize e valide as seguintes referências:
+
+Google Search Console — Relatório de desempenho:
+
+https://support.google.com/webmasters/answer/7576553
+
+Google RE2 — Documentação oficial de sintaxe:
+
+https://github.com/google/re2/wiki/Syntax
+
+Google Search Central — Regex no relatório de desempenho:
+
+https://developers.google.com/search/blog/2021/04/search-console-performance-report-regex
+
+Google Search Central — Criação de conteúdo útil e confiável:
+
+https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+
+Google Search Central — SEO Starter Guide:
+
+https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+
+Utilize referências adicionais somente quando forem pertinentes e verificáveis.
+
+Não invente estudos, citações, estatísticas ou fontes.
+
+Não atribua benefícios diretos de ranking à simples inclusão de links externos.
+
+---
+
+## 19. LINKAGEM INTERNA E CONVERSÃO
+
+Analise as rotas reais existentes no website.
+
+Identifique oportunidades de links contextuais para:
+
+- Serviços de SEO.
+- Auditoria SEO On-Page.
+- SEO técnico.
+- SEO Local.
+- Consultoria SEO.
+- Agência SEO nos Estados Unidos.
+- Outros artigos pertinentes.
+
+Não invente URLs.
+
+Não inserir links irrelevantes.
+
+Não utilizar âncoras comerciais repetitivas de maneira artificial.
+
+Desenvolva CTAs discretos e contextualizados.
+
+Exemplo:
+
+Encontrou oportunidades no Search Console, mas não sabe como transformá-las em uma estratégia de crescimento? Conheça os serviços de auditoria e consultoria SEO da Auditoria SEO.
+
+A utilização da ferramenta deverá permanecer gratuita e independente da contratação de serviços.
+
+Não exigir preenchimento de formulário para copiar expressões ou acessar resultados.
+
+---
+
+## 20. SEO INTERNACIONAL
+
+Implemente versões completas em:
+
+- Português do Brasil.
+- Inglês, com foco no mercado americano.
+- Espanhol.
+
+Não realizar traduções mecânicas sem adaptação semântica.
+
+Adapte:
+
+- Exemplos de consultas.
+- Indicadores de intenção comercial.
+- Indicadores de intenção informacional.
+- Terminologia técnica.
+- CTAs.
+- Metadados.
+- Textos alternativos.
+- Labels das ferramentas.
+- Mensagens de validação.
+- Explicações dinâmicas.
+- Biblioteca de expressões.
+
+Preserve a sintaxe dos códigos Regex.
+
+Não traduzir operadores, classes ou quantificadores.
+
+Utilize canonical autorreferencial em cada versão.
+
+Implemente hreflang recíproco conforme a arquitetura internacional existente.
+
+Não canonicalizar todas as versões para o português.
+
+Não utilizar redirecionamentos automáticos obrigatórios baseados exclusivamente no idioma ou localização.
+
+---
+
+## 21. SEO TÉCNICO E DADOS ESTRUTURADOS
+
+Preserve a arquitetura tecnológica existente.
+
+Antes de modificar arquivos, identifique:
+
+- Framework.
+- Sistema de rotas.
+- Estratégia de renderização.
+- Componentes compartilhados.
+- Sistema de internacionalização.
+- Metadados.
+- Sitemap.
+- Robots.txt.
+- Configuração de deploy.
+- Dependências.
+- Configuração de analytics.
+
+Implemente:
+
+- HTML5 semântico.
+- H1 único.
+- Hierarquia lógica de headings.
+- Title Tag.
+- Meta Description.
+- Canonical.
+- Hreflang.
+- Open Graph.
+- Twitter Cards.
+- Breadcrumbs.
+- Inclusão no sitemap.
+- Links internos rastreáveis.
+- Status HTTP 200 real.
+- Conteúdo editorial disponível no HTML renderizado.
+- Renderização adequada conforme a arquitetura existente.
+- Compatibilidade mobile.
+- Indexabilidade.
+
+Utilize dados estruturados pertinentes, considerando:
+
+- Article ou BlogPosting.
+- BreadcrumbList.
+- Person, quando fundamentado.
+- Organization, conforme entidade existente.
+- WebApplication ou SoftwareApplication, quando semanticamente adequado.
+- FAQPage, somente quando pertinente e sem promessa de rich results.
+- VideoObject, somente quando os requisitos forem efetivamente atendidos.
+
+Não inventar avaliações, estrelas, preços, datas, credenciais ou propriedades.
+
+Não duplicar entidades estruturadas já definidas globalmente no projeto.
+
+Não prometer rich results.
+
+---
+
+## 22. PERFORMANCE, UX E ACESSIBILIDADE
+
+A ferramenta deverá funcionar adequadamente em desktop, tablet e smartphone.
+
+Priorize:
+
+- Core Web Vitals.
+- Carregamento progressivo.
+- Lazy loading de componentes não essenciais.
+- Carregamento sob demanda do mecanismo RE2, quando necessário.
+- Redução de JavaScript inicial.
+- Estabilidade visual.
+- Navegação por teclado.
+- Contraste adequado.
+- Labels acessíveis.
+- Feedback de cópia.
+- Estados de erro.
+- Estados de carregamento.
+- Compatibilidade com leitores de tela.
+- Respeito a prefers-reduced-motion.
+
+Objetivos de referência para Core Web Vitals:
+
+- LCP de até 2,5 segundos.
+- INP de até 200 milissegundos.
+- CLS de até 0,1.
+
+Esses valores são metas técnicas, não resultados que possam ser declarados sem medição.
+
+Não carregar bibliotecas desnecessárias.
+
+Não adicionar serviços externos pagos.
+
+Não exigir chaves de API para funcionalidades que podem ser executadas localmente.
+
+Não modificar componentes globais sem necessidade.
+
+---
+
+## 23. ANALYTICS E INTELIGÊNCIA DE UTILIZAÇÃO
+
+Caso exista uma implementação funcional de GA4 no website, reutilize-a.
+
+Considere eventos como:
+
+- regex_generator_use
+- regex_copy
+- regex_library_select
+- regex_test_execute
+- organic_ctr_calculator_use
+- regex_video_play
+- regex_service_cta_click
+
+Não instalar tags duplicadas.
+
+Não registrar o conteúdo das consultas ou das expressões inseridas pelos usuários.
+
+Não transmitir informações potencialmente confidenciais.
+
+Registre somente parâmetros não sensíveis, como categoria da funcionalidade, idioma e tipo de interação.
+
+Respeite as configurações de consentimento existentes.
+
+Não classifique automaticamente interações com ferramentas como leads comerciais.
+
+---
+
+## 24. EXTENSÃO E QUALIDADE EDITORIAL
+
+Utilize como referência inicial uma extensão aproximada de 3.000 a 4.500 palavras por idioma, excluindo códigos e elementos de interface.
+
+A extensão deverá ser determinada pela necessidade de cobertura técnica.
+
+Não aumentar artificialmente o número de palavras.
+
+Não repetir explicações para atingir metas de tamanho.
+
+Utilize:
+
+- Parágrafos claros.
+- Exemplos práticos.
+- Tabelas comparativas.
+- Códigos copiáveis.
+- Explicações técnicas progressivas.
+- Diagramas pertinentes.
+- Referências verificáveis.
+- Linguagem profissional e natural.
+
+Evite:
+
+- Introduções genéricas.
+- Promessas exageradas.
+- Repetições semânticas artificiais.
+- Linguagem promocional excessiva.
+- Afirmações não comprovadas.
+- Conteúdo superficial.
+- Frases que apenas simulam experiência profissional.
+
+---
+
+## 25. PRESERVAÇÃO DO PROJETO EXISTENTE
+
+Esta implementação deverá ocorrer dentro do projeto atual da Auditoria SEO.
+
+Não reconstruir o website.
+
+Não modificar a homepage desnecessariamente.
+
+Não alterar páginas comerciais existentes.
+
+Não remover conteúdos.
+
+Não modificar rotas anteriormente publicadas.
+
+Não alterar configurações de Cloudflare sem necessidade e autorização.
+
+Não alterar integrações de formulários.
+
+Não expor credenciais.
+
+Não introduzir dependências pagas.
+
+Não substituir a arquitetura atual por outra.
+
+Não executar deploy em produção sem autorização expressa.
+
+Realize alterações pontuais, documentadas e compatíveis com o projeto existente.
+
+---
+
+## 26. TESTES FUNCIONAIS OBRIGATÓRIOS
+
+Antes de considerar a implementação concluída, execute testes relacionados a:
+
+- Geração de expressões.
+- Quantidade mínima de palavras.
+- Quantidade máxima de palavras.
+- Quantidade exata de palavras.
+- Intervalos.
+- Caracteres acentuados.
+- Caracteres especiais.
+- Escape de entradas.
+- Correspondência parcial.
+- Correspondência integral.
+- Consultas vazias.
+- Expressões inválidas.
+- Sintaxe incompatível com RE2.
+- Biblioteca.
+- Botões de cópia.
+- Testador.
+- Calculadora.
+- Divisão por zero.
+- Responsividade.
+- Acessibilidade.
+- Traduções.
+- Navegação.
+- Metadados.
+- Renderização.
+- Sitemap.
+- Canonical.
+- Hreflang.
+- Dados estruturados.
+- Build.
+- TypeScript.
+- Regressões nas funcionalidades existentes.
+
+Não declare testes como executados quando não tiverem sido efetivamente realizados.
+
+Apresente resultados verificáveis.
+
+---
+
+## 27. AUDITORIA FINAL — QUALITY GATES
+
+Classifique cada área como:
+
+APROVADO
+
+APROVADO COM RESSALVAS
+
+REPROVADO
+
+Avalie:
+
+1. Precisão factual.
+2. Qualidade editorial.
+3. Cobertura semântica.
+4. Atendimento à intenção de busca.
+5. Originalidade.
+6. Information Gain.
+7. Autenticidade das evidências.
+8. Compatibilidade RE2.
+9. Funcionalidade das ferramentas.
+10. Segurança.
+11. Privacidade.
+12. SEO técnico.
+13. SEO internacional.
+14. Acessibilidade.
+15. Performance.
+16. Integridade da arquitetura existente.
+17. Linkagem interna.
+18. Dados estruturados.
+19. Potencial como Linkable Asset.
+20. Prontidão para publicação.
+
+A aprovação final dependerá de evidências reais.
+
+Caso existam impedimentos, documente-os.
+
+Não ocultar falhas.
+
+---
+
+## 28. ENTREGÁVEIS
+
+Ao concluir, apresente:
+
+### A. Relatório editorial
+
+- H1.
+- Title Tags.
+- Meta Descriptions.
+- Slugs.
+- Estrutura de headings.
+- Quantidade aproximada de palavras por idioma.
+- Fontes utilizadas.
+- Diferenciais editoriais.
+- Links internos.
+- Limitações identificadas.
+
+### B. Relatório técnico
+
+- Arquivos criados.
+- Arquivos modificados.
+- Componentes implementados.
+- Dependências adicionadas.
+- Estratégia de renderização.
+- Implementação do mecanismo RE2.
+- Estratégia de internacionalização.
+- Dados estruturados.
+- Eventos de analytics.
+
+### C. Relatório funcional
+
+- Gerador de Regex.
+- Biblioteca.
+- Testador.
+- Calculadora.
+- Resultados dos testes.
+- Problemas identificados.
+- Correções realizadas.
+
+### D. Relatório de prontidão
+
+- Status do build.
+- Status do TypeScript.
+- Status da indexabilidade.
+- Status da responsividade.
+- Status da acessibilidade.
+- Status dos metadados.
+- Pendências.
+- Parecer final.
+
+---
+
+## 29. ORDEM DE EXECUÇÃO
+
+Execute o trabalho na seguinte sequência:
+
+FASE 01 — Inspeção da arquitetura existente.
+
+FASE 02 — Validação das fontes e especificações.
+
+FASE 03 — Engenharia reversa editorial, quando houver acesso.
+
+FASE 04 — Consolidação do outline.
+
+FASE 05 — Desenvolvimento das ferramentas.
+
+FASE 06 — Produção editorial em português.
+
+FASE 07 — Incorporação dos três prints e do vídeo.
+
+FASE 08 — Adaptação internacional para inglês e espanhol.
+
+FASE 09 — Implementação de SEO técnico e metadados.
+
+FASE 10 — Testes funcionais e técnicos.
+
+FASE 11 — Auditoria final.
+
+FASE 12 — Entrega para aprovação do proprietário.
+
+Não se limite a apresentar um planejamento.
+
+Implemente efetivamente os componentes e conteúdos no projeto existente, dentro das capacidades disponíveis.
+
+Caso alguma etapa não possa ser executada, informe precisamente o motivo, sem simular sua conclusão.
+
+---
+
+**DIRETRIZ FINAL**
+
+O resultado deverá representar a união entre conteúdo editorial de alta autoridade, engenharia de software, inteligência de palavras-chave e utilidade prática.
+
+A página deverá oferecer motivos legítimos para que profissionais de SEO retornem ao website, utilizem a ferramenta, compartilhem o conteúdo e façam referências editoriais à Auditoria SEO.
+
+Não desenvolver apenas mais um artigo sobre Regex.
+
+Desenvolver um ativo digital de referência sobre Regex aplicado à inteligência orgânica no Google Search Console.
+
+**Auditoria SEO**
+
+**Editorial Authority & Keyword Intelligence**
+
+https://auditoriaseo.com.br/

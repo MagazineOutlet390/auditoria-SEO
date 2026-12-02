@@ -60,6 +60,7 @@ export const AppContent: React.FC = () => {
             <Route path="/google-ads" element={<LazyRoutePage pageKey="googleAds" />} />
             <Route path="/modernizacao-sites" element={<LazyRoutePage pageKey="modernization" />} />
             <Route path="/agencia-seo-eua" element={<LazyRoutePage pageKey="usaAgency" />} />
+            <Route path="/regex-google-search-console" element={<LazyRoutePage pageKey="gscRegex" />} />
             <Route path="/blog" element={<LazyRoutePage pageKey="blog" />} />
             <Route path="/blog/:slug" element={<LazyRoutePage pageKey="blogPost" />} />
 
@@ -70,6 +71,7 @@ export const AppContent: React.FC = () => {
             <Route path="/es/google-ads" element={<LazyRoutePage pageKey="googleAds" />} />
             <Route path="/es/modernizacion-sitios" element={<LazyRoutePage pageKey="modernization" />} />
             <Route path="/es/agencia-seo-estados-unidos" element={<LazyRoutePage pageKey="usaAgency" />} />
+            <Route path="/es/regex-google-search-console" element={<LazyRoutePage pageKey="gscRegex" />} />
             <Route path="/es/blog" element={<LazyRoutePage pageKey="blog" />} />
             <Route path="/es/blog/:slug" element={<LazyRoutePage pageKey="blogPost" />} />
 
@@ -80,6 +82,7 @@ export const AppContent: React.FC = () => {
             <Route path="/en/google-ads" element={<LazyRoutePage pageKey="googleAds" />} />
             <Route path="/en/site-modernization" element={<LazyRoutePage pageKey="modernization" />} />
             <Route path="/en/seo-agency-usa" element={<LazyRoutePage pageKey="usaAgency" />} />
+            <Route path="/en/google-search-console-regex" element={<LazyRoutePage pageKey="gscRegex" />} />
             <Route path="/en/blog" element={<LazyRoutePage pageKey="blog" />} />
             <Route path="/en/blog/:slug" element={<LazyRoutePage pageKey="blogPost" />} />
 

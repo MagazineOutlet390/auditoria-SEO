@@ -9,6 +9,7 @@ export type PageComponentKey =
   | 'googleAds'
   | 'modernization'
   | 'usaAgency'
+  | 'gscRegex'
   | 'blog'
   | 'blogPost'
   | 'notFound';
@@ -23,6 +24,7 @@ const pageLoaders: Record<PageComponentKey, () => Promise<PageComponent>> = {
   googleAds: () => import('../pages/GoogleAdsPage').then((m) => m.GoogleAdsPage),
   modernization: () => import('../pages/ModernizationPage').then((m) => m.ModernizationPage),
   usaAgency: () => import('../pages/UsaSeoAgencyPage').then((m) => m.UsaSeoAgencyPage),
+  gscRegex: () => import('../pages/GscRegexPage').then((m) => m.GscRegexPage),
   blog: () => import('../pages/BlogListPage').then((m) => m.BlogListPage),
   blogPost: () => import('../pages/BlogPostPage').then((m) => m.BlogPostPage),
   notFound: () => import('../pages/NotFoundPage').then((m) => m.NotFoundPage),
@@ -82,6 +84,14 @@ export function matchPageKeyFromPath(pathname: string): PageComponentKey {
     clean === '/en/seo-agency-usa'
   ) {
     return 'usaAgency';
+  }
+
+  if (
+    clean === '/regex-google-search-console' ||
+    clean === '/es/regex-google-search-console' ||
+    clean === '/en/google-search-console-regex'
+  ) {
+    return 'gscRegex';
   }
 
   if (clean === '/blog' || clean === '/es/blog' || clean === '/en/blog') {

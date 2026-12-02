@@ -9,6 +9,7 @@ export interface RouteMapping {
   blog: string;
   blogPost: string;
   usaAgency: string;
+  gscRegex: string;
 }
 
 export interface NavLinkItem {

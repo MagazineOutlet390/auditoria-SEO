@@ -4,13 +4,23 @@ export type AnalyticsEventName =
   | 'contact_form_start'
   | 'generate_lead'
   | 'email_click'
-  | 'service_cta_click';
+  | 'service_cta_click'
+  | 'regex_generator_use'
+  | 'regex_copy'
+  | 'regex_library_select'
+  | 'regex_test_execute'
+  | 'organic_ctr_calculator_use'
+  | 'regex_video_play'
+  | 'regex_service_cta_click';
 
 export interface AnalyticsEventParams {
   page_language: string;
   service_interest?: string;
   cta_location?: string;
   page_path?: string;
+  tool_mode?: string;
+  category?: string;
+  action_type?: string;
 }
 
 interface AttributionParams {
@@ -82,6 +92,9 @@ export function trackAnalyticsEvent(
     page_path: params.page_path || window.location.pathname,
     ...(params.service_interest ? { service_interest: params.service_interest } : {}),
     ...(params.cta_location ? { cta_location: params.cta_location } : {}),
+    ...(params.tool_mode ? { tool_mode: params.tool_mode } : {}),
+    ...(params.category ? { category: params.category } : {}),
+    ...(params.action_type ? { action_type: params.action_type } : {}),
     ...utm,
   };
 

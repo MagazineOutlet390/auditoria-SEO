@@ -3,6 +3,7 @@ import { TRANSLATIONS } from '../i18n/translations';
 import { HOME_COMMERCIAL_CONTENT } from '../i18n/homeCommercial';
 import { ROUTES_BY_LANG } from '../i18n/routes';
 import { USA_AGENCY_DATA } from '../i18n/usaAgencyData';
+import { GSC_REGEX_CONTENT_BY_LANG } from '../i18n/gscRegex';
 import { SITE_CONFIG } from '../data/siteData';
 
 const DOMAIN = 'https://auditoriaseo.com.br';
@@ -294,3 +295,123 @@ export function buildUsaAgencyJsonLd(lang: Language, canonicalUrl: string): Reco
     ],
   };
 }
+
+export function buildGscRegexJsonLd(lang: Language, canonicalUrl: string): Record<string, unknown> {
+  const data = GSC_REGEX_CONTENT_BY_LANG[lang];
+  const homeRel = ROUTES_BY_LANG[lang].home;
+  const homeUrl = `${DOMAIN}${homeRel === '/' ? '' : homeRel}`;
+  const blogUrl = `${DOMAIN}${ROUTES_BY_LANG[lang].blog}`;
+  const ogImageUrl = `${DOMAIN}/images/tools/og-regex-gsc.png`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        ...PROVIDER_ENTITY,
+        sameAs: [SITE_CONFIG.whatsappBaseUrl, SITE_CONFIG.googleMapsProfileUrl],
+      },
+      {
+        '@type': 'Person',
+        '@id': `${DOMAIN}/#person-wesley-vieira`,
+        name: data.authorBox.name,
+        jobTitle: data.authorBox.role,
+        worksFor: {
+          '@id': ORGANIZATION_ID,
+        },
+        sameAs: [
+          'https://www.instagram.com/wesley.google_ads/',
+          'https://www.linkedin.com/in/wesley-vieira-1907572b9',
+        ],
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: data.meta.title,
+        description: data.meta.description,
+        inLanguage: data.htmlLang,
+        isPartOf: {
+          '@type': 'WebSite',
+          url: DOMAIN,
+          name: 'Auditoria SEO',
+        },
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+        },
+      },
+      {
+        '@type': 'TechArticle',
+        '@id': `${canonicalUrl}#article`,
+        headline: data.hero.h1,
+        description: data.meta.description,
+        image: ogImageUrl,
+        inLanguage: data.htmlLang,
+        datePublished: data.meta.publishedAt,
+        dateModified: data.meta.updatedAt,
+        url: canonicalUrl,
+        mainEntityOfPage: {
+          '@id': `${canonicalUrl}#webpage`,
+        },
+        author: {
+          '@id': `${DOMAIN}/#person-wesley-vieira`,
+        },
+        publisher: {
+          '@id': ORGANIZATION_ID,
+        },
+      },
+      {
+        '@type': 'WebApplication',
+        '@id': `${canonicalUrl}#tool`,
+        name: data.meta.schemaAppName,
+        description: data.meta.schemaAppDescription,
+        url: canonicalUrl,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'All',
+        browserRequirements: 'Requires JavaScript',
+        isAccessibleForFree: true,
+        inLanguage: data.htmlLang,
+        creator: {
+          '@id': ORGANIZATION_ID,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: data.meta.breadcrumbHome,
+            item: homeUrl,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: data.meta.breadcrumbBlog,
+            item: blogUrl,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: data.meta.breadcrumbCurrent,
+            item: canonicalUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: data.sections.faqSection.items.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
+}
+
