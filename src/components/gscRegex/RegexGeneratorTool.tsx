@@ -4,6 +4,7 @@ import {
   generateGscRegex,
   type GscRegexGoalId,
   type GeneratorParams,
+  type GeneratorCaseMode,
 } from '../../lib/gscRegex/generator';
 import { trackAnalyticsEvent } from '../../lib/analytics';
 import {
@@ -222,8 +223,9 @@ const UI_COPY: Record<
     directoryPlaceholder: string;
     customLabel: string;
     customPlaceholder: string;
-    caseInsensitiveLabel: string;
-    caseInsensitiveHint: string;
+    caseModeLabel: string;
+    caseModeHint: string;
+    caseModeOptions: Record<GeneratorCaseMode, string>;
     outputLabel: string;
     gscPathLabel: string;
     charCountSuffix: string;
@@ -255,8 +257,13 @@ const UI_COPY: Record<
     directoryPlaceholder: '/blog/',
     customLabel: 'Expressão regular personalizada (RE2)',
     customPlaceholder: '^\\S+(?:\\s+\\S+){3,}$',
-    caseInsensitiveLabel: 'Ignorar maiúsculas e minúsculas — prefixar (?i)',
-    caseInsensitiveHint: 'Recomendado especialmente para URLs ou quando deseja compatibilidade explícita.',
+    caseModeLabel: 'Sensibilidade a maiúsculas e minúsculas (RE2)',
+    caseModeHint: 'No Google Search Console, o filtro Regex já ignora maiúsculas e minúsculas por padrão. Use (?-i) apenas se precisar diferenciá-las em URLs.',
+    caseModeOptions: {
+      default: 'Padrão do GSC — ignora maiúsculas/minúsculas (sem prefixo)',
+      sensitive: 'Diferenciar maiúsculas e minúsculas — prefixar (?-i)',
+      insensitive_explicit: 'Forçar (?i) explícito no início da expressão',
+    },
     outputLabel: 'Expressão gerada (pronta para colar no GSC)',
     gscPathLabel: 'Onde aplicar no Search Console:',
     charCountSuffix: 'caracteres (limite GSC: 4.096)',
@@ -287,8 +294,13 @@ const UI_COPY: Record<
     directoryPlaceholder: '/blog/',
     customLabel: 'Custom regular expression (RE2)',
     customPlaceholder: '^\\S+(?:\\s+\\S+){3,}$',
-    caseInsensitiveLabel: 'Case-insensitive matching — prepend (?i)',
-    caseInsensitiveHint: 'Useful especially when filtering case-sensitive Page URLs in Search Console.',
+    caseModeLabel: 'Case sensitivity behavior (RE2)',
+    caseModeHint: 'Google Search Console ignores case by default for both Queries and Pages. Use (?-i) only when auditing exact URL letter casing.',
+    caseModeOptions: {
+      default: 'GSC Default — case-insensitive (no prefix needed)',
+      sensitive: 'Case-sensitive — prepend (?-i) to distinguish case',
+      insensitive_explicit: 'Explicit (?i) prefix (portable across tools)',
+    },
     outputLabel: 'Generated Regex (ready for Search Console)',
     gscPathLabel: 'Recommended GSC filter:',
     charCountSuffix: 'chars (GSC limit: 4,096)',
@@ -319,8 +331,13 @@ const UI_COPY: Record<
     directoryPlaceholder: '/es/blog/',
     customLabel: 'Expresión regular personalizada (RE2)',
     customPlaceholder: '^\\S+(?:\\s+\\S+){3,}$',
-    caseInsensitiveLabel: 'Ignorar mayúsculas y minúsculas — prefijo (?i)',
-    caseInsensitiveHint: 'Recomendado especialmente al filtrar URLs en Search Console.',
+    caseModeLabel: 'Sensibilidad a mayúsculas y minúsculas (RE2)',
+    caseModeHint: 'Por defecto, Google Search Console no distingue mayúsculas ni minúsculas. Usa (?-i) solo si necesitas distinguirlas en URLs.',
+    caseModeOptions: {
+      default: 'Estándar de GSC — ignora mayúsculas/minúsculas (sin prefijo)',
+      sensitive: 'Distinguir mayúsculas y minúsculas — prefijo (?-i)',
+      insensitive_explicit: 'Prefijo (?i) explícito al inicio del patrón',
+    },
     outputLabel: 'Expresión generada (lista para GSC)',
     gscPathLabel: 'Filtro recomendado en GSC:',
     charCountSuffix: 'caracteres (límite GSC: 4.096)',
@@ -352,6 +369,7 @@ export const RegexGeneratorTool: React.FC<RegexGeneratorToolProps> = ({
     directoryPath: lang === 'pt' ? '/blog/' : `/${lang}/blog/`,
     customPattern: '^\\S+(?:\\s+\\S+){3,}$',
     caseInsensitive: true,
+    caseMode: 'default',
   }));
   const [copied, setCopied] = useState(false);
 
@@ -405,6 +423,7 @@ export const RegexGeneratorTool: React.FC<RegexGeneratorToolProps> = ({
       directoryPath: lang === 'pt' ? '/blog/' : `/${lang}/blog/`,
       customPattern: '^\\S+(?:\\s+\\S+){3,}$',
       caseInsensitive: true,
+      caseMode: 'default',
     });
   };
 
@@ -674,17 +693,31 @@ export const RegexGeneratorTool: React.FC<RegexGeneratorToolProps> = ({
         </div>
 
         {showCaseToggle && (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
-            <label className="inline-flex items-center gap-2.5 cursor-pointer text-sm text-slate-700 select-none">
-              <input
-                type="checkbox"
-                checked={params.caseInsensitive}
-                onChange={(e) => updateField('caseInsensitive', e.target.checked)}
-                className="w-4 h-4 rounded border-slate-300 text-[#1A73E8] focus:ring-[#1A73E8]"
-              />
-              <span className="font-medium">{copy.caseInsensitiveLabel}</span>
+          <div className="pt-1 space-y-1.5">
+            <label
+              htmlFor="gsc-regex-case-mode"
+              className="block text-xs font-bold uppercase tracking-wider text-slate-600"
+            >
+              {copy.caseModeLabel}
             </label>
-            <span className="text-xs text-slate-500">{copy.caseInsensitiveHint}</span>
+            <select
+              id="gsc-regex-case-mode"
+              value={params.caseMode ?? 'default'}
+              onChange={(e) => {
+                const mode = e.target.value as GeneratorCaseMode;
+                setParams((prev) => ({
+                  ...prev,
+                  caseMode: mode,
+                  caseInsensitive: mode !== 'sensitive',
+                }));
+              }}
+              className="w-full md:max-w-lg rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-[#1A73E8] focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/20"
+            >
+              <option value="default">{copy.caseModeOptions.default}</option>
+              <option value="sensitive">{copy.caseModeOptions.sensitive}</option>
+              <option value="insensitive_explicit">{copy.caseModeOptions.insensitive_explicit}</option>
+            </select>
+            <p className="text-xs text-slate-500 leading-relaxed">{copy.caseModeHint}</p>
           </div>
         )}
 

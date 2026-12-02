@@ -50,6 +50,8 @@ interface PageMetadata {
   ogDescription?: string;
   ogImage?: string;
   ogImageAlt?: string;
+  ogImageWidth?: string;
+  ogImageHeight?: string;
   ogType?: 'website' | 'article';
   publishedAt?: string;
   updatedAt?: string;
@@ -256,8 +258,10 @@ async function prerenderAllPages() {
       description: regexData.meta.description,
       ogTitle: regexData.meta.ogTitle,
       ogDescription: regexData.meta.ogDescription,
-      ogImage: `${DOMAIN}/images/tools/og-regex-gsc.png`,
+      ogImage: `${DOMAIN}${regexData.hero.coverImage.src}`,
       ogImageAlt: regexData.meta.ogImageAlt,
+      ogImageWidth: String(regexData.hero.coverImage.width),
+      ogImageHeight: String(regexData.hero.coverImage.height),
       ogType: 'article',
       publishedAt: regexData.meta.publishedAt,
       updatedAt: regexData.meta.updatedAt,
@@ -446,8 +450,8 @@ async function prerenderAllPages() {
     setMeta(doc, 'property', 'og:image', p.ogImage || `${DOMAIN}/og-image.png`);
     setMeta(doc, 'property', 'og:image:secure_url', p.ogImage || `${DOMAIN}/og-image.png`);
     setMeta(doc, 'property', 'og:image:type', imageMimeType);
-    setMeta(doc, 'property', 'og:image:width', '1200');
-    setMeta(doc, 'property', 'og:image:height', '630');
+    setMeta(doc, 'property', 'og:image:width', p.ogImageWidth || '1200');
+    setMeta(doc, 'property', 'og:image:height', p.ogImageHeight || '630');
     setMeta(doc, 'property', 'og:image:alt', p.ogImageAlt || p.title);
     setMeta(doc, 'property', 'og:site_name', 'Auditoria SEO');
     setMeta(doc, 'property', 'og:locale', ogLocale);

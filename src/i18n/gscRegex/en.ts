@@ -12,7 +12,8 @@ export const GSC_REGEX_EN: GscRegexPageContent = {
     ogTitle: 'Google Search Console Regex Generator & SEO Guide | Auditoria SEO',
     ogDescription:
       'Build and test Google Search Console RE2 regular expressions for keyword intelligence, non-branded segmentation, URL audits, and cannibalization mapping.',
-    ogImageAlt: 'Free RE2-compatible Google Search Console Regex Generator — Auditoria SEO',
+    ogImageAlt:
+      'Google Search Console Regex SEO Guide cover illustration showing Performance report regex filter, metrics, and interactive RE2 tools',
     breadcrumbHome: 'Home',
     breadcrumbBlog: 'Resources & Guides',
     breadcrumbCurrent: 'Google Search Console Regex',
@@ -23,17 +24,23 @@ export const GSC_REGEX_EN: GscRegexPageContent = {
       'Browser-local RE2-compatible web application for building, validating, and testing regular expressions tailored to Google Search Console Performance reports.',
   },
   hero: {
-    kicker: 'Pillar Guide & Free Tool · Google RE2 Engine',
+    kicker: 'Complete SEO Guide · Free Interactive Tools',
     h1: 'Google Search Console: How to Use Regex to Discover Keywords and Increase Organic Traffic',
     subtitle:
-      'Uncover high-specificity keywords, spot commercial buying signals, and turn Google Search Console telemetry into structured SEO intelligence with our free RE2 Regex generator.',
+      'Uncover high-specificity keywords, spot commercial buying signals, and turn Google Search Console data into practical SEO priorities with our free RE2 Regex generator.',
     authorPrefix: 'By',
     updatedLabel: 'Updated Dec 2, 2026',
     readingTimeLabel: 'Interactive tool + complete technical playbook',
+    coverImage: {
+      src: '/images/tools/regex-google-search-console.webp',
+      width: 1600,
+      height: 900,
+      alt: 'Cover image of the Google Search Console Regex guide featuring Performance metrics, regex query filtering, and SEO tools for generator, RE2 tester, pattern library, and CTR calculator',
+    },
     introParagraphs: [
-      'Reviewing the Google Search Console Performance report strictly by default click volume hides most of your actionable organic demand. Once a domain accumulates hundreds or thousands of search queries, scanning rows one by one misses clear clusters of commercial intent, recurring customer questions, technical URL leakage, and landing pages competing for identical search intent.',
-      'Regular expression (Regex) filtering in Google Search Console solves this segmentation bottleneck at scale. Instead of exporting raw spreadsheets for every ad-hoc check or relying on single-word "contains" filters, a single Google RE2 expression isolates entire slices of search demand directly inside Search Console.',
-      'Use our free browser-local Regex generator immediately below—alongside a live RE2 tester and a 28-pattern documented library—followed by our complete post-mining prioritization and keyword-mapping framework.',
+      'Sorting Google Search Console by clicks alone only reveals the top layer of your organic traffic: branded searches, broad head terms, and obvious queries. Once a site earns impressions across hundreds or thousands of search terms, scanning rows manually misses buyer-ready phrasing, recurring customer questions, URL issues, and competing pages.',
+      'Regular expression (Regex) filtering fixes that bottleneck right inside Search Console. Instead of exporting spreadsheets for every ad-hoc check or fighting single-word "contains" filters, a single Google RE2 rule isolates entire segments of search queries or URLs in seconds.',
+      'Below you will find our free browser-local Regex generator, a live RE2 tester, and a 29-pattern library ready to copy with zero signup, followed by a practical workflow for turning filtered queries into content, architecture, and conversion gains.',
     ],
     tocTitle: 'Guide & tools navigation',
   },
@@ -55,7 +62,7 @@ export const GSC_REGEX_EN: GscRegexPageContent = {
       heading: 'What Is Regex in Google Search Console?',
       paragraphs: [
         'A regular expression (Regex) is a formal pattern-matching syntax built from literal text and special metacharacters used across information retrieval and data pipelines. Rather than matching only one static word at a time, Regex lets you describe structural patterns—such as any search query containing four or more words, any question starting with an interrogative pronoun, or any indexed URL residing inside a specific subfolder.',
-        'Google introduced native Regex support to the Search Console Performance report in April 2021 for both Query and Page dimensions. For technical SEO practitioners and in-house growth teams, Regex turned Search Console from a basic reporting table into a high-precision keyword and architecture mining instrument.',
+        'Google introduced native Regex support to the Search Console Performance report in April 2021 for both Query and Page dimensions. For technical SEO practitioners and in-house growth teams, Regex turned Search Console from a basic reporting table into a high-precision keyword and architecture analysis tool.',
         'Unlike standard "Queries containing" filters, Regex combines logical OR alternation (|), start/end anchors (^ and $), exact repetition quantifiers ({3,}), and non-capturing groups (?:...) inside one repeatable rule that any team member can reuse across weekly audits.',
       ],
       bullets: [
@@ -87,8 +94,8 @@ export const GSC_REGEX_EN: GscRegexPageContent = {
       paragraphs: [
         'To guarantee predictable CPU usage across massive datasets and prevent catastrophic backtracking (ReDoS), Google Search Console runs on the open-source Google RE2 engine rather than JavaScript RegExp or full PCRE. RE2 compiles patterns into finite automata that execute in strict linear time relative to input length.',
         'That design introduces concrete syntax rules SEO teams must respect. Features frequently copied from generic PCRE/JavaScript tutorials—especially positive lookaheads (?=...), negative lookaheads (?!...), lookbehinds (?<=... / ?<!...), and backreferences (\\1, \\2)—are unsupported in RE2 and immediately trigger a syntax error inside Search Console.',
-        'Google Search Central also documents that Search Console Regex filters apply partial substring matching by default. An unanchored rule like agency matches "seo agency usa", "best agency pricing", and "digital agency near me". Whenever you need prefix, suffix, or exact-match boundaries, you must explicitly anchor with ^ (start) and/or $ (end).',
-        'Regarding case sensitivity, Google documents that custom Regex filters are case-sensitive by default—which matters critically on the Page dimension where URLs can preserve mixed case. Prepending the inline flag (?i) activates case-insensitive matching cleanly across both Query and Page filters.',
+        'Google Search Console also documents that Search Console Regex filters apply partial substring matching by default. An unanchored rule like agency matches "seo agency usa", "best agency pricing", and "digital agency near me". Whenever you need prefix, suffix, or exact-match boundaries, explicitly anchor with ^ (start) and/or $ (end).',
+        'Regarding letter casing, Google Search Console documentation confirms that custom Regex filters are case-insensitive by default for both Queries and Pages. Whenever you actually need strict case sensitivity—such as auditing mixed-case URLs like /SEO versus /seo—prepend (?-i) at the start of the expression. You can still write (?i) explicitly when reusing rules across external case-sensitive tools.',
       ],
       table: {
         caption: 'Core RE2 syntax building blocks verified for Google Search Console',
@@ -98,8 +105,8 @@ export const GSC_REGEX_EN: GscRegexPageContent = {
           ['|', 'Logical OR alternation inside or outside groups', '(pricing|quote|hire)', 'Leaving a trailing pipe (seo|) which matches every line'],
           ['(?:...)', 'Non-capturing group (clusters items cleanly)', '^(?:how|what|why)\\s', 'Confusing (?: with lookahead syntax (?= which fails'],
           ['{n,m}', 'Repetition quantifier (min n, max m)', '^\\S+(?:\\s+\\S+){2,4}$', 'Applying {3,} to single letters instead of word groups'],
-          ['(?i)', 'Inline case-insensitive matching flag', '(?i)/en/blog/', 'Appending trailing /i JS-style flags (unsupported in RE2)'],
-          ['\\', 'Escapes regex metacharacters as literals', '\\?utm_source=', 'Forgetting backslash before ? or . in URL filters'],
+          ['(?-i) / (?i)', '(?-i) enforces case-sensitive match; (?i) reinforces case-insensitive (GSC default)', '(?-i)^https?://[^/]+/.*[A-Z]', 'Assuming GSC is case-sensitive by default or appending JS /i'],
+          ['\\', 'Escapes regex metacharacters as literals (not needed for forward slash /)', '\\?utm_source=', 'Leaving ? unescaped or unnecessarily escaping /'],
         ],
       },
     },
@@ -108,22 +115,23 @@ export const GSC_REGEX_EN: GscRegexPageContent = {
       heading: 'Why Some Regex Patterns Fail With Accented Words and Multilingual Queries',
       paragraphs: [
         'Even US teams running multilingual properties (/es/, /pt/) or international technical guides frequently copy ^\\w+(?:\\s+\\w+){3,}$ verbatim from English blogs without realizing how Google RE2 defines \\w. In RE2, \\w is strictly ASCII: it matches only [0-9A-Za-z_].',
-        'Whenever a query includes accented characters—such as Spanish queries like "posicionamiento orgánico", Portuguese terms like "agência de seo técnico", or loanwords like "résumé"—RE2 classifies those non-ASCII letters under \\W rather than \\w. Under anchored word-count expressions using \\w+, a single accented letter anywhere in the query causes the entire match to fail silently.',
+        'Whenever a query includes accented characters—such as Spanish queries like "posicionamiento orgánico", Portuguese terms like "agência de seo técnico", or loanwords like "résumé"—RE2 classifies those letters under \\W (any character outside [0-9A-Za-z_], which also includes spaces and ASCII punctuation). Under anchored word-count expressions using \\w+, a single accented letter anywhere in the query causes the entire match to fail silently.',
         'We verified this behavior directly against the compiled Google RE2 engine (re2js) running inside this page using four benchmark queries:',
         '• "como fazer auditoria seo" (4 ASCII tokens): matches both ^\\w+(?:\\s+\\w+){3,}$ and ^\\S+(?:\\s+\\S+){3,}$.',
         '• "como melhorar posição orgânica" (4 tokens with accents): FAILS under ^\\w+(?:\\s+\\w+){3,}$, PASSES under ^\\S+(?:\\s+\\S+){3,}$.',
         '• "agência de seo técnico" (4 tokens with accents): FAILS under ^\\w+(?:\\s+\\w+){3,}$, PASSES under ^\\S+(?:\\s+\\S+){3,}$.',
         '• "consultoria seo para empresas" (4 ASCII tokens): matches both patterns.',
-        'Switching from \\w+ to \\S+ (non-whitespace characters) or explicit Unicode property classes such as \\p{L}+ preserves accented and international characters cleanly. Precision matters here: \\S matches any character outside RE2’s ASCII whitespace class (rather than linguistic dictionary words), and \\s covers standard ASCII whitespace rather than obscure Unicode separators—making ^\\S+(?:\\s+\\S+){3,}$ reliable for real search queries across English, Spanish, and Portuguese.',
-        'Screenshot 03 below (captured Dec 2, 2026) demonstrates an active Regex filter applied across the 3-month Performance dataset for auditoriaseo.com.br (showing 18 clicks, 1.85K impressions, 1.0% CTR, and 48.8 average position). The expression used during capture was ^\\w+(?:\\s+\\w+){3,}$. Because Search Console’s compact filter chip truncates the full pattern to "Consulta: Personalizada (re...", we note this methodological limitation explicitly: the screenshot documents live \\w-based filtering behavior on the property, not an empirical side-by-side experiment against \\S inside GSC, whose advantage with accented words rests on RE2’s documented ASCII rules and our reproducible local engine checks.',
+        'Switching from \\w+ to \\S+ (non-whitespace characters) or explicit Unicode letter classes such as \\p{L}+ preserves accented and international characters cleanly. Precision matters here: \\S+ is not a universal linguistic word tokenizer across scripts (punctuation attached to words stays in the token), and \\s covers standard ASCII whitespace. Still, for space-separated queries across English, Spanish, and Portuguese, ^\\S+(?:\\s+\\S+){3,}$ handles accented text reliably in RE2.',
+        'Screenshot 03 below (captured Dec 2, 2026) demonstrates an active Regex filter applied across the 3-month Performance dataset for auditoriaseo.com.br (showing 18 clicks, 1.85K impressions, 1.0% CTR, and 48.8 average position). The expression used during capture was ^\\w+(?:\\s+\\w+){3,}$. Because Search Console truncates the chip label to "Consulta: Personalizada (re...", we document this limitation transparently: the screenshot records live \\w-based filtering behavior on the property rather than an empirical side-by-side comparison against \\S inside GSC, whose advantage with accented words rests on RE2’s ASCII rules and our reproducible local engine checks.',
       ],
       table: {
-        caption: 'Verified RE2 syntax behavior comparing ASCII \\w against \\S and Unicode classes',
+        caption: 'Verified RE2 syntax behavior comparing ASCII \\w against \\S, \\d, and \\p{L}',
         headers: ['Class / Expression', 'RE2 Definition', '"como fazer auditoria seo"', '"como melhorar posição orgânica"', '"agência de seo técnico"'],
         rows: [
-          ['\\w / \\W', 'ASCII word chars [0-9A-Za-z_] vs. non-ASCII', 'All letters match \\w', 'ç, ã, â match \\W (breaks \\w+)', 'ê, é match \\W (breaks \\w+)'],
-          ['\\s / \\S', 'ASCII whitespace vs. any non-whitespace', 'Tokens inside \\S+', 'ç, ã, â preserved in \\S+', 'ê, é preserved in \\S+'],
-          ['\\d and \\p{L}', 'Digits [0-9] and Unicode Letter property', 'Matches all letters', 'Matches accented letters', 'Matches accented letters'],
+          ['\\w / \\W', '\\w = ASCII [0-9A-Za-z_]; \\W = any non-\\w char (spaces, punctuation, accents)', 'Letters match \\w; spaces match \\W', 'ç, ã, â and spaces match \\W (breaks \\w+)', 'ê, é and spaces match \\W (breaks \\w+)'],
+          ['\\s / \\S', 'ASCII whitespace vs. non-whitespace block (includes attached punctuation)', 'Tokens inside \\S+', 'ç, ã, â preserved in \\S+', 'ê, é preserved in \\S+'],
+          ['\\d', 'ASCII digits [0-9] only (never matches letters)', 'No match on letters', 'No match on letters', 'No match on letters'],
+          ['\\p{L}', 'Unicode Letter property (any letter incl. accents; excludes digits/spaces)', 'Matches all ASCII letters', 'Matches accented letters (ç, ã, â)', 'Matches accented letters (ê, é)'],
           ['^\\w+(?:\\s+\\w+){3,}$', 'Requires 4+ purely ASCII tokens', 'Matches (true)', 'Excluded (false)', 'Excluded (false)'],
           ['^\\S+(?:\\s+\\S+){3,}$', 'Requires 4+ space-separated tokens', 'Matches (true)', 'Matches (true)', 'Matches (true)'],
         ],
@@ -138,8 +146,8 @@ export const GSC_REGEX_EN: GscRegexPageContent = {
         'Sort those filtered long-tail slices by Impressions descending and scan terms averaging positions 8 through 25—these often indicate pages already earning topical relevance without dedicated H2 subheadings or concise answers.',
       ],
       codeExamples: [
-        { label: 'Exactly 3 words (Unicode-safe)', code: '^\\S+(?:\\s+\\S+){2}$' },
-        { label: '4 or more words (Unicode-safe)', code: '^\\S+(?:\\s+\\S+){3,}$' },
+        { label: 'Exactly 3 words (accent-friendly)', code: '^\\S+(?:\\s+\\S+){2}$' },
+        { label: '4 or more words (accent-friendly)', code: '^\\S+(?:\\s+\\S+){3,}$' },
         { label: 'Targeted range: 3 to 5 words', code: '^\\S+(?:\\s+\\S+){2,4}$' },
       ],
     },
@@ -148,7 +156,7 @@ export const GSC_REGEX_EN: GscRegexPageContent = {
       heading: 'How to Identify Commercial Opportunities in Google Search Console',
       paragraphs: [
         'Organic traffic volume means little if clicks never touch revenue-generating pages. Filtering Search Console by commercial buying modifiers—such as hire, consultant, agency, pricing, quote, or services in US English (alongside Portuguese and Spanish equivalents on international domains)—immediately isolates high-intent prospects hiding inside your query data.',
-        'Treat every commercial Regex as a directional signal, never an absolute label. A query like "seo audit pricing" strongly suggests vendor evaluation, whereas "free seo audit pricing template" may carry informational intent. Always verify context against the actual US SERP and inspect which page Google paired with the query in the Pages tab.',
+        'Treat every commercial Regex as a directional cue, never an absolute label. A query like "seo audit pricing" strongly suggests vendor evaluation, whereas "free seo audit pricing template" may carry informational intent. Always verify context against the live US SERP and inspect which page Google paired with the query in the Pages tab.',
         'Whenever commercial queries are racking up impressions on informational blog posts instead of dedicated service or landing pages, align internal anchor links, refine commercial page copy, and clarify call-to-action paths.',
       ],
       codeExamples: [
@@ -175,11 +183,13 @@ export const GSC_REGEX_EN: GscRegexPageContent = {
       paragraphs: [
         'Blending branded navigational searches with non-branded discovery skews SEO reporting. Rising offline referrals or brand PR can lift total clicks even while non-branded category rankings quietly slip.',
         'Because RE2 rejects negative lookaheads like (?!...), use one shared brand pattern across two mirrored views: apply "Matches regex" to quantify branded demand, then apply the exact same pattern with "Doesn\'t match regex" to isolate clean non-branded acquisition.',
+        'Keep one subtle trap in mind when a company name uses descriptive industry words—such as "auditoria seo" ("SEO audit" in Portuguese and Spanish). That phrase carries dual meaning: it reflects navigational searches for the Auditoria SEO agency as well as generic commercial searches for an SEO audit service. Whenever your brand matches a generic industry term, inspect paired URLs and historical query context before counting every hit as pure brand loyalty.',
       ],
       codeExamples: [
         {
           label: 'Customizable Brand Pattern (pair with "Doesn\'t match regex" for Non-Branded)',
           code: '(?i)(auditoria ?seo|auditoriaseo|wesley vieira)',
+          note: 'Customize for your brand variants; if your brand name overlaps a generic category phrase, verify query intent in the Pages tab.',
         },
       ],
     },
@@ -187,24 +197,25 @@ export const GSC_REGEX_EN: GscRegexPageContent = {
       id: 'regex-for-url-analysis',
       heading: 'How to Use Regex to Analyze URLs',
       paragraphs: [
-        'Applying Regex on the Page dimension exposes structural patterns across thousands of URLs in seconds. Isolate /blog/ content performance separately from money pages, benchmark /en/ vs. /es/ subfolders independently, and check whether query parameters (\\?) or numeric pagination (/page/[0-9]+) are leaking into Google’s index and diluting crawl focus.',
+        'Applying Regex on the Page dimension exposes structural patterns across thousands of URLs in seconds. Isolate /blog/ content performance separately from money pages, benchmark /en/ vs. /es/ subfolders independently, and check whether query parameters (\\?) or numeric pagination (/page/[0-9]+) are accruing impressions under Google’s canonical URL attribution.',
+        'One important distinction: seeing a parameter URL inside Performance reports shows where impressions or clicks were reported, not automatic proof of an indexing failure. Always check canonical status and index coverage inside URL Inspection before blocking parameters.',
       ],
       codeExamples: [
         { label: 'Filter international subfolders', code: '^https?://[^/]+/(en|es)(/|$)' },
-        { label: 'Spot indexed query parameters', code: '\\?' },
+        { label: 'Spot reported query parameters (escape ? as \\?)', code: '\\?' },
       ],
     },
     librarySection: {
       id: 'regex-library-seo',
       heading: 'SEO Regex Library for Google Search Console',
       lead:
-        'Browse 28 documented, RE2-verified regular expressions organized into 11 workflow categories. Copy any expression directly or send it straight into the RE2 tester below.',
+        'Browse 29 documented, RE2-verified regular expressions organized into 11 workflow categories. Copy any expression directly or send it straight into the RE2 tester below.',
     },
     testerSection: {
       id: 'regex-tester-gsc',
       heading: 'Google Search Console Regex Tester',
       lead:
-        'Test expressions locally against real exported queries before applying them in Search Console. Powered by browser-local re2js, mirroring partial matching by default and rejecting incompatible lookarounds or backreferences.',
+        'Test expressions locally against real exported queries or URLs before applying them in Search Console. Powered by browser-local re2js, defaulting to partial and case-insensitive matching (with (?-i) support) while rejecting unsupported lookarounds or backreferences.',
     },
     postMiningGrowth: {
       id: 'turn-queries-into-growth',
@@ -214,7 +225,7 @@ export const GSC_REGEX_EN: GscRegexPageContent = {
         'Also keep strict statistical hygiene: Search Console impressions measure only visibility recorded by your specific property—never total market search volume. Additionally, Google filters out anonymized and ultra-rare queries for user privacy, and no Regex filter can reconstruct queries omitted prior to reporting.',
       ],
       bullets: [
-        'High impressions around positions 6–20: prime candidates for title tag clarity, stronger H2 coverage, and contextual internal links on the existing URL.',
+        'High impressions across positions 6–20 (the page-2 striking-distance zone): prime candidates for title tag clarity, stronger H2 coverage, and contextual internal links on the existing URL.',
         'Commercial queries landing on informational articles: strengthen internal paths to your service pages and add clear commercial alignment.',
         'Unanswered sub-intents inside an active topic: expand the existing resource cleanly before spinning up a competing URL.',
         'Misaligned landing pages (e.g., homepage ranking for a deep technical question): tighten anchor text and site architecture.',
@@ -227,10 +238,10 @@ export const GSC_REGEX_EN: GscRegexPageContent = {
         'Evaluate every filtered keyword cluster across 12 practical criteria: impressions, clicks, CTR, average position, search intent, commercial relevance, paired URL, content adequacy, SERP competitiveness, conversion potential, implementation effort, and editorial overlap risk.',
       ],
       table: {
-        caption: 'Post-mining opportunity prioritization matrix',
+        caption: 'Keyword prioritization matrix after Regex filtering',
         headers: ['Scenario in GSC', 'Observed Signals', 'Overlap Risk', 'Recommended SEO Action'],
         rows: [
-          ['Near-Page-1 CTR Quick Win', 'Meaningful impressions + aligned page + positions 4–12 + below-par CTR', 'Low (same URL)', 'Refine Title, Meta Description, H2 structure, and internal links'],
+          ['Striking-Distance CTR / Rank Review (Pos. 4–12)', 'Meaningful impressions + aligned page + below-benchmark CTR for that SERP', 'Low (same URL)', 'Refine Title, Meta Description, H2 structure, and internal links'],
           ['Commercial Misalignment', 'Buying modifiers landing on generic educational guide', 'Medium if duplicated', 'Route internal links to service page and clarify commercial fit'],
           ['Missing Sub-Intent Coverage', '4+ word questions missing from current copy', 'Low when expanded inline', 'Add structured H2/H3 section, comparison table, and clear examples'],
           ['True Net-New Content Gap', 'Distinct intent unaddressed anywhere on domain + realistic SERP fit', 'Low when intent is unique', 'Build dedicated guide or service page inside semantic cluster'],
@@ -265,22 +276,23 @@ export const GSC_REGEX_EN: GscRegexPageContent = {
       id: 'complementary-video-tutorial',
       heading: 'Complementary Video Tutorial',
       lead:
-        'As an optional visual walkthrough alongside our RE2 guide, we embedded the external English-language tutorial "How To Use Regex (Regular Expression) In Google Search Console". This video belongs to its external creator and loads on demand when clicked.',
-      videoTitle: 'How To Use Regex (Regular Expression) In Google Search Console',
+        'As an optional visual walkthrough alongside our RE2 guide, we embedded the external English-language tutorial "How To Use Regex (Regular Expression) In Google Search Console" by creator piotrseo. It loads on demand when clicked.',
+      videoTitle: 'How To Use Regex (Regular Expression) In Google Search Console — piotrseo',
       attributionNote:
-        'External educational video produced by an independent creator in English (YouTube ID: 39dJubawn0U). Uses a lightweight facade so zero YouTube scripts load before user interaction.',
-      timestampsHeading: 'Key timestamps covered in the video (reference notes):',
+        'External educational video produced by creator piotrseo in English (YouTube ID: 39dJubawn0U). Uses a lightweight facade so zero YouTube scripts load before user interaction.',
+      timestampsHeading: 'Video chapters (piotrseo):',
       timestampsSummaryNote:
-        'Transparency note: these timestamp labels come from an editorial Gemini review summary supplied for orientation and do not represent a verbatim verified transcript.',
+        'Chapter markers aligned with the original English video structure published by creator piotrseo.',
       timestamps: [
-        { time: '02:48', label: 'Queries starting with a specific term' },
-        { time: '03:36', label: 'Queries ending with a specific term' },
-        { time: '04:17', label: 'Logical OR operator' },
-        { time: '04:38', label: 'Grouping expressions' },
-        { time: '05:50', label: 'Query segmentation by word length' },
-        { time: '07:03', label: 'Search intent indicators' },
-        { time: '09:23', label: 'Branded vs. non-branded queries' },
-        { time: '10:15', label: 'Filtering URLs in the Pages tab' },
+        { time: '02:48', label: 'Start with' },
+        { time: '03:36', label: 'End with' },
+        { time: '04:17', label: 'OR' },
+        { time: '04:38', label: 'Combine parenthesis' },
+        { time: '05:50', label: 'Long tail queries / keywords' },
+        { time: '06:27', label: 'Combine parenthesis (second example)' },
+        { time: '07:03', label: 'Filtering intent queries with Regex' },
+        { time: '09:23', label: 'Brand vs non brand' },
+        { time: '10:15', label: 'Filtering URLs using regex' },
       ],
       watchOnYoutubeLabel: 'Watch on YouTube',
       playButtonLabel: 'Load and play YouTube tutorial (English)',
@@ -295,7 +307,7 @@ export const GSC_REGEX_EN: GscRegexPageContent = {
         'Using lookaheads (?= / ?!), lookbehinds (?<= / ?<!), or backreferences (\\1): Google RE2 rejects them outright. Use "Doesn\'t match regex" for exclusions.',
         'Using ASCII \\w+ across multilingual or accented queries: switch to \\S+ or \\p{L}+ so non-ASCII letters never drop silently.',
         'Forgetting partial match defaults: unanchored terms match substrings anywhere unless bounded with ^ and $.',
-        'Leaving ? or . unescaped in URL filters: ? acts as an optional quantifier unless written as \\?.',
+        'Leaving ?, ., or + unescaped in URL filters (? acts as an optional quantifier unless written as \\?). Note that forward slashes (/) do NOT require backslash escaping in Search Console.',
         'Exceeding Google Search Console’s 4,096-character expression ceiling with oversized city or brand lists.',
         'Confusing GSC impressions with total search volume or expecting Regex to uncover privacy-anonymized queries.',
       ],
@@ -313,17 +325,17 @@ export const GSC_REGEX_EN: GscRegexPageContent = {
         {
           question: 'Why does ^\\S+(?:\\s+\\S+){3,}$ outperform ^\\w+(?:\\s+\\w+){3,}$ on accented queries?',
           answer:
-            'In Google RE2, \\w covers ASCII characters only ([0-9A-Za-z_]). Any accented character—common in Spanish, Portuguese, or loanwords—breaks \\w+ matching, whereas \\S+ preserves any non-whitespace Unicode characters cleanly.',
+            'In Google RE2, \\w covers ASCII characters only ([0-9A-Za-z_]). Any accented character—common in Spanish, Portuguese, or loanwords—breaks \\w+ matching, whereas \\S+ preserves any non-whitespace characters cleanly.',
         },
         {
           question: 'How do I exclude branded searches if RE2 rejects negative lookaheads (?!...)?',
           answer:
-            'Write a positive OR group of your brand variants—such as (?i)(brandname|brand name)—and select "Doesn\'t match regex" inside Search Console’s Query filter.',
+            'Write a positive OR group of your brand variants—such as (brandname|brand name)—and select "Doesn\'t match regex" inside Search Console’s Query filter.',
         },
         {
           question: 'Are Google Search Console Regex filters case-sensitive?',
           answer:
-            'Yes, by default—especially important when filtering Page URLs. Adding (?i) at the start of your pattern enables case-insensitive matching cleanly in RE2.',
+            'No, by default Search Console Regex filters are case-insensitive for both Queries and Pages. Whenever you need strict case-sensitive matching (such as auditing uppercase URL paths like /SEO vs. /seo), prepend (?-i) to the start of your pattern.',
         },
         {
           question: 'Are queries pasted into this generator or tester stored or sent to any server?',
@@ -338,16 +350,22 @@ export const GSC_REGEX_EN: GscRegexPageContent = {
       lead: 'Primary technical documentation underpinning the syntax, engine behavior, and SEO methodology in this guide:',
       items: [
         {
+          title: 'Google Search Console — Filter your data (Custom Regex rules)',
+          source: 'Google Search Console Help',
+          url: 'https://support.google.com/webmasters/answer/17011165',
+          note: 'Official reference confirming case-insensitive matching by default, (?-i) case-sensitivity flag, RE2 syntax, and the 4,096-character limit.',
+        },
+        {
           title: 'Google Search Console — Performance report documentation',
           source: 'Google Search Console Help',
           url: 'https://support.google.com/webmasters/answer/7576553',
-          note: 'Official reference covering clicks, impressions, CTR, average position, custom Regex filtering, and the 4,096-character limit.',
+          note: 'Official reference covering clicks, impressions, CTR, average position, and canonical URL attribution.',
         },
         {
           title: 'Google RE2 — Official Syntax Specification',
           source: 'GitHub Google RE2 Wiki',
           url: 'https://github.com/google/re2/wiki/Syntax',
-          note: 'Canonical specification confirming ASCII \\w scope, \\p{L} Unicode properties, (?i) inline flags, and unsupported PCRE lookarounds.',
+          note: 'Canonical specification confirming ASCII \\w scope, \\p{L} Unicode properties, (?i)/(?-i) inline flags, and unsupported PCRE lookarounds.',
         },
         {
           title: 'Regex filters in the Performance report (Launch Announcement)',

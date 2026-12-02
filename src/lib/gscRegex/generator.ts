@@ -27,6 +27,8 @@ export type GscRegexGoalId =
   | 'directoryFilter'
   | 'custom';
 
+export type GeneratorCaseMode = 'default' | 'sensitive' | 'insensitive_explicit';
+
 export interface GeneratorParams {
   goal: GscRegexGoalId;
   uiLang: Language;
@@ -40,6 +42,7 @@ export interface GeneratorParams {
   directoryPath: string;
   customPattern: string;
   caseInsensitive: boolean;
+  caseMode?: GeneratorCaseMode;
 }
 
 export interface GeneratedRegexResult {
@@ -197,9 +200,17 @@ export function generateGscRegex(params: GeneratorParams): GeneratedRegexResult 
     directoryPath,
     customPattern,
     caseInsensitive,
+    caseMode,
   } = params;
 
-  const prefix = caseInsensitive ? '(?i)' : '';
+  const resolvedCaseMode: GeneratorCaseMode =
+    caseMode ?? (caseInsensitive === false ? 'sensitive' : 'default');
+  const prefix =
+    resolvedCaseMode === 'sensitive'
+      ? '(?-i)'
+      : resolvedCaseMode === 'insensitive_explicit'
+      ? '(?i)'
+      : '';
   const defaultTerm =
     patternLang === 'en' ? 'seo audit' : patternLang === 'es' ? 'auditoría seo' : 'auditoria seo';
   const cleanTerm = keyword.trim() || defaultTerm;
@@ -388,12 +399,12 @@ export function generateGscRegex(params: GeneratorParams): GeneratedRegexResult 
       explanation =
         escaped.length === 2
           ? uiLang === 'en'
-            ? `Matches both "${terms[0]}" and "${terms[1]}" in either order using alternation (A.*B|B.*A)—staying 100% compatible with RE2 (since lookaheads are unsupported).`
+            ? `Matches both "${terms[0]}" and "${terms[1]}" in either order using alternation (A.*B|B.*A)—staying compatible with RE2 because lookaheads are unsupported. Keep to 2–3 terms, as permutation alternatives grow factorially.`
             : uiLang === 'es'
-            ? `Detecta "${terms[0]}" y "${terms[1]}" en cualquier orden mediante alternancia (A.*B|B.*A), manteniendo 100% de compatibilidad con RE2 sin usar lookaheads.`
-            : `Localiza "${terms[0]}" e "${terms[1]}" em qualquer ordem via alternância (A.*B|B.*A), evitando lookaheads que falham no mecanismo RE2.`
+            ? `Detecta "${terms[0]}" y "${terms[1]}" en cualquier orden mediante alternancia (A.*B|B.*A), compatible con RE2 sin lookaheads. Conviene limitarlo a 2 o 3 términos, pues las permutaciones crecen de forma factorial.`
+            : `Localiza "${terms[0]}" e "${terms[1]}" em qualquer ordem via alternância (A.*B|B.*A), mantendo compatibilidade com o RE2 sem usar lookaheads. Mantenha em 2 ou 3 termos, pois as permutações crescem de forma factorial.`
           : uiLang === 'en'
-          ? `Matches queries containing ${terms.length} co-occurring terms in listed order (${terms.join(' → ')}).`
+          ? `Matches queries containing ${terms.length} co-occurring terms in listed order (${terms.join(' -> ')}).`
           : uiLang === 'es'
           ? `Coincide con consultas que contienen los ${terms.length} términos en orden secuencial.`
           : `Localiza consultas contendo os ${terms.length} termos na ordem informada.`;
@@ -550,10 +561,10 @@ export function generateGscRegex(params: GeneratorParams): GeneratedRegexResult 
       pattern = `${prefix}${escapedUrl}`;
       explanation =
         uiLang === 'en'
-          ? `Apply under the Page filter in Search Console. Escapes dots, slashes, and query symbols in "${rawUrlFragment}". Remember that URLs in GSC are case-sensitive unless (?i) is prepended.`
+          ? `Apply under the Page filter in Search Console. Escapes regex metacharacters like dots and question marks in "${rawUrlFragment}" (slashes / do not require escaping in Search Console). Regex filters are case-insensitive by default; use (?-i) only when you need strict uppercase/lowercase URL matching.`
           : uiLang === 'es'
-          ? `Aplícalo en el filtro Página. Escapa puntos, barras y signos de "${rawUrlFragment}". Recuerda que las URLs en GSC distinguen mayúsculas salvo usar (?i).`
-          : `Aplique no filtro Página do Search Console. Faz o escape de barras, pontos e parâmetros em "${rawUrlFragment}". URLs no GSC são sensíveis a maiúsculas sem (?i).`;
+          ? `Aplícalo en el filtro Página. Escapa metacaracteres como puntos e interrogaciones en "${rawUrlFragment}" (la barra normal / no requiere escape en Search Console). Por defecto, Search Console ignora mayúsculas y minúsculas; antepón (?-i) solo si necesitas distinguirlas en URLs.`
+          : `Aplique no filtro Página do Search Console. Faz o escape de metacaracteres como ponto e interrogação em "${rawUrlFragment}" (a barra normal / não precisa ser escapada no Search Console). Por padrão, o Search Console ignora maiúsculas e minúsculas; use (?-i) apenas se precisar diferenciar letras maiúsculas e minúsculas na URL.`;
       sampleQueries = [
         `https://auditoriaseo.com.br${rawUrlFragment.startsWith('/') ? rawUrlFragment : `/${rawUrlFragment}`}`,
       ];
@@ -568,10 +579,10 @@ export function generateGscRegex(params: GeneratorParams): GeneratedRegexResult 
       pattern = `${prefix}^https?://[^/]+${escapeRegexLiteral(cleanDir)}(/|$)`;
       explanation =
         uiLang === 'en'
-          ? `Matches the exact directory "${cleanDir}" right after the domain host ([^/]+), covering both "${cleanDir}/..." subpages and the directory root without matching unrelated prefixes.`
+          ? `Matches the exact directory "${cleanDir}" right after the domain host ([^/]+), covering both "${cleanDir}/..." subpages and the directory root. Slashes do not require escaping when pasted directly into Search Console.`
           : uiLang === 'es'
-          ? `Filtra exactamente el directorio "${cleanDir}" tras el dominio ([^/]+), incluyendo sus subpáginas sin mezclar prefijos similares.`
-          : `Corresponde exatamente ao diretório "${cleanDir}" logo após o domínio ([^/]+), cobrindo subpáginas e a raiz da pasta sem colidir com prefixos parecidos.`;
+          ? `Filtra exactamente el directorio "${cleanDir}" tras el dominio ([^/]+), incluyendo sus subpáginas y su raíz. La barra normal / no necesita escape dentro de Search Console.`
+          : `Corresponde exatamente ao diretório "${cleanDir}" logo após o domínio ([^/]+), cobrindo subpáginas e a raiz da pasta sem precisar escapar barras normais (/) no Search Console.`;
       sampleQueries = [
         `https://auditoriaseo.com.br${cleanDir}/auditoria-tecnica-seo`,
         `https://auditoriaseo.com.br${cleanDir}`,

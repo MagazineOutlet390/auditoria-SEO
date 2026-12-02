@@ -83,7 +83,7 @@ const COPY_UI: Record<
     filterModeLabel: 'Comportamento do filtro no GSC',
     matchesOption: 'Corresponde à regex',
     notMatchesOption: 'Não corresponde à regex',
-    caseInsensitiveLabel: 'Ignorar maiúsculas e minúsculas (RE2 CASE_INSENSITIVE)',
+    caseInsensitiveLabel: 'Ignorar maiúsculas e minúsculas (padrão do GSC; use (?-i) na expressão para diferenciar)',
     runBtn: 'Executar Teste RE2',
     clearBtn: 'Limpar tudo',
     loadSampleBtn: 'Carregar exemplo',
@@ -110,7 +110,7 @@ const COPY_UI: Record<
     filterModeLabel: 'GSC filter mode',
     matchesOption: 'Matches regex',
     notMatchesOption: "Doesn't match regex",
-    caseInsensitiveLabel: 'Case-insensitive matching (RE2 CASE_INSENSITIVE)',
+    caseInsensitiveLabel: 'Case-insensitive matching (GSC default; prepend (?-i) inside the pattern for case-sensitive)',
     runBtn: 'Run RE2 Test',
     clearBtn: 'Clear all',
     loadSampleBtn: 'Load sample list',
@@ -137,7 +137,7 @@ const COPY_UI: Record<
     filterModeLabel: 'Modo de filtro en GSC',
     matchesOption: 'Coincide con la regex',
     notMatchesOption: 'No coincide con la regex',
-    caseInsensitiveLabel: 'Ignorar mayúsculas y minúsculas (RE2 CASE_INSENSITIVE)',
+    caseInsensitiveLabel: 'Ignorar mayúsculas y minúsculas (estándar en GSC; usa (?-i) para distinguirlas)',
     runBtn: 'Ejecutar Prueba RE2',
     clearBtn: 'Limpiar todo',
     loadSampleBtn: 'Cargar ejemplo',
@@ -166,7 +166,7 @@ export const RegexTesterTool: React.FC<RegexTesterToolProps> = ({
   const [pattern, setPattern] = useState<string>('^\\S+(?:\\s+\\S+){3,}$');
   const [queriesText, setQueriesText] = useState<string>(SAMPLE_QUERIES[lang]);
   const [filterMode, setFilterMode] = useState<'matches' | 'not_matches'>('matches');
-  const [caseInsensitive, setCaseInsensitive] = useState<boolean>(false);
+  const [caseInsensitive, setCaseInsensitive] = useState<boolean>(true);
   const [copiedResults, setCopiedResults] = useState(false);
 
   // Sync language sample if user did not clear it

@@ -120,23 +120,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = () => {
             </p>
           </div>
 
-          <div className="mt-8 rounded-2xl border border-blue-200/80 bg-white p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1 max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#1A73E8] block">
-                {lang === 'es'
-                  ? 'Herramienta Gratuita + Guía Pilar RE2'
-                  : lang === 'en'
-                  ? 'Free RE2 Tool + Pillar Guide'
-                  : 'Ferramenta Gratuita + Guia Pilar RE2'}
-              </span>
-              <h2 className="text-base sm:text-lg font-bold text-slate-900">
-                {lang === 'es'
-                  ? 'Generador de Regex para Google Search Console, Probador RE2 y Biblioteca SEO'
-                  : lang === 'en'
-                  ? 'Google Search Console Regex Generator, RE2 Tester & SEO Pattern Library'
-                  : 'Gerador de Regex para Google Search Console, Testador RE2 e Biblioteca SEO'}
-              </h2>
-            </div>
+          <article className="mt-8 rounded-2xl border border-blue-200/80 bg-white overflow-hidden shadow-sm hover:border-[#1A73E8]/50 transition-all grid grid-cols-1 md:grid-cols-12 items-center">
             <Link
               to={
                 lang === 'es'
@@ -145,18 +129,74 @@ export const BlogListPage: React.FC<BlogListPageProps> = () => {
                   ? '/en/google-search-console-regex'
                   : '/regex-google-search-console'
               }
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1A73E8] hover:bg-[#174EA6] text-xs font-bold text-white whitespace-nowrap shrink-0 transition-colors"
+              className="md:col-span-5 block aspect-video w-full overflow-hidden bg-slate-950"
             >
-              <span>
-                {lang === 'es'
-                  ? 'Abrir herramienta gratis'
-                  : lang === 'en'
-                  ? 'Open free Regex tool'
-                  : 'Abrir ferramenta gratuita'}
-              </span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <img
+                src="/images/tools/regex-google-search-console.webp"
+                alt={
+                  lang === 'es'
+                    ? 'Portada de la guía sobre Regex en Google Search Console con panel de Rendimiento y herramientas SEO'
+                    : lang === 'en'
+                    ? 'Cover image of Google Search Console Regex guide featuring Performance report and interactive SEO tools'
+                    : 'Capa do guia Regex no Google Search Console com painel de Desempenho e ferramentas de SEO'
+                }
+                width={1600}
+                height={900}
+                loading="eager"
+                decoding="async"
+                className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300"
+              />
             </Link>
-          </div>
+            <div className="md:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
+              <div className="space-y-1.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#1A73E8] block">
+                  {lang === 'es'
+                    ? 'Herramienta Gratuita + Guía Pilar RE2'
+                    : lang === 'en'
+                    ? 'Free RE2 Tool + Pillar Guide'
+                    : 'Ferramenta Gratuita + Guia Pilar RE2'}
+                </span>
+                <h2 className="text-base sm:text-xl font-bold text-slate-900 leading-snug hover:text-[#1A73E8] transition-colors">
+                  <Link
+                    to={
+                      lang === 'es'
+                        ? '/es/regex-google-search-console'
+                        : lang === 'en'
+                        ? '/en/google-search-console-regex'
+                        : '/regex-google-search-console'
+                    }
+                  >
+                    {lang === 'es'
+                      ? 'Generador de Regex para Google Search Console, Probador RE2 y Biblioteca SEO'
+                      : lang === 'en'
+                      ? 'Google Search Console Regex Generator, RE2 Tester & SEO Pattern Library'
+                      : 'Gerador de Regex para Google Search Console, Testador RE2 e Biblioteca SEO'}
+                  </Link>
+                </h2>
+              </div>
+              <div>
+                <Link
+                  to={
+                    lang === 'es'
+                      ? '/es/regex-google-search-console'
+                      : lang === 'en'
+                      ? '/en/google-search-console-regex'
+                      : '/regex-google-search-console'
+                  }
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1A73E8] hover:bg-[#174EA6] text-xs font-bold text-white whitespace-nowrap transition-colors"
+                >
+                  <span>
+                    {lang === 'es'
+                      ? 'Abrir herramienta gratis'
+                      : lang === 'en'
+                      ? 'Open free Regex tool'
+                      : 'Abrir ferramenta gratuita'}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 

@@ -48,6 +48,12 @@ export interface GscRegexPageContent {
     authorPrefix: string;
     updatedLabel: string;
     readingTimeLabel: string;
+    coverImage: {
+      src: string;
+      width: number;
+      height: number;
+      alt: string;
+    };
     introParagraphs: string[];
     tocTitle: string;
   };

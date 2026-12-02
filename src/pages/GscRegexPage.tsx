@@ -246,8 +246,10 @@ export const GscRegexPage: React.FC = () => {
         ogDescription={data.meta.ogDescription}
         canonicalPath={canonicalPath}
         ogType="article"
-        ogImage={`${DOMAIN}/images/tools/og-regex-gsc.png`}
+        ogImage={`${DOMAIN}${data.hero.coverImage.src}`}
         ogImageAlt={data.meta.ogImageAlt}
+        ogImageWidth={String(data.hero.coverImage.width)}
+        ogImageHeight={String(data.hero.coverImage.height)}
         publishedTime={data.meta.publishedAt}
         modifiedTime={data.meta.updatedAt}
         currentLang={lang}
@@ -306,6 +308,22 @@ export const GscRegexPage: React.FC = () => {
             <span aria-hidden="true">·</span>
             <span>{data.hero.readingTimeLabel}</span>
           </div>
+
+          {/* Official 16:9 Editorial Cover Image */}
+          <figure className="pt-2">
+            <div className="w-full max-w-[896px] aspect-video overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-slate-950">
+              <img
+                src={data.hero.coverImage.src}
+                alt={data.hero.coverImage.alt}
+                width={data.hero.coverImage.width}
+                height={data.hero.coverImage.height}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </figure>
 
           <div className="space-y-3 pt-2 text-base text-slate-700 leading-relaxed">
             {data.hero.introParagraphs.map((paragraph, idx) => (

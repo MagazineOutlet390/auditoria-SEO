@@ -177,7 +177,8 @@ export function validateRe2Pattern(
 /**
  * Executes browser-local RE2 testing against multiline Search Console query lists.
  * Uses `matcher(line).find()` to mirror Search Console's partial-match-by-default behavior
- * unless the user explicitly anchors with `^` / `$`.
+ * unless anchored with `^` / `$`, and defaults to case-insensitive matching (GSC default)
+ * unless overridden via `(?-i)` or explicit option.
  */
 export function executeRe2Test(
   pattern: string,
@@ -204,7 +205,7 @@ export function executeRe2Test(
   }
 
   const { compiled, validation } = compileRe2Pattern(pattern, {
-    caseInsensitive: options?.caseInsensitive,
+    caseInsensitive: options?.caseInsensitive ?? true,
     lang,
   });
 

@@ -301,7 +301,7 @@ export function buildGscRegexJsonLd(lang: Language, canonicalUrl: string): Recor
   const homeRel = ROUTES_BY_LANG[lang].home;
   const homeUrl = `${DOMAIN}${homeRel === '/' ? '' : homeRel}`;
   const blogUrl = `${DOMAIN}${ROUTES_BY_LANG[lang].blog}`;
-  const ogImageUrl = `${DOMAIN}/images/tools/og-regex-gsc.png`;
+  const ogImageUrl = `${DOMAIN}${data.hero.coverImage.src}`;
 
   return {
     '@context': 'https://schema.org',
@@ -338,8 +338,8 @@ export function buildGscRegexJsonLd(lang: Language, canonicalUrl: string): Recor
         primaryImageOfPage: {
           '@type': 'ImageObject',
           url: ogImageUrl,
-          width: 1200,
-          height: 630,
+          width: data.hero.coverImage.width,
+          height: data.hero.coverImage.height,
         },
       },
       {

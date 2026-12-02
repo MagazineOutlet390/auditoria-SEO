@@ -106,10 +106,10 @@ export const GscScreenshotFigure: React.FC<GscScreenshotFigureProps> = ({
 export const RegexAnatomyDiagram: React.FC<{ lang: Language }> = ({ lang }) => {
   const title =
     lang === 'en'
-      ? 'Visual Anatomy of a Unicode-Safe 4+ Word Regex in RE2'
+      ? 'Visual Anatomy of a 4+ Word Regex Pattern in RE2'
       : lang === 'es'
-      ? 'Anatomía visual de una Regex de 4+ palabras segura en RE2'
-      : 'Anatomia visual de uma Regex de 4+ palavras segura em RE2';
+      ? 'Anatomía visual de una Regex de 4+ palabras compatible con RE2'
+      : 'Anatomia visual de uma Regex de 4+ palavras compatível com RE2';
 
   const parts =
     lang === 'en'
@@ -165,10 +165,10 @@ export const RegexAnatomyDiagram: React.FC<{ lang: Language }> = ({ lang }) => {
 export const PrioritizationFlowDiagram: React.FC<{ lang: Language }> = ({ lang }) => {
   const title =
     lang === 'en'
-      ? 'Post-Mining Keyword Prioritization Workflow'
+      ? 'Keyword Prioritization Workflow After Regex Filtering'
       : lang === 'es'
-      ? 'Flujo de priorización posterior a la minería Regex'
-      : 'Fluxograma de priorização após a mineração Regex';
+      ? 'Flujo de priorización tras el filtrado con Regex'
+      : 'Fluxo de priorização após a filtragem com Regex';
 
   const stages =
     lang === 'en'
