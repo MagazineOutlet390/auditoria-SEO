@@ -8,7 +8,10 @@ export interface FreeAuditResult {
   httpStatus: number | null;
   httpStatusText: string | null;
   finalUrl: string | null;
+  redirectCount: number;
   redirects: RedirectHop[];
+  hasHtml: boolean;
+  reason: string | null;
   title: string | null;
   metaDescription: string | null;
   canonical: string | null;

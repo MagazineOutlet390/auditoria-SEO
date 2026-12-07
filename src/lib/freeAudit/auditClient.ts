@@ -173,6 +173,20 @@ function asNullableText(value: unknown): string | null {
   return trimmed.length > 0 ? trimmed : null;
 }
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+function asNonNegativeInt(value: unknown): number | null {
+  if (typeof value === 'number' && Number.isFinite(value) && value >= 0) {
+    return Math.trunc(value);
+  }
+  if (typeof value === 'string' && /^\d+$/.test(value.trim())) {
+    return Number.parseInt(value.trim(), 10);
+  }
+  return null;
+}
+
 function asNullableNumber(value: unknown): number | null {
   if (typeof value === 'number' && Number.isFinite(value)) {
     return Math.trunc(value);
@@ -227,34 +241,102 @@ export function normalizeAuditApiResponse(
   payload: unknown,
   requestedUrl: string
 ): FreeAuditResult {
-  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+  if (!isPlainObject(payload)) {
     throw new FreeAuditError('INVALID_RESPONSE', 'Unexpected audit API payload structure.');
   }
 
-  const root = payload as Record<string, unknown>;
-  const data =
-    root.data && typeof root.data === 'object' && !Array.isArray(root.data)
-      ? (root.data as Record<string, unknown>)
-      : root;
+  const root = payload;
+  const data = isPlainObject(root.data) ? root.data : root;
+
+  const httpGroup = isPlainObject(data.http) ? data.http : null;
+  const hasHtmlProperty = Object.prototype.hasOwnProperty.call(data, 'html');
+  const htmlGroup = isPlainObject(data.html) ? data.html : null;
+
+  // Treat html as unavailable when grouped html is explicitly null or omitted alongside an http group
+  const hasHtml = htmlGroup !== null || (httpGroup === null && !hasHtmlProperty);
+
+  const httpSource = httpGroup ?? data;
+  const rawRedirects =
+    httpSource.redirects ??
+    httpSource.redirectChain ??
+    httpSource.redirect_chain ??
+    httpSource.hops ??
+    data.redirects ??
+    data.redirectChain ??
+    data.redirect_chain ??
+    data.hops;
+
+  const redirects = parseRedirects(rawRedirects);
+  const numericRedirects =
+    asNonNegativeInt(rawRedirects) ??
+    asNonNegativeInt(
+      httpSource.redirectCount ??
+        httpSource.redirect_count ??
+        data.redirectCount ??
+        data.redirect_count
+    );
+  const redirectCount = redirects.length > 0 ? redirects.length : (numericRedirects ?? 0);
+
+  const htmlSource = htmlGroup ?? data;
+  const reason = asNullableText(data.reason ?? root.reason ?? httpGroup?.reason);
 
   return {
     requestedUrl,
     httpStatus: asNullableNumber(
-      data.httpStatus ?? data.http_status ?? data.status ?? data.statusCode ?? data.status_code
+      httpSource.status ??
+        httpSource.httpStatus ??
+        httpSource.http_status ??
+        httpSource.statusCode ??
+        httpSource.status_code ??
+        data.httpStatus ??
+        data.http_status ??
+        data.status
     ),
-    httpStatusText: asNullableText(data.httpStatusText ?? data.http_status_text ?? data.statusText),
-    finalUrl: asNullableText(data.finalUrl ?? data.final_url ?? data.url),
-    redirects: parseRedirects(
-      data.redirects ?? data.redirectChain ?? data.redirect_chain ?? data.hops
+    httpStatusText: asNullableText(
+      httpSource.statusText ??
+        httpSource.httpStatusText ??
+        httpSource.http_status_text ??
+        data.httpStatusText ??
+        data.http_status_text ??
+        data.statusText
     ),
-    title: asNullableText(data.title ?? data.pageTitle ?? data.page_title),
-    metaDescription: asNullableText(
-      data.metaDescription ?? data.meta_description ?? data.description
+    finalUrl: asNullableText(
+      httpSource.url ??
+        httpSource.finalUrl ??
+        httpSource.final_url ??
+        data.finalUrl ??
+        data.final_url ??
+        data.url
     ),
-    canonical: asNullableText(data.canonical ?? data.canonicalUrl ?? data.canonical_url),
-    metaRobots: asNullableText(data.metaRobots ?? data.meta_robots ?? data.robots),
-    xRobotsTag: asNullableText(data.xRobotsTag ?? data.x_robots_tag ?? data.xRobots),
-    h1: parseH1List(data.h1, data.h1s ?? data.headings_h1),
+    redirectCount,
+    redirects,
+    hasHtml,
+    reason,
+    title: hasHtml
+      ? asNullableText(htmlSource.title ?? htmlSource.pageTitle ?? htmlSource.page_title)
+      : null,
+    metaDescription: hasHtml
+      ? asNullableText(
+          htmlSource.description ?? htmlSource.metaDescription ?? htmlSource.meta_description
+        )
+      : null,
+    canonical: hasHtml
+      ? asNullableText(
+          htmlSource.canonical ?? htmlSource.canonicalUrl ?? htmlSource.canonical_url
+        )
+      : null,
+    metaRobots: hasHtml
+      ? asNullableText(htmlSource.robots ?? htmlSource.metaRobots ?? htmlSource.meta_robots)
+      : null,
+    xRobotsTag: asNullableText(
+      httpSource.xRobotsTag ??
+        httpSource.x_robots_tag ??
+        httpSource.xRobots ??
+        data.xRobotsTag ??
+        data.x_robots_tag ??
+        data.xRobots
+    ),
+    h1: hasHtml ? parseH1List(htmlSource.h1, htmlSource.h1s ?? htmlSource.headings_h1) : [],
   };
 }
 

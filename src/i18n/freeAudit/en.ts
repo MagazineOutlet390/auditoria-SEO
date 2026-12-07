@@ -82,6 +82,12 @@ export const FREE_AUDIT_EN: FreeAuditPageContent = {
     noRedirectsLabel: 'No redirects (direct response)',
     redirectCountLabel: 'redirect(s)',
     multipleH1Note: 'H1 heading(s) found on page',
+    htmlUnavailableTitle: 'HTML analysis unavailable for this response',
+    htmlUnavailableReasonLabel: 'Reason:',
+    htmlUnavailableFallbackReason:
+      'The server returned HTTP response metadata only, with no analyzable HTML document.',
+    htmlUnavailableNote:
+      'The HTTP details above are preserved; title, meta description, canonical, meta robots, and H1 are omitted because no HTML was extracted.',
     fields: {
       httpStatus: 'HTTP Status',
       finalUrl: 'Final URL',

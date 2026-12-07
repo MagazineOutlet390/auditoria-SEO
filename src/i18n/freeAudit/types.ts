@@ -69,6 +69,10 @@ export interface FreeAuditPageContent {
     noRedirectsLabel: string;
     redirectCountLabel: string;
     multipleH1Note: string;
+    htmlUnavailableTitle: string;
+    htmlUnavailableReasonLabel: string;
+    htmlUnavailableFallbackReason: string;
+    htmlUnavailableNote: string;
     fields: {
       httpStatus: string;
       finalUrl: string;

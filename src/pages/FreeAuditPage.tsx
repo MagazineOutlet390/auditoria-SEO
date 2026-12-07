@@ -455,97 +455,41 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                         {data.results.fields.redirects}
                       </dt>
                       <dd className="sm:col-span-2 text-xs sm:text-sm text-slate-900 space-y-2">
-                        {result.redirects.length === 0 ? (
+                        {result.redirectCount === 0 && result.redirects.length === 0 ? (
                           <span className="text-slate-600">
                             {data.results.noRedirectsLabel}
                           </span>
                         ) : (
                           <>
                             <p className="font-mono tabular-nums font-semibold text-slate-800">
-                              {result.redirects.length} {data.results.redirectCountLabel}
+                              {result.redirectCount} {data.results.redirectCountLabel}
                             </p>
-                            <ol className="space-y-1.5 font-mono text-xs text-slate-700">
-                              {result.redirects.map((hop, idx) => (
-                                <li
-                                  key={`${idx}-${hop.url}`}
-                                  className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 break-all"
-                                >
-                                  <span className="tabular-nums font-semibold text-slate-500 mr-2">
-                                    {idx + 1 < 10 ? `0${idx + 1}` : String(idx + 1)}.
-                                  </span>
-                                  {hop.status !== null && (
-                                    <span className="tabular-nums font-semibold text-slate-900 mr-2">
-                                      [{hop.status}]
+                            {result.redirects.length > 0 && (
+                              <ol className="space-y-1.5 font-mono text-xs text-slate-700">
+                                {result.redirects.map((hop, idx) => (
+                                  <li
+                                    key={`${idx}-${hop.url}`}
+                                    className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 break-all"
+                                  >
+                                    <span className="tabular-nums font-semibold text-slate-500 mr-2">
+                                      {idx + 1 < 10 ? `0${idx + 1}` : String(idx + 1)}.
                                     </span>
-                                  )}
-                                  <span>{hop.url}</span>
-                                </li>
-                              ))}
-                            </ol>
+                                    {hop.status !== null && (
+                                      <span className="tabular-nums font-semibold text-slate-900 mr-2">
+                                        [{hop.status}]
+                                      </span>
+                                    )}
+                                    <span>{hop.url}</span>
+                                  </li>
+                                ))}
+                              </ol>
+                            )}
                           </>
                         )}
                       </dd>
                     </div>
 
-                    {/* 4. Title */}
-                    <div className="px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-4 items-baseline">
-                      <dt className="text-xs sm:text-sm font-semibold text-slate-600">
-                        {data.results.fields.title}
-                      </dt>
-                      <dd className="sm:col-span-2 text-sm text-slate-900 space-y-1">
-                        {result.title ? (
-                          <>
-                            <p className="font-medium break-words">{result.title}</p>
-                            <p className="text-xs font-mono tabular-nums text-slate-500">
-                              {result.title.length} {data.results.charactersUnit}
-                            </p>
-                          </>
-                        ) : (
-                          <span className="text-slate-500">{data.results.emptyFieldLabel}</span>
-                        )}
-                      </dd>
-                    </div>
-
-                    {/* 5. Meta Description */}
-                    <div className="px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-4 items-baseline">
-                      <dt className="text-xs sm:text-sm font-semibold text-slate-600">
-                        {data.results.fields.metaDescription}
-                      </dt>
-                      <dd className="sm:col-span-2 text-sm text-slate-900 space-y-1">
-                        {result.metaDescription ? (
-                          <>
-                            <p className="leading-relaxed break-words">{result.metaDescription}</p>
-                            <p className="text-xs font-mono tabular-nums text-slate-500">
-                              {result.metaDescription.length} {data.results.charactersUnit}
-                            </p>
-                          </>
-                        ) : (
-                          <span className="text-slate-500">{data.results.emptyFieldLabel}</span>
-                        )}
-                      </dd>
-                    </div>
-
-                    {/* 6. Canonical */}
-                    <div className="px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-4 items-baseline">
-                      <dt className="text-xs sm:text-sm font-semibold text-slate-600">
-                        {data.results.fields.canonical}
-                      </dt>
-                      <dd className="sm:col-span-2 font-mono text-xs sm:text-sm text-slate-900 break-all">
-                        {result.canonical ?? data.results.emptyFieldLabel}
-                      </dd>
-                    </div>
-
-                    {/* 7. Meta Robots */}
-                    <div className="px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-4 items-baseline">
-                      <dt className="text-xs sm:text-sm font-semibold text-slate-600">
-                        {data.results.fields.metaRobots}
-                      </dt>
-                      <dd className="sm:col-span-2 font-mono text-xs sm:text-sm text-slate-900 break-words">
-                        {result.metaRobots ?? data.results.emptyFieldLabel}
-                      </dd>
-                    </div>
-
-                    {/* 8. X-Robots-Tag */}
+                    {/* 4. X-Robots-Tag */}
                     <div className="px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-4 items-baseline">
                       <dt className="text-xs sm:text-sm font-semibold text-slate-600">
                         {data.results.fields.xRobotsTag}
@@ -555,33 +499,128 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                       </dd>
                     </div>
 
-                    {/* 9. H1 */}
-                    <div className="px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-4 items-start">
-                      <dt className="text-xs sm:text-sm font-semibold text-slate-600">
-                        {data.results.fields.h1}
-                      </dt>
-                      <dd className="sm:col-span-2 text-sm text-slate-900">
-                        {result.h1.length === 0 ? (
-                          <span className="text-slate-500">{data.results.emptyFieldLabel}</span>
-                        ) : result.h1.length === 1 ? (
-                          <p className="font-medium break-words">{result.h1[0]}</p>
-                        ) : (
-                          <div className="space-y-1.5">
-                            <p className="text-xs font-mono tabular-nums text-slate-500">
-                              {result.h1.length} {data.results.multipleH1Note}
-                            </p>
-                            <ul className="space-y-1.5 list-disc list-inside text-sm text-slate-900">
-                              {result.h1.map((headingText, idx) => (
-                                <li key={`${idx}-${headingText}`} className="break-words">
-                                  {headingText}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                      </dd>
-                    </div>
+                    {result.hasHtml && (
+                      <>
+                        {/* 5. Title */}
+                        <div className="px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-4 items-baseline">
+                          <dt className="text-xs sm:text-sm font-semibold text-slate-600">
+                            {data.results.fields.title}
+                          </dt>
+                          <dd className="sm:col-span-2 text-sm text-slate-900 space-y-1">
+                            {result.title ? (
+                              <>
+                                <p className="font-medium break-words">{result.title}</p>
+                                <p className="text-xs font-mono tabular-nums text-slate-500">
+                                  {result.title.length} {data.results.charactersUnit}
+                                </p>
+                              </>
+                            ) : (
+                              <span className="text-slate-500">
+                                {data.results.emptyFieldLabel}
+                              </span>
+                            )}
+                          </dd>
+                        </div>
+
+                        {/* 6. Meta Description */}
+                        <div className="px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-4 items-baseline">
+                          <dt className="text-xs sm:text-sm font-semibold text-slate-600">
+                            {data.results.fields.metaDescription}
+                          </dt>
+                          <dd className="sm:col-span-2 text-sm text-slate-900 space-y-1">
+                            {result.metaDescription ? (
+                              <>
+                                <p className="leading-relaxed break-words">
+                                  {result.metaDescription}
+                                </p>
+                                <p className="text-xs font-mono tabular-nums text-slate-500">
+                                  {result.metaDescription.length} {data.results.charactersUnit}
+                                </p>
+                              </>
+                            ) : (
+                              <span className="text-slate-500">
+                                {data.results.emptyFieldLabel}
+                              </span>
+                            )}
+                          </dd>
+                        </div>
+
+                        {/* 7. Canonical */}
+                        <div className="px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-4 items-baseline">
+                          <dt className="text-xs sm:text-sm font-semibold text-slate-600">
+                            {data.results.fields.canonical}
+                          </dt>
+                          <dd className="sm:col-span-2 font-mono text-xs sm:text-sm text-slate-900 break-all">
+                            {result.canonical ?? data.results.emptyFieldLabel}
+                          </dd>
+                        </div>
+
+                        {/* 8. Meta Robots */}
+                        <div className="px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-4 items-baseline">
+                          <dt className="text-xs sm:text-sm font-semibold text-slate-600">
+                            {data.results.fields.metaRobots}
+                          </dt>
+                          <dd className="sm:col-span-2 font-mono text-xs sm:text-sm text-slate-900 break-words">
+                            {result.metaRobots ?? data.results.emptyFieldLabel}
+                          </dd>
+                        </div>
+
+                        {/* 9. H1 */}
+                        <div className="px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-4 items-start">
+                          <dt className="text-xs sm:text-sm font-semibold text-slate-600">
+                            {data.results.fields.h1}
+                          </dt>
+                          <dd className="sm:col-span-2 text-sm text-slate-900">
+                            {result.h1.length === 0 ? (
+                              <span className="text-slate-500">
+                                {data.results.emptyFieldLabel}
+                              </span>
+                            ) : result.h1.length === 1 ? (
+                              <p className="font-medium break-words">{result.h1[0]}</p>
+                            ) : (
+                              <div className="space-y-1.5">
+                                <p className="text-xs font-mono tabular-nums text-slate-500">
+                                  {result.h1.length} {data.results.multipleH1Note}
+                                </p>
+                                <ul className="space-y-1.5 list-disc list-inside text-sm text-slate-900">
+                                  {result.h1.map((headingText, idx) => (
+                                    <li key={`${idx}-${headingText}`} className="break-words">
+                                      {headingText}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                          </dd>
+                        </div>
+                      </>
+                    )}
                   </dl>
+
+                  {!result.hasHtml && (
+                    <div
+                      role="status"
+                      data-testid="audit-html-unavailable"
+                      className="px-4 py-4 bg-amber-50/70 border-t border-amber-200 flex items-start gap-3"
+                    >
+                      <AlertCircle
+                        className="w-5 h-5 text-amber-700 shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <div className="space-y-1 text-xs sm:text-sm text-amber-950 leading-relaxed">
+                        <p className="font-bold">{data.results.htmlUnavailableTitle}</p>
+                        <p>
+                          <span className="font-semibold">
+                            {data.results.htmlUnavailableReasonLabel}{' '}
+                          </span>
+                          <span className="font-mono break-words">
+                            {result.reason ?? data.results.htmlUnavailableFallbackReason}
+                          </span>
+                        </p>
+                        <p className="text-amber-900">{data.results.htmlUnavailableNote}</p>
+                      </div>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="rounded-xl border border-slate-200 overflow-hidden">
