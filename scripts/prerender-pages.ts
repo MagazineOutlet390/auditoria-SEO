@@ -6,6 +6,7 @@ import { getArticlesByLanguage } from '../src/lib/blogArticles';
 import { TRANSLATIONS } from '../src/i18n/translations';
 import { USA_AGENCY_DATA } from '../src/i18n/usaAgencyData';
 import { GSC_REGEX_CONTENT_BY_LANG } from '../src/i18n/gscRegex';
+import { FREE_AUDIT_CONTENT_BY_LANG } from '../src/i18n/freeAudit';
 import { ROUTES_BY_LANG, getHreflangs } from '../src/i18n/routes';
 import { Language } from '../src/i18n/types';
 import { initSsrRegistry, renderPageHtml } from '../src/entry-server';
@@ -17,6 +18,7 @@ import {
   buildBlogListJsonLd,
   buildUsaAgencyJsonLd,
   buildGscRegexJsonLd,
+  buildFreeAuditJsonLd,
 } from '../src/lib/seoSchemas';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -33,6 +35,7 @@ type PrerenderPageType =
   | 'modernization'
   | 'usaAgency'
   | 'gscRegex'
+  | 'freeAudit'
   | 'blog'
   | 'blogPost'
   | 'notFound';
@@ -77,6 +80,8 @@ function buildPageJsonLd(
       return buildUsaAgencyJsonLd(p.lang, canonicalUrl);
     case 'gscRegex':
       return buildGscRegexJsonLd(p.lang, canonicalUrl);
+    case 'freeAudit':
+      return buildFreeAuditJsonLd(p.lang, canonicalUrl);
     case 'blog':
       return buildBlogListJsonLd(p.lang, canonicalUrl);
     case 'blogPost': {
@@ -266,6 +271,25 @@ async function prerenderAllPages() {
       publishedAt: regexData.meta.publishedAt,
       updatedAt: regexData.meta.updatedAt,
       hreflangs: getHreflangs(routes.gscRegex),
+    });
+
+    // Free Single-Page SEO Audit Tool (PT / ES / EN)
+    const freeAuditData = FREE_AUDIT_CONTENT_BY_LANG[lang];
+    pages.push({
+      relPath: routes.freeAudit,
+      pageType: 'freeAudit',
+      lang,
+      htmlLang: freeAuditData.htmlLang,
+      ogLocale: freeAuditData.ogLocale,
+      ogLocaleAlternates: freeAuditData.ogLocaleAlternates,
+      title: freeAuditData.meta.title,
+      description: freeAuditData.meta.description,
+      ogTitle: freeAuditData.meta.ogTitle,
+      ogDescription: freeAuditData.meta.ogDescription,
+      ogImage: `${DOMAIN}/og-image.png`,
+      ogImageAlt: freeAuditData.meta.ogImageAlt,
+      ogType: 'website',
+      hreflangs: getHreflangs(routes.freeAudit),
     });
   }
 

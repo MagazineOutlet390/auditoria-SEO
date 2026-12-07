@@ -4,6 +4,7 @@ import { HOME_COMMERCIAL_CONTENT } from '../i18n/homeCommercial';
 import { ROUTES_BY_LANG } from '../i18n/routes';
 import { USA_AGENCY_DATA } from '../i18n/usaAgencyData';
 import { GSC_REGEX_CONTENT_BY_LANG } from '../i18n/gscRegex';
+import { FREE_AUDIT_CONTENT_BY_LANG } from '../i18n/freeAudit';
 import { SITE_CONFIG } from '../data/siteData';
 
 const DOMAIN = 'https://auditoriaseo.com.br';
@@ -414,4 +415,82 @@ export function buildGscRegexJsonLd(lang: Language, canonicalUrl: string): Recor
     ],
   };
 }
+
+export function buildFreeAuditJsonLd(lang: Language, canonicalUrl: string): Record<string, unknown> {
+  const data = FREE_AUDIT_CONTENT_BY_LANG[lang];
+  const homeRel = ROUTES_BY_LANG[lang].home;
+  const homeUrl = `${DOMAIN}${homeRel === '/' ? '' : homeRel}`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      PROVIDER_ENTITY,
+      {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: data.meta.title,
+        description: data.meta.description,
+        inLanguage: data.htmlLang,
+        isPartOf: {
+          '@type': 'WebSite',
+          url: DOMAIN,
+          name: 'Auditoria SEO',
+        },
+        about: {
+          '@id': `${canonicalUrl}#tool`,
+        },
+      },
+      {
+        '@type': 'WebApplication',
+        '@id': `${canonicalUrl}#tool`,
+        name: data.meta.schemaAppName,
+        description: data.meta.schemaAppDescription,
+        url: canonicalUrl,
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'All',
+        browserRequirements: 'Requires JavaScript',
+        isAccessibleForFree: true,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'BRL',
+        },
+        inLanguage: data.htmlLang,
+        creator: {
+          '@id': ORGANIZATION_ID,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: data.meta.breadcrumbHome,
+            item: homeUrl,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: data.meta.breadcrumbCurrent,
+            item: canonicalUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: data.editorial.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
+}
+
 

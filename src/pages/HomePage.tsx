@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 import { PageHero } from '../components/common/PageHero';
 import { SEOHead } from '../components/common/SEOHead';
@@ -23,6 +23,15 @@ export const HomePage: React.FC = () => {
     const pageUrl = `https://auditoriaseo.com.br${location.pathname === '/' ? '' : location.pathname}`;
     return buildHomeJsonLd(lang, pageUrl);
   }, [lang, location.pathname]);
+
+  useEffect(() => {
+    if (!location.hash || typeof document === 'undefined') return;
+    const id = location.hash.replace(/^#/, '');
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [location.hash]);
 
   const scrollToPlans = () => {
     const el = document.getElementById('planos');

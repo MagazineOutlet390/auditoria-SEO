@@ -11,6 +11,7 @@ export const ROUTES_BY_LANG: Record<Language, RouteMapping> = {
     blogPost: '/blog/:slug',
     usaAgency: '/agencia-seo-eua',
     gscRegex: '/regex-google-search-console',
+    freeAudit: '/ferramentas/auditoria-seo-gratuita',
   },
   es: {
     home: '/es',
@@ -22,6 +23,7 @@ export const ROUTES_BY_LANG: Record<Language, RouteMapping> = {
     blogPost: '/es/blog/:slug',
     usaAgency: '/es/agencia-seo-estados-unidos',
     gscRegex: '/es/regex-google-search-console',
+    freeAudit: '/es/herramientas/auditoria-seo-gratuita',
   },
   en: {
     home: '/en',
@@ -33,6 +35,7 @@ export const ROUTES_BY_LANG: Record<Language, RouteMapping> = {
     blogPost: '/en/blog/:slug',
     usaAgency: '/en/seo-agency-usa',
     gscRegex: '/en/google-search-console-regex',
+    freeAudit: '/en/tools/free-seo-audit',
   },
 };
 
@@ -77,6 +80,9 @@ function isKnownRoutePathname(pathname: string): boolean {
     clean === '/regex-google-search-console' ||
     clean === '/es/regex-google-search-console' ||
     clean === '/en/google-search-console-regex' ||
+    clean === '/ferramentas/auditoria-seo-gratuita' ||
+    clean === '/es/herramientas/auditoria-seo-gratuita' ||
+    clean === '/en/tools/free-seo-audit' ||
     /^\/blog\/[^/]+$/.test(clean) ||
     /^\/es\/blog\/[^/]+$/.test(clean) ||
     /^\/en\/blog\/[^/]+$/.test(clean)
@@ -140,6 +146,14 @@ export function getRouteKeyFromPathname(pathname: string): keyof RouteMapping {
     clean === '/en/google-search-console-regex'
   ) {
     return 'gscRegex';
+  }
+
+  if (
+    clean === '/ferramentas/auditoria-seo-gratuita' ||
+    clean === '/es/herramientas/auditoria-seo-gratuita' ||
+    clean === '/en/tools/free-seo-audit'
+  ) {
+    return 'freeAudit';
   }
 
   if (clean === '/blog' || clean === '/es/blog' || clean === '/en/blog') {

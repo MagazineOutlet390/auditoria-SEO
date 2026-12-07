@@ -180,6 +180,15 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link to={currentRoutes.freeAudit} className="hover:text-white transition-colors">
+                  {lang === 'es'
+                    ? 'Auditoría SEO Gratuita'
+                    : lang === 'en'
+                    ? 'Free SEO Audit'
+                    : 'Auditoria SEO Gratuita'}
+                </Link>
+              </li>
+              <li>
                 <Link to={currentRoutes.blog} className="hover:text-white transition-colors">
                   {t.nav.blog}
                 </Link>

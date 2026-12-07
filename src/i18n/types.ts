@@ -10,6 +10,7 @@ export interface RouteMapping {
   blogPost: string;
   usaAgency: string;
   gscRegex: string;
+  freeAudit: string;
 }
 
 export interface NavLinkItem {

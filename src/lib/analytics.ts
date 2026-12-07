@@ -11,7 +11,9 @@ export type AnalyticsEventName =
   | 'regex_test_execute'
   | 'organic_ctr_calculator_use'
   | 'regex_video_play'
-  | 'regex_service_cta_click';
+  | 'regex_service_cta_click'
+  | 'free_audit_submit'
+  | 'free_audit_pro_cta_click';
 
 export interface AnalyticsEventParams {
   page_language: string;

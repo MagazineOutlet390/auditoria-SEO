@@ -50,6 +50,13 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     if (path === '/agencia-seo-eua' || path === '/es/agencia-seo-estados-unidos' || path === '/en/seo-agency-usa') {
       return routes.usaAgency;
     }
+    if (
+      path === '/ferramentas/auditoria-seo-gratuita' ||
+      path === '/es/herramientas/auditoria-seo-gratuita' ||
+      path === '/en/tools/free-seo-audit'
+    ) {
+      return routes.freeAudit;
+    }
     if (path === '/blog') return routes.blog;
     if (path.startsWith('/blog/')) {
       const slug = path.replace(/^\/blog\//, '').replace(/^\/es\/blog\//, '').replace(/^\/en\/blog\//, '');

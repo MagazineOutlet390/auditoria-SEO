@@ -14,6 +14,7 @@ import { GoogleAdsPage } from './pages/GoogleAdsPage';
 import { ModernizationPage } from './pages/ModernizationPage';
 import { UsaSeoAgencyPage } from './pages/UsaSeoAgencyPage';
 import { GscRegexPage } from './pages/GscRegexPage';
+import { FreeAuditPage } from './pages/FreeAuditPage';
 import { BlogListPage } from './pages/BlogListPage';
 import { BlogPostPage } from './pages/BlogPostPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -28,6 +29,7 @@ export function initSsrRegistry(domWindow: unknown): void {
     registerPageComponent('modernization', ModernizationPage);
     registerPageComponent('usaAgency', UsaSeoAgencyPage);
     registerPageComponent('gscRegex', GscRegexPage);
+    registerPageComponent('freeAudit', FreeAuditPage);
     registerPageComponent('blog', BlogListPage);
     registerPageComponent('blogPost', BlogPostPage);
     registerPageComponent('notFound', NotFoundPage);

@@ -10,6 +10,7 @@ export type PageComponentKey =
   | 'modernization'
   | 'usaAgency'
   | 'gscRegex'
+  | 'freeAudit'
   | 'blog'
   | 'blogPost'
   | 'notFound';
@@ -25,6 +26,7 @@ const pageLoaders: Record<PageComponentKey, () => Promise<PageComponent>> = {
   modernization: () => import('../pages/ModernizationPage').then((m) => m.ModernizationPage),
   usaAgency: () => import('../pages/UsaSeoAgencyPage').then((m) => m.UsaSeoAgencyPage),
   gscRegex: () => import('../pages/GscRegexPage').then((m) => m.GscRegexPage),
+  freeAudit: () => import('../pages/FreeAuditPage').then((m) => m.FreeAuditPage),
   blog: () => import('../pages/BlogListPage').then((m) => m.BlogListPage),
   blogPost: () => import('../pages/BlogPostPage').then((m) => m.BlogPostPage),
   notFound: () => import('../pages/NotFoundPage').then((m) => m.NotFoundPage),
@@ -92,6 +94,14 @@ export function matchPageKeyFromPath(pathname: string): PageComponentKey {
     clean === '/en/google-search-console-regex'
   ) {
     return 'gscRegex';
+  }
+
+  if (
+    clean === '/ferramentas/auditoria-seo-gratuita' ||
+    clean === '/es/herramientas/auditoria-seo-gratuita' ||
+    clean === '/en/tools/free-seo-audit'
+  ) {
+    return 'freeAudit';
   }
 
   if (clean === '/blog' || clean === '/es/blog' || clean === '/en/blog') {
