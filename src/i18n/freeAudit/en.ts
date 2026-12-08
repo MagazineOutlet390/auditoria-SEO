@@ -24,6 +24,7 @@ export const FREE_AUDIT_EN: FreeAuditPageContent = {
     h1: 'Free SEO Audit',
     subtitle:
       'Paste a page URL to check its title, meta description, canonical tag, and the signals that can affect Google indexing. You can also see the HTTP status code and where the page redirects.',
+    ctaButtonLabel: 'Analyze a URL',
     scopeNoteTitle: 'Query scope',
     scopeNoteBody: 'Single-URL spot check per lookup, without crawling the full domain.',
   },
@@ -78,9 +79,28 @@ export const FREE_AUDIT_EN: FreeAuditPageContent = {
     analyzedLabel: 'Requested URL',
     charactersUnit: 'characters',
     emptyFieldLabel: 'Not found / not set',
+    missingInHtmlLabel: 'Missing or empty in the analyzed HTML.',
     noRedirectsLabel: 'No redirects (direct response)',
     redirectCountLabel: 'redirect(s)',
-    multipleH1Note: 'H1 heading(s) found on page',
+    titleMetaGuidance:
+      'Check that the key information appears near the beginning. The text may be truncated in search results depending on available space.',
+    http200Note:
+      'The URL responded successfully to the lookup. Google indexation must be verified separately.',
+    redirectDestinationPrefix: 'Final destination:',
+    redirectDestinationSuffix: 'Check whether this is the expected address.',
+    redirectDestinationFallbackNote:
+      'Redirects occurred during the lookup. Check whether the final destination is the expected one.',
+    canonicalElsewhereNote:
+      'The declared canonical points to another URL. Check whether this is the preferred address.',
+    h1NoneLabel: 'No H1 found in the analyzed HTML.',
+    h1SingleLabel: '1 H1 found',
+    multipleH1Note: 'H1 headings found',
+    multipleH1Guidance:
+      'Check whether the main heading is clear and whether subheadings follow a consistent hierarchy.',
+    h1CountUnavailableLabel: 'H1 count unavailable in the API response.',
+    h1PartialListTemplate: 'Partial list: showing {shown} of {total} reported H1 headings.',
+    h1PartialEmptyTemplate:
+      'Partial list: the API reported {total} H1 heading(s), but no text was returned.',
     htmlUnavailableTitle: 'HTML analysis unavailable for this response',
     htmlUnavailableReasonLabel: 'Reason:',
     htmlUnavailableFallbackReason:

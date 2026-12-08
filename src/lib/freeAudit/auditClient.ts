@@ -280,6 +280,13 @@ export function normalizeAuditApiResponse(
   const htmlSource = htmlGroup ?? data;
   const reason = asNullableText(data.reason ?? root.reason ?? httpGroup?.reason);
 
+  const h1 = hasHtml
+    ? parseH1List(htmlSource.h1, htmlSource.h1s ?? htmlSource.headings_h1)
+    : [];
+  const rawH1Count =
+    htmlSource.h1Count ?? htmlSource.h1_count ?? htmlSource.headings_h1_count;
+  const h1Count = hasHtml ? asNonNegativeInt(rawH1Count) : null;
+
   return {
     requestedUrl,
     httpStatus: asNullableNumber(
@@ -336,8 +343,32 @@ export function normalizeAuditApiResponse(
         data.x_robots_tag ??
         data.xRobots
     ),
-    h1: hasHtml ? parseH1List(htmlSource.h1, htmlSource.h1s ?? htmlSource.headings_h1) : [],
+    h1Count,
+    h1,
   };
+}
+
+export function doesCanonicalPointElsewhere(
+  canonical: string | null,
+  referenceUrl: string | null
+): boolean {
+  if (!canonical || !referenceUrl) return false;
+  const trimmedCanonical = canonical.trim();
+  const trimmedReference = referenceUrl.trim();
+  if (!trimmedCanonical || !trimmedReference) return false;
+
+  try {
+    const refUrl = new URL(trimmedReference);
+    const resolvedCanonical = new URL(trimmedCanonical, refUrl);
+    if (resolvedCanonical.protocol !== 'http:' && resolvedCanonical.protocol !== 'https:') {
+      return false;
+    }
+    refUrl.hash = '';
+    resolvedCanonical.hash = '';
+    return resolvedCanonical.href !== refUrl.href;
+  } catch {
+    return false;
+  }
 }
 
 export async function runSinglePageAudit(

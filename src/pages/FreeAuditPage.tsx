@@ -6,7 +6,6 @@ import {
   Calendar,
   ChevronRight,
   ExternalLink,
-  Info,
   Loader2,
   Search,
   ShieldCheck,
@@ -18,6 +17,7 @@ import { FREE_AUDIT_CONTENT_BY_LANG } from '../i18n/freeAudit';
 import { buildFreeAuditJsonLd } from '../lib/seoSchemas';
 import { trackAnalyticsEvent } from '../lib/analytics';
 import {
+  doesCanonicalPointElsewhere,
   getAuditApiConfig,
   getTurnstileConfig,
   runSinglePageAudit,
@@ -75,6 +75,8 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
   const [result, setResult] = useState<FreeAuditResult | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
+  const formSectionRef = useRef<HTMLElement | null>(null);
+  const urlInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -185,6 +187,15 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
   const isSubmitDisabled =
     isFormDisabled || isLoading || !turnstileConfig.isConfigured || !turnstileToken;
 
+  const handleScrollToForm = () => {
+    if (urlInputRef.current && !isFormDisabled) {
+      urlInputRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      urlInputRef.current.focus({ preventScroll: true });
+      return;
+    }
+    formSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <main className="bg-white text-slate-900">
       <SEOHead
@@ -204,57 +215,102 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
         jsonLd={jsonLd}
       />
 
-      {/* Breadcrumbs Bar */}
-      <div className="bg-slate-50 border-b border-slate-200/80">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 font-medium"
+      {/* Dark Navy Hero + Smooth Transition to Elevated Audit Form */}
+      <div className="bg-slate-50/80 pb-8 sm:pb-10">
+        <header className="relative overflow-hidden bg-[#030D24] text-white">
+          {/* Decorative soft blue lighting concentrated on the right */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
           >
-            <Link to={currentRoutes.home} className="hover:text-[#1A73E8] transition-colors">
-              {data.meta.breadcrumbHome}
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-            <span className="text-slate-500">{data.meta.breadcrumbTools}</span>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-            <span className="text-slate-900 font-semibold" aria-current="page">
-              {data.meta.breadcrumbCurrent}
-            </span>
-          </nav>
-        </div>
-      </div>
+            <div className="absolute -top-24 right-[-6%] h-[420px] w-[540px] rounded-full bg-[#1A73E8]/32 blur-[90px]" />
+            <div className="absolute -bottom-28 right-[10%] h-[300px] w-[420px] rounded-full bg-[#38BDF8]/22 blur-[85px]" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#020A1E]/92 via-[#041333]/70 to-transparent" />
+          </div>
 
-      {/* Main Content Container */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
-        {/* Hero / Page Header */}
-        <header className="space-y-4 pb-8 border-b border-slate-200">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#1A73E8]">
-            {data.hero.kicker}
-          </p>
+          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10 sm:pt-5 sm:pb-12">
+            {/* Compact Breadcrumb */}
+            <nav
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-1.5 text-xs text-blue-200/75 font-medium mb-4 sm:mb-5"
+            >
+              <Link to={currentRoutes.home} className="hover:text-white transition-colors">
+                {data.meta.breadcrumbHome}
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 text-blue-300/60" aria-hidden="true" />
+              <span className="text-blue-200/75">{data.meta.breadcrumbTools}</span>
+              <ChevronRight className="w-3.5 h-3.5 text-blue-300/60" aria-hidden="true" />
+              <span className="text-white font-semibold" aria-current="page">
+                {data.meta.breadcrumbCurrent}
+              </span>
+            </nav>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 tracking-tight leading-[1.16]">
-            {data.hero.h1}
-          </h1>
+            {/* Two-Column Desktop Hero Layout */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+              {/* Left Column: H1, Revised Description, and Scroll CTA */}
+              <div className="lg:col-span-7 space-y-3.5 sm:space-y-4">
+                <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white tracking-tight leading-[1.12]">
+                  {data.hero.h1}
+                </h1>
 
-          <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-4xl">
-            {data.hero.subtitle}
-          </p>
+                <p className="text-base sm:text-[17px] text-slate-200 leading-relaxed max-w-xl">
+                  {data.hero.subtitle}
+                </p>
 
-          {/* Explicit single-page-per-query scope explanation */}
-          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5 flex items-start gap-3">
-            <Info className="w-5 h-5 text-[#1A73E8] shrink-0 mt-0.5" aria-hidden="true" />
-            <div className="text-sm text-slate-700 leading-relaxed">
-              <span className="font-bold text-slate-900">{data.hero.scopeNoteTitle}: </span>
-              <span>{data.hero.scopeNoteBody}</span>
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={handleScrollToForm}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#1A73E8] hover:bg-[#1765CC] text-sm sm:text-base font-semibold text-white shadow-lg shadow-blue-950/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030D24] focus-visible:ring-blue-400"
+                  >
+                    <span>{data.hero.ctaButtonLabel}</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Right Column: Decorative Illustrative Panel (hidden on mobile) */}
+              <div className="hidden lg:block lg:col-span-5" aria-hidden="true">
+                <div className="relative rounded-2xl border border-blue-300/35 bg-gradient-to-br from-[#0A2254]/85 via-[#071940]/90 to-[#04102C]/95 p-5 shadow-[0_0_45px_rgba(26,115,232,0.28)] backdrop-blur-md">
+                  <div className="rounded-lg border border-blue-300/30 bg-[#081A42]/80 px-3.5 py-2 mb-4 select-none">
+                    <span className="font-mono text-xs tracking-wide text-blue-100/85">
+                      https://
+                    </span>
+                  </div>
+
+                  <div className="divide-y divide-blue-300/15">
+                    <div className="py-2.5 flex items-center justify-between gap-4">
+                      <span className="text-xs font-semibold text-white/95">
+                        {data.results.fields.httpStatus}
+                      </span>
+                      <span className="h-2 w-32 rounded-full bg-blue-200/35" />
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-4">
+                      <span className="text-xs font-semibold text-white/95">
+                        {data.results.fields.canonical}
+                      </span>
+                      <span className="h-2 w-32 rounded-full bg-blue-200/35" />
+                    </div>
+                    <div className="pt-2.5 pb-0.5 flex items-center justify-between gap-4">
+                      <span className="text-xs font-semibold text-white/95">
+                        {data.results.fields.h1}
+                      </span>
+                      <span className="h-2 w-32 rounded-full bg-blue-200/35" />
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </header>
 
-        {/* Interactive Audit Tool Panel */}
-        <section
-          aria-labelledby="free-audit-tool-heading"
-          className="rounded-2xl border border-slate-200 bg-white overflow-hidden"
-        >
+        {/* Elevated Interactive Audit Tool Panel */}
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-5 sm:-mt-6 relative z-20">
+          <section
+            id="free-audit-tool-section"
+            ref={formSectionRef}
+            aria-labelledby="free-audit-tool-heading"
+            className="rounded-2xl border border-slate-200/90 bg-white shadow-lg shadow-slate-900/5 overflow-hidden"
+          >
           <div className="px-5 py-4 sm:px-6 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
             <h2
               id="free-audit-tool-heading"
@@ -297,6 +353,7 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
 
                 <div className="flex flex-col sm:flex-row gap-3">
                   <input
+                    ref={urlInputRef}
                     id="free-audit-url-input"
                     name="url"
                     type="url"
@@ -426,7 +483,7 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                       <dt className="text-xs sm:text-sm font-semibold text-slate-600">
                         {data.results.fields.httpStatus}
                       </dt>
-                      <dd className="sm:col-span-2">
+                      <dd className="sm:col-span-2 space-y-1.5">
                         <span
                           className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md border font-mono tabular-nums text-xs sm:text-sm font-semibold ${getHttpStatusStyle(
                             result.httpStatus
@@ -438,6 +495,11 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                               : String(result.httpStatus)
                             : data.results.emptyFieldLabel}
                         </span>
+                        {result.httpStatus === 200 && (
+                          <p className="text-xs text-slate-600 leading-relaxed">
+                            {data.results.http200Note}
+                          </p>
+                        )}
                       </dd>
                     </div>
 
@@ -486,6 +548,19 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                                 ))}
                               </ol>
                             )}
+                            <p className="text-xs text-slate-600 leading-relaxed">
+                              {result.finalUrl ? (
+                                <>
+                                  {data.results.redirectDestinationPrefix}{' '}
+                                  <span className="font-mono text-slate-800 break-all">
+                                    {result.finalUrl}
+                                  </span>
+                                  . {data.results.redirectDestinationSuffix}
+                                </>
+                              ) : (
+                                data.results.redirectDestinationFallbackNote
+                              )}
+                            </p>
                           </>
                         )}
                       </dd>
@@ -508,17 +583,20 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                           <dt className="text-xs sm:text-sm font-semibold text-slate-600">
                             {data.results.fields.title}
                           </dt>
-                          <dd className="sm:col-span-2 text-sm text-slate-900 space-y-1">
+                          <dd className="sm:col-span-2 text-sm text-slate-900 space-y-1.5">
                             {result.title ? (
                               <>
                                 <p className="font-medium break-words">{result.title}</p>
                                 <p className="text-xs font-mono tabular-nums text-slate-500">
                                   {result.title.length} {data.results.charactersUnit}
                                 </p>
+                                <p className="text-xs text-slate-600 leading-relaxed">
+                                  {data.results.titleMetaGuidance}
+                                </p>
                               </>
                             ) : (
-                              <span className="text-slate-500">
-                                {data.results.emptyFieldLabel}
+                              <span className="text-slate-600">
+                                {data.results.missingInHtmlLabel}
                               </span>
                             )}
                           </dd>
@@ -529,7 +607,7 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                           <dt className="text-xs sm:text-sm font-semibold text-slate-600">
                             {data.results.fields.metaDescription}
                           </dt>
-                          <dd className="sm:col-span-2 text-sm text-slate-900 space-y-1">
+                          <dd className="sm:col-span-2 text-sm text-slate-900 space-y-1.5">
                             {result.metaDescription ? (
                               <>
                                 <p className="leading-relaxed break-words">
@@ -538,10 +616,13 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                                 <p className="text-xs font-mono tabular-nums text-slate-500">
                                   {result.metaDescription.length} {data.results.charactersUnit}
                                 </p>
+                                <p className="text-xs text-slate-600 leading-relaxed">
+                                  {data.results.titleMetaGuidance}
+                                </p>
                               </>
                             ) : (
-                              <span className="text-slate-500">
-                                {data.results.emptyFieldLabel}
+                              <span className="text-slate-600">
+                                {data.results.missingInHtmlLabel}
                               </span>
                             )}
                           </dd>
@@ -552,8 +633,24 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                           <dt className="text-xs sm:text-sm font-semibold text-slate-600">
                             {data.results.fields.canonical}
                           </dt>
-                          <dd className="sm:col-span-2 font-mono text-xs sm:text-sm text-slate-900 break-all">
-                            {result.canonical ?? data.results.emptyFieldLabel}
+                          <dd className="sm:col-span-2 text-xs sm:text-sm text-slate-900 space-y-1.5">
+                            {result.canonical ? (
+                              <>
+                                <p className="font-mono break-all">{result.canonical}</p>
+                                {doesCanonicalPointElsewhere(
+                                  result.canonical,
+                                  result.finalUrl ?? result.requestedUrl
+                                ) && (
+                                  <p className="text-xs text-slate-600 leading-relaxed">
+                                    {data.results.canonicalElsewhereNote}
+                                  </p>
+                                )}
+                              </>
+                            ) : (
+                              <span className="text-slate-600">
+                                {data.results.missingInHtmlLabel}
+                              </span>
+                            )}
                           </dd>
                         </div>
 
@@ -562,8 +659,14 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                           <dt className="text-xs sm:text-sm font-semibold text-slate-600">
                             {data.results.fields.metaRobots}
                           </dt>
-                          <dd className="sm:col-span-2 font-mono text-xs sm:text-sm text-slate-900 break-words">
-                            {result.metaRobots ?? data.results.emptyFieldLabel}
+                          <dd className="sm:col-span-2 text-xs sm:text-sm text-slate-900 break-words">
+                            {result.metaRobots ? (
+                              <span className="font-mono">{result.metaRobots}</span>
+                            ) : (
+                              <span className="text-slate-600">
+                                {data.results.missingInHtmlLabel}
+                              </span>
+                            )}
                           </dd>
                         </div>
 
@@ -572,27 +675,98 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                           <dt className="text-xs sm:text-sm font-semibold text-slate-600">
                             {data.results.fields.h1}
                           </dt>
-                          <dd className="sm:col-span-2 text-sm text-slate-900">
-                            {result.h1.length === 0 ? (
-                              <span className="text-slate-500">
-                                {data.results.emptyFieldLabel}
-                              </span>
-                            ) : result.h1.length === 1 ? (
-                              <p className="font-medium break-words">{result.h1[0]}</p>
-                            ) : (
-                              <div className="space-y-1.5">
-                                <p className="text-xs font-mono tabular-nums text-slate-500">
-                                  {result.h1.length} {data.results.multipleH1Note}
-                                </p>
-                                <ul className="space-y-1.5 list-disc list-inside text-sm text-slate-900">
-                                  {result.h1.map((headingText, idx) => (
-                                    <li key={`${idx}-${headingText}`} className="break-words">
-                                      {headingText}
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            )}
+                          <dd className="sm:col-span-2 text-sm text-slate-900 space-y-2">
+                            {(() => {
+                              const reportedCount = result.h1Count;
+                              const receivedTexts = result.h1;
+                              const isPartial =
+                                reportedCount !== null && reportedCount > receivedTexts.length;
+                              const partialText =
+                                reportedCount !== null
+                                  ? receivedTexts.length > 0
+                                    ? data.results.h1PartialListTemplate
+                                        .replace('{shown}', String(receivedTexts.length))
+                                        .replace('{total}', String(reportedCount))
+                                    : data.results.h1PartialEmptyTemplate.replace(
+                                        '{total}',
+                                        String(reportedCount)
+                                      )
+                                  : '';
+
+                              const renderHeadingList = (items: string[]) =>
+                                items.length === 1 && reportedCount === 1 ? (
+                                  <p className="font-medium break-words">{items[0]}</p>
+                                ) : (
+                                  <ol className="space-y-1.5 text-sm text-slate-900">
+                                    {items.map((headingText, idx) => (
+                                      <li
+                                        key={`${idx}-${headingText}`}
+                                        className="flex items-baseline gap-2 break-words"
+                                      >
+                                        <span className="font-mono text-xs tabular-nums text-slate-500 shrink-0">
+                                          {idx + 1 < 10 ? `0${idx + 1}` : String(idx + 1)}.
+                                        </span>
+                                        <span className="font-medium break-words">
+                                          {headingText}
+                                        </span>
+                                      </li>
+                                    ))}
+                                  </ol>
+                                );
+
+                              if (reportedCount === null) {
+                                return (
+                                  <>
+                                    <p className="text-xs font-medium text-slate-600">
+                                      {data.results.h1CountUnavailableLabel}
+                                    </p>
+                                    {receivedTexts.length > 0 && renderHeadingList(receivedTexts)}
+                                  </>
+                                );
+                              }
+
+                              if (reportedCount === 0) {
+                                return (
+                                  <>
+                                    <p className="text-slate-600">{data.results.h1NoneLabel}</p>
+                                    {receivedTexts.length > 0 && renderHeadingList(receivedTexts)}
+                                  </>
+                                );
+                              }
+
+                              if (reportedCount === 1) {
+                                return (
+                                  <>
+                                    <p className="text-xs font-mono tabular-nums font-semibold text-slate-700">
+                                      {data.results.h1SingleLabel}
+                                    </p>
+                                    {receivedTexts.length > 0 && renderHeadingList(receivedTexts)}
+                                    {isPartial && (
+                                      <p className="text-xs text-slate-600 leading-relaxed">
+                                        {partialText}
+                                      </p>
+                                    )}
+                                  </>
+                                );
+                              }
+
+                              return (
+                                <>
+                                  <p className="text-xs font-mono tabular-nums font-semibold text-slate-700">
+                                    {reportedCount} {data.results.multipleH1Note}
+                                  </p>
+                                  {receivedTexts.length > 0 && renderHeadingList(receivedTexts)}
+                                  {isPartial && (
+                                    <p className="text-xs text-slate-600 leading-relaxed">
+                                      {partialText}
+                                    </p>
+                                  )}
+                                  <p className="text-xs text-slate-600 leading-relaxed">
+                                    {data.results.multipleH1Guidance}
+                                  </p>
+                                </>
+                              );
+                            })()}
                           </dd>
                         </div>
                       </>
@@ -800,10 +974,14 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
               </div>
             </div>
           </div>
-        </section>
+          </section>
+        </div>
+      </div>
 
+      {/* Main Editorial Content Container */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-12">
         {/* Indexable Technical Reference: What We Check */}
-        <section aria-labelledby="what-we-check-heading" className="pt-4 space-y-6">
+        <section aria-labelledby="what-we-check-heading" className="pt-2 space-y-6">
           <div className="space-y-2">
             <h2
               id="what-we-check-heading"

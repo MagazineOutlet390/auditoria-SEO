@@ -17,6 +17,7 @@ export interface FreeAuditResult {
   canonical: string | null;
   metaRobots: string | null;
   xRobotsTag: string | null;
+  h1Count: number | null;
   h1: string[];
 }
 

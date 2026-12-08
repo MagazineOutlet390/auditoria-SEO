@@ -24,6 +24,7 @@ export const FREE_AUDIT_PT: FreeAuditPageContent = {
     h1: 'Auditoria SEO Gratuita',
     subtitle:
       'Cole a URL de uma página para conferir o título, a meta description, a canonical e os sinais que podem afetar a indexação no Google. Veja também o status HTTP e para onde a página redireciona.',
+    ctaButtonLabel: 'Analisar uma URL',
     scopeNoteTitle: 'Escopo da consulta',
     scopeNoteBody:
       'Inspeção pontual de uma URL por consulta, sem rastreamento completo do domínio.',
@@ -78,9 +79,28 @@ export const FREE_AUDIT_PT: FreeAuditPageContent = {
     analyzedLabel: 'URL consultada',
     charactersUnit: 'caracteres',
     emptyFieldLabel: 'Não encontrado / não definido',
+    missingInHtmlLabel: 'Campo ausente ou vazio no HTML analisado.',
     noRedirectsLabel: 'Nenhum redirecionamento (resposta direta)',
     redirectCountLabel: 'redirecionamento(s)',
-    multipleH1Note: 'H1 encontrados na página',
+    titleMetaGuidance:
+      'Revise se a informação principal aparece no início. O texto pode ser cortado nos resultados de busca, dependendo do espaço disponível.',
+    http200Note:
+      'A URL respondeu com sucesso à consulta. A indexação no Google deve ser verificada separadamente.',
+    redirectDestinationPrefix: 'Destino final:',
+    redirectDestinationSuffix: 'Confira se esse é o endereço esperado.',
+    redirectDestinationFallbackNote:
+      'Houve redirecionamento na consulta. Confira se o destino final é o esperado.',
+    canonicalElsewhereNote:
+      'A canonical declarada aponta para outra URL. Confira se esse é o endereço preferido.',
+    h1NoneLabel: 'Nenhum H1 encontrado no HTML analisado.',
+    h1SingleLabel: '1 H1 encontrado',
+    multipleH1Note: 'H1 encontrados',
+    multipleH1Guidance:
+      'Confira se o título principal está claro e se os subtítulos seguem uma hierarquia coerente.',
+    h1CountUnavailableLabel: 'Contagem de H1 indisponível na resposta da API.',
+    h1PartialListTemplate: 'Lista parcial: exibindo {shown} de {total} H1 informados.',
+    h1PartialEmptyTemplate:
+      'Lista parcial: a API informou {total} H1, mas nenhum texto foi retornado.',
     htmlUnavailableTitle: 'Análise HTML indisponível para esta resposta',
     htmlUnavailableReasonLabel: 'Motivo:',
     htmlUnavailableFallbackReason:
