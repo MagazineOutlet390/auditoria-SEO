@@ -103,6 +103,9 @@ export const FREE_AUDIT_ES: FreeAuditPageContent = {
     h1PartialListTemplate: 'Lista parcial: se muestran {shown} de {total} H1 informados.',
     h1PartialEmptyTemplate:
       'Lista parcial: la API informó {total} H1, pero no devolvió ningún texto.',
+    htmlPartialNotice:
+      'Análisis parcial. Mostramos los datos encontrados en el fragmento leído. El recuento de H1 requiere la lectura completa de la página.',
+    missingInPartialHtmlLabel: 'No identificado en el fragmento analizado',
     htmlUnavailableTitle: 'Análisis HTML no disponible para esta respuesta',
     htmlUnavailableReasonLabel: 'Motivo:',
     htmlUnavailableFallbackReason:

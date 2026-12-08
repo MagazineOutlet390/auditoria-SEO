@@ -83,6 +83,8 @@ export interface FreeAuditPageContent {
     h1CountUnavailableLabel: string;
     h1PartialListTemplate: string;
     h1PartialEmptyTemplate: string;
+    htmlPartialNotice: string;
+    missingInPartialHtmlLabel: string;
     htmlUnavailableTitle: string;
     htmlUnavailableReasonLabel: string;
     htmlUnavailableFallbackReason: string;

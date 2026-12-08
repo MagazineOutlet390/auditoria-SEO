@@ -279,13 +279,14 @@ export function normalizeAuditApiResponse(
 
   const htmlSource = htmlGroup ?? data;
   const reason = asNullableText(data.reason ?? root.reason ?? httpGroup?.reason);
+  const isHtmlPartial = reason?.toLowerCase() === 'html_partial';
 
   const h1 = hasHtml
     ? parseH1List(htmlSource.h1, htmlSource.h1s ?? htmlSource.headings_h1)
     : [];
   const rawH1Count =
     htmlSource.h1Count ?? htmlSource.h1_count ?? htmlSource.headings_h1_count;
-  const h1Count = hasHtml ? asNonNegativeInt(rawH1Count) : null;
+  const h1Count = hasHtml && !isHtmlPartial ? asNonNegativeInt(rawH1Count) : null;
 
   return {
     requestedUrl,
@@ -318,6 +319,7 @@ export function normalizeAuditApiResponse(
     redirectCount,
     redirects,
     hasHtml,
+    isHtmlPartial,
     reason,
     title: hasHtml
       ? asNullableText(htmlSource.title ?? htmlSource.pageTitle ?? htmlSource.page_title)

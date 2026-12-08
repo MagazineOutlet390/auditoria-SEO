@@ -6,6 +6,7 @@ import {
   Calendar,
   ChevronRight,
   ExternalLink,
+  Info,
   Loader2,
   Search,
   ShieldCheck,
@@ -477,6 +478,20 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                     </span>
                   </div>
 
+                  {result.hasHtml && result.isHtmlPartial && (
+                    <div
+                      role="status"
+                      data-testid="audit-html-partial"
+                      className="px-4 py-3 bg-slate-50/90 border-b border-slate-200 flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed"
+                    >
+                      <Info
+                        className="w-4 h-4 text-[#1A73E8] shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <p>{data.results.htmlPartialNotice}</p>
+                    </div>
+                  )}
+
                   <dl className="divide-y divide-slate-200 bg-white">
                     {/* 1. HTTP Status */}
                     <div className="px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-4 items-baseline">
@@ -596,7 +611,9 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                               </>
                             ) : (
                               <span className="text-slate-600">
-                                {data.results.missingInHtmlLabel}
+                                {result.isHtmlPartial
+                                  ? data.results.missingInPartialHtmlLabel
+                                  : data.results.missingInHtmlLabel}
                               </span>
                             )}
                           </dd>
@@ -622,7 +639,9 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                               </>
                             ) : (
                               <span className="text-slate-600">
-                                {data.results.missingInHtmlLabel}
+                                {result.isHtmlPartial
+                                  ? data.results.missingInPartialHtmlLabel
+                                  : data.results.missingInHtmlLabel}
                               </span>
                             )}
                           </dd>
@@ -648,7 +667,9 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                               </>
                             ) : (
                               <span className="text-slate-600">
-                                {data.results.missingInHtmlLabel}
+                                {result.isHtmlPartial
+                                  ? data.results.missingInPartialHtmlLabel
+                                  : data.results.missingInHtmlLabel}
                               </span>
                             )}
                           </dd>
@@ -664,7 +685,9 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                               <span className="font-mono">{result.metaRobots}</span>
                             ) : (
                               <span className="text-slate-600">
-                                {data.results.missingInHtmlLabel}
+                                {result.isHtmlPartial
+                                  ? data.results.missingInPartialHtmlLabel
+                                  : data.results.missingInHtmlLabel}
                               </span>
                             )}
                           </dd>
@@ -677,7 +700,7 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                           </dt>
                           <dd className="sm:col-span-2 text-sm text-slate-900 space-y-2">
                             {(() => {
-                              const reportedCount = result.h1Count;
+                              const reportedCount = result.isHtmlPartial ? null : result.h1Count;
                               const receivedTexts = result.h1;
                               const isPartial =
                                 reportedCount !== null && reportedCount > receivedTexts.length;
@@ -790,7 +813,9 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                             {data.results.htmlUnavailableReasonLabel}{' '}
                           </span>
                           <span className="font-mono break-words">
-                            {result.reason ?? data.results.htmlUnavailableFallbackReason}
+                            {result.isHtmlPartial
+                              ? data.results.htmlPartialNotice
+                              : result.reason ?? data.results.htmlUnavailableFallbackReason}
                           </span>
                         </p>
                         <p className="text-amber-900">{data.results.htmlUnavailableNote}</p>

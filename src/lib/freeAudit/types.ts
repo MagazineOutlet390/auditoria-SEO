@@ -11,6 +11,7 @@ export interface FreeAuditResult {
   redirectCount: number;
   redirects: RedirectHop[];
   hasHtml: boolean;
+  isHtmlPartial: boolean;
   reason: string | null;
   title: string | null;
   metaDescription: string | null;

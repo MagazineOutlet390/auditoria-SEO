@@ -101,6 +101,9 @@ export const FREE_AUDIT_EN: FreeAuditPageContent = {
     h1PartialListTemplate: 'Partial list: showing {shown} of {total} reported H1 headings.',
     h1PartialEmptyTemplate:
       'Partial list: the API reported {total} H1 heading(s), but no text was returned.',
+    htmlPartialNotice:
+      'Partial analysis. We display the data found in the analyzed snippet. H1 count requires reading the full page.',
+    missingInPartialHtmlLabel: 'Not identified in the analyzed snippet',
     htmlUnavailableTitle: 'HTML analysis unavailable for this response',
     htmlUnavailableReasonLabel: 'Reason:',
     htmlUnavailableFallbackReason:
