@@ -5,57 +5,57 @@ export const FREE_AUDIT_EN: FreeAuditPageContent = {
   ogLocale: 'en_US',
   ogLocaleAlternates: ['pt_BR', 'es_ES'],
   meta: {
-    title: 'Free SEO Audit Tool (Single-Page URL Inspector) | Auditoria SEO',
+    title: 'Free SEO Audit Tool | Auditoria SEO',
     description:
-      'Analyze one page per query: inspect HTTP status code, final URL, redirect chain, title tag, meta description, canonical, meta robots, X-Robots-Tag, and H1.',
-    ogTitle: 'Free SEO Audit Tool | Single-Page URL Inspector | Auditoria SEO',
+      'Run a free single-page SEO audit. Check HTTP status, redirects, canonical tag, meta robots, title, and H1.',
+    ogTitle: 'Free SEO Audit Tool | Auditoria SEO',
     ogDescription:
-      'Check critical technical SEO signals for any individual URL on screen: HTTP status, redirects, canonical tag, indexing directives, title, description, and H1.',
+      'Run a free single-page SEO audit. Check HTTP status, redirects, canonical tag, meta robots, title, and H1.',
     ogImageAlt: 'Free SEO Audit Tool — Single-page technical SEO inspection',
     breadcrumbHome: 'Home',
     breadcrumbTools: 'Tools',
     breadcrumbCurrent: 'Free SEO Audit',
-    schemaAppName: 'Free Single-Page SEO Audit Tool — Auditoria SEO',
+    schemaAppName: 'Free SEO Audit Tool — Auditoria SEO',
     schemaAppDescription:
-      'Free single-page technical SEO inspection tool to check HTTP status, redirect chain, final URL, canonical tag, meta robots, X-Robots-Tag, title, meta description, and H1.',
+      'Run a free single-page SEO audit. Check HTTP status, redirects, canonical tag, meta robots, title, and H1.',
   },
   hero: {
     kicker: 'Technical Tool · On-Page Inspection',
     h1: 'Free SEO Audit',
     subtitle:
-      'Inspect the core technical and indexing signals of a single URL in one lookup, with direct visibility into HTTP status, redirect hops, crawl directives, and primary on-page tags.',
+      'Paste a page URL to check its title, meta description, canonical tag, and the signals that can affect Google indexing. You can also see the HTTP status code and where the page redirects.',
     scopeNoteTitle: 'Query scope',
-    scopeNoteBody:
-      'This tool analyzes exactly one page per query (the submitted URL and any redirect hops leading to its final URL), without performing a full-domain crawl.',
+    scopeNoteBody: 'Single-URL spot check per lookup, without crawling the full domain.',
   },
   tool: {
     formTitle: 'Inspect page URL',
     urlLabel: 'Page URL to analyze',
     urlPlaceholder: 'https://www.example.com/page',
-    urlHint:
-      'Enter a public URL with http:// or https://. The tool analyzes one page per query and renders results right on this screen.',
+    urlHint: 'Enter a public URL starting with http:// or https://.',
     submitButton: 'Analyze page',
     analyzingButton: 'Analyzing page...',
-    singlePageRule: '1 page per query · Results render on screen without generating indexable URLs',
+    singlePageRule:
+      'The tool analyzes one page at a time and displays the result on this screen.',
     previewDisabledTitle: 'Submission disabled in preview environment',
     previewDisabledBody:
-      'The POST /v1/audit client integration is wired for a configurable API base URL, while live submission stays disabled until the public audit API is active. No simulated data is shown as real output.',
+      'Live submissions are disabled in this preview environment. No simulated data is shown as real output.',
     previewEndpointLabel: 'Configured endpoint:',
-    emptyStateTitle: 'Signals displayed after a real audit',
+    emptyStateTitle: 'What the analysis checks',
     emptyStateBody:
-      'Once the public audit API is connected and you click Analyze page, this panel displays only real server-extracted text values across the 9 technical checks below.',
+      'After running a lookup, you will see the data collected from the URL in the fields below.',
     loadingLabel: 'Fetching HTTP headers, redirect chain, and page metadata...',
     turnstile: {
       label: 'Security verification (Cloudflare Turnstile)',
       pendingHint: 'Complete the Cloudflare Turnstile check before analyzing the page.',
       verifiedHint: 'Verification complete. You can now analyze a page.',
       disabledPreviewNotice:
-        'Cloudflare Turnstile verification and form submission remain disabled until the public audit API URL is configured.',
+        'Cloudflare Turnstile verification and form submission remain disabled in this preview environment.',
       missingKeyNotice:
         'Cloudflare Turnstile verification requires configuring the public site key.',
       requiredError: 'Complete the Cloudflare Turnstile verification before submitting.',
       widgetError: 'Could not validate the security check. Please try again.',
-      resetNotice: 'Verification reset after the previous attempt. Complete it again for another lookup.',
+      resetNotice:
+        'Verification reset after the previous attempt. Complete it again for another lookup.',
     },
     validationErrors: {
       empty: 'Enter a valid URL to analyze.',
@@ -64,8 +64,7 @@ export const FREE_AUDIT_EN: FreeAuditPageContent = {
       private_host: 'Please enter a publicly accessible internet domain.',
     },
     apiErrors: {
-      API_NOT_CONFIGURED:
-        'The public audit API is not yet available in this preview environment.',
+      API_NOT_CONFIGURED: 'Live submissions are disabled in this preview environment.',
       TURNSTILE_REQUIRED: 'Complete the Cloudflare Turnstile verification before submitting.',
       INVALID_URL: 'The submitted URL could not be validated for inspection.',
       TIMEOUT: 'The target page timed out before responding.',
@@ -100,82 +99,87 @@ export const FREE_AUDIT_EN: FreeAuditPageContent = {
       h1: 'H1',
     },
     proAuditCta: {
-      eyebrow: 'Need to audit beyond a single URL?',
-      heading: 'Request a professional full-site SEO audit',
+      eyebrow: 'Next step',
+      heading: 'Want to know what to fix first in your website SEO?',
       description:
-        'This free check inspects one URL at a time. In a specialist-led professional audit, we evaluate full-domain crawlability, site architecture, Core Web Vitals, search intent, and a prioritized technical roadmap.',
+        'If you spotted an issue or want to understand why your most important pages are not showing up in search, a professional audit evaluates the entire site and delivers an action plan prioritized by business impact.',
       primaryLinkLabel: 'Request a professional SEO audit',
-      secondaryLinkLabel: 'Chat with an SEO specialist on WhatsApp',
+      secondaryLinkLabel: 'Explore US SEO services',
     },
   },
   editorial: {
     whatWeCheckTitle: 'What this free audit checks per query',
     whatWeCheckLead:
-      'Each query inspects the live HTTP response and HTML document of the requested URL, surfacing the nine foundational signals behind indexing, redirect hygiene, and on-page clarity.',
+      'Each query reads the HTTP response and received HTML document for the requested URL, surfacing nine core signals behind response status, redirects, indexing directives, and page metadata.',
     checks: [
       {
         signal: 'HTTP Status',
-        summary: 'Status code returned by the final URL (such as 200, 301, 404, or 500).',
+        summary:
+          'Response code returned by the final resolved URL after any redirects (such as 200, 404, or 500).',
         whyItMatters:
-          '4xx and 5xx responses prevent indexing, while a clean 200 confirms search engines can retrieve the page.',
+          'This status reflects how the final destination responded, separate from intermediate 301, 302, 307, or 308 codes recorded in the redirects step.',
       },
       {
         signal: 'Redirects & Final URL',
-        summary: 'Step-by-step chain of 301/302/307/308 redirects down to the resolved URL.',
+        summary:
+          'Number of redirect hops recorded before reaching the resolved final URL.',
         whyItMatters:
-          'Multi-hop redirect chains waste crawl budget, add latency, and weaken canonical link equity.',
+          'Inspecting the redirect chain helps uncover unnecessary hops, routing loops, and unexpected destinations that add latency.',
       },
       {
         signal: 'Canonical',
-        summary: 'Target URL declared in the HTML <link rel="canonical"> tag.',
+        summary:
+          'Preferred URL declared by the site itself in the <link rel="canonical"> tag of the received HTML.',
         whyItMatters:
-          'Guides Google toward the authoritative URL to index and prevents duplication across URL parameters or variants.',
+          'Serves as a consolidation hint for URL variations, though Google may choose a different canonical URL based on other page signals.',
       },
       {
         signal: 'Meta robots & X-Robots-Tag',
-        summary: 'Indexing and link-following directives from both HTML metadata and HTTP headers.',
+        summary:
+          'Indexing and link-following directives extracted from the HTML meta tag and HTTP response header.',
         whyItMatters:
-          'A leftover noindex directive — in either HTML or the HTTP X-Robots-Tag header — drops the page from search results.',
+          'A noindex directive instructs search engines not to show the page in search results, but Google must be able to access the URL to read that directive.',
       },
       {
         signal: 'Title & Meta description',
-        summary: 'Exact <title> element and meta description string exposed to search engines.',
+        summary:
+          'Exact <title> and meta description tag values extracted from the received HTML document.',
         whyItMatters:
-          'Establishes topical relevance for commercial queries and directly impacts organic click-through rates (CTR).',
+          'Helps confirm whether the page title and summary description are properly defined without unintended omissions in the server-returned HTML.',
       },
       {
         signal: 'H1',
-        summary: 'Primary <h1> heading text extracted from the rendered page structure.',
+        summary: 'Primary <h1> heading(s) extracted directly from the received HTML document.',
         whyItMatters:
-          'Confirms clear page hierarchy and topic alignment for both users and search engine crawlers.',
+          'Lets you verify the presence, count, and clarity of the main structural heading inside the HTML returned for the URL.',
       },
     ],
-    scopeTitle: 'Single-page spot check vs. full professional SEO audit',
+    scopeTitle: 'What the free spot check delivers vs. a professional SEO audit',
     scopeLead:
-      'Knowing when a quick single-URL check suffices and when a site-wide specialist audit is warranted prevents blind spots.',
+      'Compare what each option delivers to pick the right level of analysis for your site.',
     scopeComparison: {
       freeLabel: 'Free SEO Audit (1 page per query)',
       freeItems: [
-        'Inspects exactly 1 URL per query directly on screen.',
-        'Checks HTTP status, redirect chain, canonical, and robots directives.',
-        'Extracts title tag, meta description, and H1 heading safely as text.',
-        'Built for fast validation after publishing, migrating, or updating a URL.',
+        'Delivers an on-screen inspection of 1 URL per query.',
+        'Shows the final HTTP status, resolved URL, and redirect count.',
+        'Extracts canonical, meta robots, X-Robots-Tag, title, meta description, and H1 from the received HTML.',
+        'Supports quick spot checks after publishing, updating, or migrating a page.',
       ],
       proLabel: 'Professional SEO Audit (Specialist-Led)',
       proItems: [
-        'Audits the entire domain: internal linking, orphan URLs, and crawl depth.',
-        'Evaluates Core Web Vitals, JavaScript rendering, sitemaps, and robots.txt.',
-        'Diagnoses keyword cannibalization, thin content, and search intent gaps.',
-        'Delivers a prioritized technical action plan built around commercial impact.',
+        'Delivers a full-domain assessment covering site architecture, internal linking, orphan URLs, and duplication.',
+        'Evaluates Core Web Vitals, rendering behavior, XML sitemaps, and robots.txt rules.',
+        'Identifies keyword cannibalization, search intent gaps, and technical bottlenecks.',
+        'Delivers an actionable roadmap prioritized by commercial business impact.',
       ],
     },
     faqTitle: 'Frequently asked questions about the Free SEO Audit',
-    faqLead: 'Clear answers regarding single-page scope, preview behavior, and technical checks.',
+    faqLead: 'Clear answers regarding scope, status codes, and how to interpret results.',
     faqs: [
       {
         question: 'Does this tool crawl my entire website at once?',
         answer:
-          'No. The Free SEO Audit analyzes exactly one page per query — the URL you submit and any redirects leading to its final URL. Evaluating an entire site requires a full professional technical audit.',
+          'No. The tool analyzes one page per lookup — the submitted URL and any redirects leading to its final destination. Evaluating every URL across a domain requires a full-site crawl or a comprehensive technical SEO audit.',
       },
       {
         question: 'Are inspection results saved or turned into indexable pages?',
@@ -183,14 +187,14 @@ export const FREE_AUDIT_EN: FreeAuditPageContent = {
           'No. Results render strictly in your browser view during the current session without creating query-string URLs or public report pages.',
       },
       {
-        question: 'Why might submission be disabled in the preview environment?',
+        question: 'Does an HTTP 200 status mean my page is indexed?',
         answer:
-          'While the public audit backend (/v1/audit) is not yet enabled in preview, submission stays disabled intentionally so no fake or simulated scan results are presented as real output.',
+          'An HTTP 200 status means the URL responded successfully to the lookup. To find out whether a URL on your site is indexed, check the URL Inspection tool in Google Search Console.',
       },
       {
         question: 'What is the difference between Meta robots and X-Robots-Tag?',
         answer:
-          'Meta robots lives inside the HTML <head>, whereas X-Robots-Tag is transmitted inside the HTTP response headers. Both govern search indexing, so checking both avoids silent deindexing.',
+          'Meta robots lives inside the HTML <head> (<meta name="robots">), whereas X-Robots-Tag is sent in the HTTP response headers. In either case, Google must be able to access the URL without being blocked to read directives such as noindex.',
       },
     ],
   },

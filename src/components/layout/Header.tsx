@@ -72,11 +72,15 @@ export const Header: React.FC = () => {
 
         {/* Zone 2: Navigation Links (Clean unboxed text links) */}
         <nav
-          className="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] xl:text-sm font-medium text-slate-600"
+          className="hidden xl:flex items-center gap-3.5 2xl:gap-5 text-[13px] 2xl:text-sm font-medium text-slate-600"
           aria-label={t.nav.home}
         >
           {navLinks.map((link) => {
-            const isActive = location.pathname === link.path;
+            const normalizedPathname =
+              location.pathname.length > 1 && location.pathname.endsWith('/')
+                ? location.pathname.slice(0, -1)
+                : location.pathname;
+            const isActive = normalizedPathname === link.path;
             return (
               <Link
                 key={link.path}
@@ -128,8 +132,8 @@ export const Header: React.FC = () => {
           )}
         </div>
 
-        {/* Mobile / Tablet Header Zone: Selector (<md) + Hamburger (<lg) */}
-        <div className="flex lg:hidden items-center gap-2">
+        {/* Mobile / Tablet Header Zone: Selector (<md) + Hamburger (<xl) */}
+        <div className="flex xl:hidden items-center gap-2">
           <div className="md:hidden">
             <LanguageSelector />
           </div>
@@ -148,7 +152,7 @@ export const Header: React.FC = () => {
 
       {/* Mobile / Tablet Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-slate-200 bg-white px-4 pt-3 pb-6 space-y-4 shadow-lg animate-in slide-in-from-top duration-200">
+        <div className="xl:hidden border-b border-slate-200 bg-white px-4 pt-3 pb-6 space-y-4 shadow-lg animate-in slide-in-from-top duration-200">
           {/* Language Pills in Mobile Drawer */}
           <div>
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5 px-1">
@@ -159,7 +163,11 @@ export const Header: React.FC = () => {
 
           <div className="flex flex-col space-y-1 pt-1 border-t border-slate-100">
             {navLinks.map((link) => {
-              const isActive = location.pathname === link.path;
+              const normalizedPathname =
+                location.pathname.length > 1 && location.pathname.endsWith('/')
+                  ? location.pathname.slice(0, -1)
+                  : location.pathname;
+              const isActive = normalizedPathname === link.path;
               return (
                 <Link
                   key={link.path}

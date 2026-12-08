@@ -23,6 +23,7 @@ export interface SiteTranslations {
     googleAds: string;
     modernization: string;
     blog: string;
+    freeAudit: string;
     usaAgency: string;
     whatsappCta: string;
     menuOpen: string;
@@ -328,6 +329,9 @@ export interface SiteTranslations {
     nextStrategicStep: string;
     nextStrategicText: string;
     nextStrategicCta: string;
+    freeAuditCalloutAria: string;
+    freeAuditCalloutLead: string;
+    freeAuditCalloutLink: string;
     relatedTopics: string;
     recommendedArticles: string;
     notFoundTitle: string;
@@ -369,6 +373,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       googleAds: 'Google Ads',
       modernization: 'Modernização de Sites',
       blog: 'Blog',
+      freeAudit: 'Auditoria SEO Gratuita',
       usaAgency: 'SEO nos Estados Unidos',
       whatsappCta: 'Falar no WhatsApp',
       menuOpen: 'Abrir menu de navegação',
@@ -1120,6 +1125,9 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       nextStrategicStep: 'Próximo passo estratégico',
       nextStrategicText: 'Quer analisar a situação técnica do seu site ou posicionar sua empresa no Google Maps?',
       nextStrategicCta: 'Conhecer nossos planos de SEO',
+      freeAuditCalloutAria: 'Auditoria SEO Gratuita por URL',
+      freeAuditCalloutLead: 'Quer conferir o título, a canonical e outros sinais SEO de uma página?',
+      freeAuditCalloutLink: 'Faça uma auditoria SEO gratuita',
       relatedTopics: 'Tópicos relacionados:',
       recommendedArticles: 'Artigos Recomendados',
       notFoundTitle: 'Artigo não encontrado',
@@ -1160,6 +1168,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       googleAds: 'Google Ads',
       modernization: 'Modernización Web',
       blog: 'Blog',
+      freeAudit: 'Auditoría SEO Gratis',
       usaAgency: 'SEO en Estados Unidos',
       whatsappCta: 'Hablar por WhatsApp',
       menuOpen: 'Abrir menú de navegación',
@@ -1911,6 +1920,9 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       nextStrategicStep: 'Próximo paso estratégico',
       nextStrategicText: '¿Desea evaluar el estado técnico de su sitio o posicionar su negocio en Google Maps?',
       nextStrategicCta: 'Conocer nuestros planes de SEO',
+      freeAuditCalloutAria: 'Auditoría SEO Gratis por URL',
+      freeAuditCalloutLead: '¿Quieres revisar el título, la etiqueta canonical y otras señales SEO de una página?',
+      freeAuditCalloutLink: 'Haz una auditoría SEO gratis',
       relatedTopics: 'Temas relacionados:',
       recommendedArticles: 'Artículos Recomendados',
       notFoundTitle: 'Artículo no encontrado',
@@ -1951,6 +1963,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       googleAds: 'Google Ads',
       modernization: 'Website Modernization',
       blog: 'Blog',
+      freeAudit: 'Free SEO Audit',
       usaAgency: 'SEO Agency USA',
       whatsappCta: 'Chat on WhatsApp',
       menuOpen: 'Open navigation menu',
@@ -2702,6 +2715,9 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       nextStrategicStep: 'Next strategic step',
       nextStrategicText: 'Want to assess your website technical health or dominate Google Maps?',
       nextStrategicCta: 'Explore our SEO plans',
+      freeAuditCalloutAria: 'Free Single-Page SEO Audit',
+      freeAuditCalloutLead: 'Want to check a page’s title, canonical tag, and other core SEO signals?',
+      freeAuditCalloutLink: 'Run a free SEO audit',
       relatedTopics: 'Related topics:',
       recommendedArticles: 'Recommended Articles',
       notFoundTitle: 'Article not found',

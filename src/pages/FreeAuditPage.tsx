@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowRight,
+  Calendar,
   ChevronRight,
   ExternalLink,
   Info,
@@ -10,6 +11,7 @@ import {
   Search,
   ShieldCheck,
 } from 'lucide-react';
+import { SITE_CONFIG } from '../data/siteData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getHreflangs, ROUTES_BY_LANG } from '../i18n/routes';
 import { FREE_AUDIT_CONTENT_BY_LANG } from '../i18n/freeAudit';
@@ -666,37 +668,135 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
               </div>
 
               <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <Link
-                  to={`${currentRoutes.home}#auditorias`}
-                  onClick={() =>
-                    trackAnalyticsEvent('free_audit_pro_cta_click', {
-                      page_language: data.htmlLang,
-                      cta_location: 'below_result_primary',
-                      page_path: location.pathname,
-                    })
-                  }
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-blue-600 text-sm font-semibold text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 focus-visible:ring-blue-400 whitespace-nowrap"
-                >
-                  <span>{data.results.proAuditCta.primaryLinkLabel}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
+                {lang === 'pt' ? (
+                  <>
+                    <a
+                      href={getWhatsAppUrl(
+                        data.results.proAuditCta.whatsappMessage || t.whatsappMessages.seoServices
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackAnalyticsEvent('free_audit_pro_cta_click', {
+                          page_language: data.htmlLang,
+                          cta_location: 'below_result_whatsapp_primary',
+                          page_path: location.pathname,
+                        })
+                      }
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-blue-600 text-sm font-semibold text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 focus-visible:ring-blue-400 whitespace-nowrap"
+                    >
+                      <span>{data.results.proAuditCta.primaryLinkLabel}</span>
+                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                    </a>
 
-                <a
-                  href={getWhatsAppUrl(t.whatsappMessages.seoServices)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackAnalyticsEvent('free_audit_pro_cta_click', {
-                      page_language: data.htmlLang,
-                      cta_location: 'below_result_whatsapp',
-                      page_path: location.pathname,
-                    })
-                  }
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-700 hover:border-slate-500 text-sm font-semibold text-slate-200 hover:text-white transition-colors whitespace-nowrap"
-                >
-                  <span>{data.results.proAuditCta.secondaryLinkLabel}</span>
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
+                    <Link
+                      to={`${currentRoutes.home}#auditorias`}
+                      onClick={() =>
+                        trackAnalyticsEvent('free_audit_pro_cta_click', {
+                          page_language: data.htmlLang,
+                          cta_location: 'below_result_plans',
+                          page_path: location.pathname,
+                        })
+                      }
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-700 hover:border-slate-500 text-sm font-semibold text-slate-200 hover:text-white transition-colors whitespace-nowrap"
+                    >
+                      <span>{data.results.proAuditCta.secondaryLinkLabel}</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  </>
+                ) : lang === 'en' ? (
+                  <>
+                    {SITE_CONFIG.calendlyUsaUrl ? (
+                      <a
+                        href={SITE_CONFIG.calendlyUsaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => {
+                          trackAnalyticsEvent('calendly_click', {
+                            page_language: data.htmlLang,
+                            cta_location: 'below_result_primary',
+                            page_path: location.pathname,
+                          });
+                          trackAnalyticsEvent('free_audit_pro_cta_click', {
+                            page_language: data.htmlLang,
+                            cta_location: 'below_result_calendly_primary',
+                            page_path: location.pathname,
+                          });
+                        }}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-blue-600 text-sm font-semibold text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 focus-visible:ring-blue-400 whitespace-nowrap"
+                      >
+                        <Calendar className="w-4 h-4" aria-hidden="true" />
+                        <span>{data.results.proAuditCta.primaryLinkLabel}</span>
+                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <Link
+                        to={`${currentRoutes.usaAgency}#consultation`}
+                        onClick={() =>
+                          trackAnalyticsEvent('free_audit_pro_cta_click', {
+                            page_language: data.htmlLang,
+                            cta_location: 'below_result_calendly_fallback',
+                            page_path: location.pathname,
+                          })
+                        }
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-blue-600 text-sm font-semibold text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 focus-visible:ring-blue-400 whitespace-nowrap"
+                      >
+                        <Calendar className="w-4 h-4" aria-hidden="true" />
+                        <span>{data.results.proAuditCta.primaryLinkLabel}</span>
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </Link>
+                    )}
+
+                    <Link
+                      to={currentRoutes.usaAgency}
+                      onClick={() =>
+                        trackAnalyticsEvent('free_audit_pro_cta_click', {
+                          page_language: data.htmlLang,
+                          cta_location: 'below_result_usa_services',
+                          page_path: location.pathname,
+                        })
+                      }
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-700 hover:border-slate-500 text-sm font-semibold text-slate-200 hover:text-white transition-colors whitespace-nowrap"
+                    >
+                      <span>{data.results.proAuditCta.secondaryLinkLabel}</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      to={`${currentRoutes.home}#auditorias`}
+                      onClick={() =>
+                        trackAnalyticsEvent('free_audit_pro_cta_click', {
+                          page_language: data.htmlLang,
+                          cta_location: 'below_result_primary',
+                          page_path: location.pathname,
+                        })
+                      }
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-blue-600 text-sm font-semibold text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 focus-visible:ring-blue-400 whitespace-nowrap"
+                    >
+                      <span>{data.results.proAuditCta.primaryLinkLabel}</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </Link>
+
+                    <a
+                      href={getWhatsAppUrl(t.whatsappMessages.seoServices)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackAnalyticsEvent('free_audit_pro_cta_click', {
+                          page_language: data.htmlLang,
+                          cta_location: 'below_result_whatsapp',
+                          page_path: location.pathname,
+                        })
+                      }
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-700 hover:border-slate-500 text-sm font-semibold text-slate-200 hover:text-white transition-colors whitespace-nowrap"
+                    >
+                      <span>{data.results.proAuditCta.secondaryLinkLabel}</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  </>
+                )}
               </div>
             </div>
           </div>

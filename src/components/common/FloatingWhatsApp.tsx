@@ -17,21 +17,24 @@ const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-6' 
 
 export const FloatingWhatsApp: React.FC = () => {
   const location = useLocation();
-  const { t, getWhatsAppUrl } = useLanguage();
+  const { lang, t, getWhatsAppUrl } = useLanguage();
 
   const routeKey = getRouteKeyFromPathname(location.pathname);
 
-  // STRICT REQUIREMENT: Only display on Home, SEO Services, Google Ads, and Modernization.
-  // NEVER show on blog pages or US Market Landing Pages (usaAgency).
+  // STRICT REQUIREMENT: Never show on blog pages or US Market Landing Pages (usaAgency).
+  // On Free SEO Audit, show WhatsApp strictly on the Brazilian (pt) route.
   if (routeKey === 'usaAgency') {
     return null;
   }
+
+  const isPtFreeAudit = routeKey === 'freeAudit' && lang === 'pt';
 
   const isAllowed =
     routeKey === 'home' ||
     routeKey === 'seoServices' ||
     routeKey === 'googleAds' ||
-    routeKey === 'modernization';
+    routeKey === 'modernization' ||
+    isPtFreeAudit;
 
   if (!isAllowed) {
     return null;
@@ -39,7 +42,7 @@ export const FloatingWhatsApp: React.FC = () => {
 
   // Contextual messages per page
   let contextualMessage = t.whatsappMessages.default;
-  if (routeKey === 'seoServices') {
+  if (routeKey === 'seoServices' || isPtFreeAudit) {
     contextualMessage = t.whatsappMessages.seoServices;
   } else if (routeKey === 'googleAds') {
     contextualMessage = t.whatsappMessages.googleAds;

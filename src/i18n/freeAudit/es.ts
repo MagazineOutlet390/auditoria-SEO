@@ -5,57 +5,58 @@ export const FREE_AUDIT_ES: FreeAuditPageContent = {
   ogLocale: 'es_ES',
   ogLocaleAlternates: ['pt_BR', 'en_US'],
   meta: {
-    title: 'Auditoría SEO Gratuita de URL | Inspección Técnica | Auditoria SEO',
+    title: 'Auditoría SEO Gratuita de URL | Auditoria SEO',
     description:
-      'Analiza una página por consulta: revisa estado HTTP, URL final, redirecciones, title, meta description, canonical, meta robots, X-Robots-Tag y H1.',
+      'Haz una auditoría SEO gratuita de una página. Revisa estado HTTP, redirecciones, canonical, meta robots, título y H1.',
     ogTitle: 'Auditoría SEO Gratuita de URL | Auditoria SEO',
     ogDescription:
-      'Inspecciona señales técnicas clave de una página en la misma pantalla: estado HTTP, redirecciones, canonical, directivas de indexación, title, description y H1.',
+      'Haz una auditoría SEO gratuita de una página. Revisa estado HTTP, redirecciones, canonical, meta robots, título y H1.',
     ogImageAlt: 'Auditoría SEO Gratuita — Inspección técnica de una página por URL',
     breadcrumbHome: 'Inicio',
     breadcrumbTools: 'Herramientas',
     breadcrumbCurrent: 'Auditoría SEO Gratuita',
-    schemaAppName: 'Auditoría SEO Gratuita por URL — Auditoria SEO',
+    schemaAppName: 'Auditoría SEO Gratuita de URL — Auditoria SEO',
     schemaAppDescription:
-      'Herramienta técnica de inspección puntual de una página por consulta para estado HTTP, redirecciones, canonical, meta robots, X-Robots-Tag, title, meta description y H1.',
+      'Haz una auditoría SEO gratuita de una página. Revisa estado HTTP, redirecciones, canonical, meta robots, título y H1.',
   },
   hero: {
     kicker: 'Herramienta Técnica · Inspección On-Page',
     h1: 'Auditoría SEO Gratuita',
     subtitle:
-      'Inspecciona las principales señales técnicas y de indexación de una URL específica en una sola consulta, con lectura directa del estado HTTP, cadena de redirecciones, directivas de rastreo y elementos on-page esenciales.',
+      'Pega la URL de una página para revisar el título, la meta description, la etiqueta canonical y las señales que pueden afectar la indexación en Google. Consulta también el código de estado HTTP y hacia dónde redirige la página.',
     scopeNoteTitle: 'Alcance de la consulta',
-    scopeNoteBody:
-      'Esta herramienta analiza exactamente una página por consulta (la URL ingresada y su posible cadena de redirecciones hasta la URL final), sin rastrear todo el dominio.',
+    scopeNoteBody: 'Inspección puntual de una URL por consulta, sin rastrear todo el dominio.',
   },
   tool: {
     formTitle: 'Inspeccionar URL de la página',
     urlLabel: 'URL de la página para analizar',
     urlPlaceholder: 'https://www.ejemplo.com/pagina',
-    urlHint:
-      'Ingresa una URL pública con http:// o https://. La herramienta analiza una página por consulta y muestra el resultado en esta misma pantalla.',
+    urlHint: 'Ingresa una URL pública con http:// o https://.',
     submitButton: 'Analizar página',
     analyzingButton: 'Analizando página...',
-    singlePageRule: '1 página por consulta · Resultado mostrado en pantalla sin generar URLs indexables',
+    singlePageRule:
+      'La herramienta analiza una página por vez y muestra el resultado en esta pantalla.',
     previewDisabledTitle: 'Envío deshabilitado en el entorno de vista previa',
     previewDisabledBody:
-      'La integración con POST /v1/audit está preparada para una dirección de API configurable, pero el envío permanece deshabilitado mientras la API pública no esté disponible en este entorno. No se muestran datos simulados como resultados reales.',
+      'El envío de consultas está deshabilitado en este entorno de vista previa. No se muestran datos simulados como resultados reales.',
     previewEndpointLabel: 'Endpoint configurado:',
-    emptyStateTitle: 'Señales mostradas tras un análisis real',
+    emptyStateTitle: 'Qué verifica el análisis',
     emptyStateBody:
-      'Cuando la API pública de auditoría esté disponible y pulses Analizar página, esta sección mostrará únicamente los datos reales extraídos como texto para las 9 señales.',
+      'Tras la consulta, verás los datos recopilados de la URL en los campos siguientes.',
     loadingLabel: 'Consultando cabeceras HTTP, redirecciones y metadatos de la URL...',
     turnstile: {
       label: 'Verificación de seguridad (Cloudflare Turnstile)',
       pendingHint: 'Completa la verificación de Cloudflare Turnstile antes de analizar la página.',
       verifiedHint: 'Verificación completada. Ya puedes analizar una página.',
       disabledPreviewNotice:
-        'La verificación Cloudflare Turnstile y el envío del formulario permanecen deshabilitados mientras la URL de la API pública no esté configurada.',
+        'La verificación Cloudflare Turnstile y el envío del formulario permanecen deshabilitados en este entorno de vista previa.',
       missingKeyNotice:
         'La verificación Cloudflare Turnstile requiere configurar la clave pública del sitio.',
-      requiredError: 'Completa la verificación de seguridad (Cloudflare Turnstile) antes de enviar.',
+      requiredError:
+        'Completa la verificación de seguridad (Cloudflare Turnstile) antes de enviar.',
       widgetError: 'No se pudo validar la verificación de seguridad. Inténtalo de nuevo.',
-      resetNotice: 'La verificación se restableció tras el intento anterior. Confirma de nuevo para otra consulta.',
+      resetNotice:
+        'La verificación se restableció tras el intento anterior. Confirma de nuevo para otra consulta.',
     },
     validationErrors: {
       empty: 'Ingresa una URL válida para analizar.',
@@ -65,7 +66,7 @@ export const FREE_AUDIT_ES: FreeAuditPageContent = {
     },
     apiErrors: {
       API_NOT_CONFIGURED:
-        'La API pública de auditoría aún no está disponible en este entorno de vista previa.',
+        'El envío de consultas está deshabilitado en este entorno de vista previa.',
       TURNSTILE_REQUIRED: 'Completa la verificación de Cloudflare Turnstile antes de enviar.',
       INVALID_URL: 'No fue posible validar la URL ingresada.',
       TIMEOUT: 'La página tardó demasiado en responder.',
@@ -100,82 +101,86 @@ export const FREE_AUDIT_ES: FreeAuditPageContent = {
       h1: 'H1',
     },
     proAuditCta: {
-      eyebrow: '¿Necesitas ir más allá de una página aislada?',
-      heading: 'Solicita una auditoría SEO profesional completa de tu sitio web',
+      eyebrow: 'Siguiente paso',
+      heading: '¿Quieres saber qué corregir primero en el SEO de tu sitio web?',
       description:
-        'La revisión gratuita analiza señales puntuales de una URL por consulta. En la auditoría conducida por especialista evaluamos rastreo completo del dominio, arquitectura, Core Web Vitals, intención de búsqueda y plan de acción priorizado.',
-      primaryLinkLabel: 'Solicitar auditoría profesional',
+        'Si encontraste un problema o quieres entender por qué tus páginas más importantes no aparecen en las búsquedas, una auditoría profesional evalúa todo el sitio y entrega un plan de correcciones priorizadas por impacto en el negocio.',
+      primaryLinkLabel: 'Solicitar auditoría SEO profesional',
       secondaryLinkLabel: 'Hablar con un especialista por WhatsApp',
     },
   },
   editorial: {
     whatWeCheckTitle: 'Qué revisa esta auditoría gratuita en cada consulta',
     whatWeCheckLead:
-      'Cada consulta lee la respuesta HTTP y el HTML de la página indicada, mostrando los nueve elementos esenciales para diagnosticar indexación, redirecciones y señales on-page.',
+      'Cada consulta lee la respuesta HTTP y el HTML recibido de la URL indicada, mostrando los nueve elementos esenciales para diagnosticar respuesta, redirecciones, directivas de indexación y metadatos de la página.',
     checks: [
       {
         signal: 'Estado HTTP',
-        summary: 'Código devuelto por la URL final (como 200, 301, 404 o 500).',
+        summary:
+          'Código de respuesta devuelto por la URL final tras posibles redirecciones (como 200, 404 o 500).',
         whyItMatters:
-          'Las respuestas 4xx o 5xx impiden la indexación; un código 200 confirma la entrega correcta del documento.',
+          'Este código indica cómo respondió el destino final; los códigos previos 301, 302, 307 o 308 se registran aparte en la etapa de redirecciones.',
       },
       {
         signal: 'Redirecciones y URL final',
-        summary: 'Cadena paso a paso de saltos 301/302/307/308 hasta el destino definitivo.',
+        summary: 'Cantidad de saltos en la cadena de redirección hasta llegar a la URL final.',
         whyItMatters:
-          'Las cadenas largas consumen presupuesto de rastreo, suman latencia y diluyen señales de autoridad.',
+          'Revisar la cadena de redirecciones permite detectar saltos innecesarios, bucles de ruta y destinos inesperados que aumentan la latencia.',
       },
       {
         signal: 'Canonical',
-        summary: 'Valor declarado en la etiqueta <link rel="canonical"> del HTML.',
+        summary:
+          'URL preferida declarada por el propio sitio en la etiqueta <link rel="canonical"> del HTML recibido.',
         whyItMatters:
-          'Indica a Google qué URL consolidar en el índice, evitando contenido duplicado por parámetros o rutas alternativas.',
+          'Funciona como señal de consolidación entre variantes de URL, aunque Google puede seleccionar otra URL como canónica según las demás señales.',
       },
       {
         signal: 'Meta robots y X-Robots-Tag',
-        summary: 'Directivas index/noindex y follow/nofollow tanto en HTML como en cabecera HTTP.',
+        summary:
+          'Directivas de indexación y seguimiento de enlaces extraídas de la etiqueta meta HTML y de la cabecera HTTP.',
         whyItMatters:
-          'Un noindex accidental —en el HTML o en X-Robots-Tag— bloquea la aparición completa de la página en Google.',
+          'Una directiva noindex indica que la página no debe mostrarse en los resultados, pero Google necesita poder acceder a la URL para leer esa instrucción.',
       },
       {
         signal: 'Título (Title) y Meta description',
-        summary: 'Texto de la etiqueta <title> y descripción resumida de la página.',
+        summary:
+          'Texto exacto de las etiquetas <title> y meta description extraído del HTML recibido.',
         whyItMatters:
-          'Define la relevancia temática del documento e influye directamente en el CTR dentro de los resultados de búsqueda.',
+          'Permite comprobar si el título y el resumen de la página están definidos correctamente y sin omisiones en el HTML entregado por el servidor.',
       },
       {
         signal: 'H1',
-        summary: 'Encabezado principal (<h1>) extraído de la página.',
+        summary: 'Encabezado(s) <h1> extraído(s) directamente del HTML recibido en la consulta.',
         whyItMatters:
-          'Confirma la jerarquía semántica principal del contenido para usuarios y motores de búsqueda.',
+          'Ayuda a verificar la presencia, la cantidad y la claridad del título estructural principal dentro del HTML devuelto por la URL.',
       },
     ],
-    scopeTitle: 'Diferencia entre inspección gratuita puntual y auditoría profesional',
+    scopeTitle: 'Qué entrega la inspección gratuita y qué entrega la auditoría profesional',
     scopeLead:
-      'Comprender cuándo basta validar una página individual y cuándo hace falta auditar todo el sitio ayuda a priorizar mejoras reales.',
+      'Compara lo que ofrece cada opción para elegir el análisis más adecuado para tu sitio.',
     scopeComparison: {
       freeLabel: 'Auditoría SEO Gratuita (1 página por consulta)',
       freeItems: [
-        'Inspecciona exactamente 1 URL por consulta en la misma pantalla.',
-        'Comprueba código HTTP, redirecciones, canonical y directivas robots.',
-        'Extrae title, meta description y encabezado H1 tal como responde la página.',
-        'Útil para verificaciones rápidas tras publicar o migrar una URL.',
+        'Entrega una inspección puntual de 1 URL por consulta en la misma pantalla.',
+        'Muestra el estado HTTP final, la URL de destino y la cantidad de redirecciones.',
+        'Extrae canonical, meta robots, X-Robots-Tag, title, meta description y H1 del HTML recibido.',
+        'Resulta útil para verificaciones rápidas tras publicar, actualizar o migrar una página.',
       ],
       proLabel: 'Auditoría SEO Profesional (Conducida por Especialista)',
       proItems: [
-        'Evalúa todo el sitio web: arquitectura, enlazado interno y URLs huérfanas.',
-        'Revisa Core Web Vitals, renderizado JavaScript, sitemaps y robots.txt.',
-        'Detecta canibalización de palabras clave y oportunidades de negocio.',
-        'Incluye informe técnico con acciones priorizadas por impacto.',
+        'Entrega el mapeo de todo el dominio: arquitectura, enlazado interno, URLs huérfanas y duplicidad.',
+        'Evalúa Core Web Vitals, renderizado, sitemaps y reglas de rastreo en robots.txt.',
+        'Identifica canibalización de palabras clave, brechas de intención de búsqueda y cuellos técnicos.',
+        'Entrega un plan de acción con correcciones priorizadas por impacto en el negocio.',
       ],
     },
     faqTitle: 'Preguntas frecuentes sobre la Auditoría SEO Gratuita',
-    faqLead: 'Respuestas claras sobre el alcance y uso de la herramienta.',
+    faqLead: 'Respuestas claras sobre el alcance, los códigos HTTP y el uso de la herramienta.',
     faqs: [
       {
         question: '¿La herramienta analiza todo el sitio web de una sola vez?',
         answer:
-          'No. La Auditoría SEO Gratuita analiza exactamente una página por consulta — la URL ingresada y sus posibles redirecciones hasta la URL final. Para auditar todo un dominio se requiere una auditoría técnica profesional.',
+          'No. La herramienta analiza una página por consulta — la URL ingresada y sus posibles redirecciones hasta el destino final. Para evaluar todas las URL de un dominio en conjunto se requiere un rastreo completo del sitio o una auditoría técnica integral.',
       },
       {
         question: '¿Los resultados generan URLs públicas indexables?',
@@ -183,14 +188,14 @@ export const FREE_AUDIT_ES: FreeAuditPageContent = {
           'No. El resultado se muestra únicamente en esta misma pantalla durante tu consulta, sin crear páginas con parámetros de búsqueda ni rutas públicas.',
       },
       {
-        question: '¿Por qué el botón puede aparecer deshabilitado en la vista previa?',
+        question: '¿Un estado HTTP 200 significa que mi página está indexada?',
         answer:
-          'Mientras la API pública (/v1/audit) no esté habilitada en este entorno de vista previa, el envío permanece deshabilitado para no presentar datos simulados como si fueran reales.',
+          'El estado 200 indica que la URL respondió correctamente a la consulta. Para saber si una URL de tu sitio está indexada, revisa la herramienta de inspección de URL en Google Search Console.',
       },
       {
         question: '¿Cuál es la diferencia entre Meta robots y X-Robots-Tag?',
         answer:
-          'Meta robots vive dentro del código HTML de la página, mientras que X-Robots-Tag se envía como cabecera HTTP del servidor. Ambos controlan la indexación y conviene verificar los dos.',
+          'Meta robots se incluye dentro del código HTML (<meta name="robots">), mientras que X-Robots-Tag se envía en la cabecera HTTP de la respuesta. En ambos casos, Google debe poder acceder a la URL sin bloqueos para leer directivas como noindex.',
       },
     ],
   },

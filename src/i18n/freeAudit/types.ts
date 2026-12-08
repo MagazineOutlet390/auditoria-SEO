@@ -90,6 +90,7 @@ export interface FreeAuditPageContent {
       description: string;
       primaryLinkLabel: string;
       secondaryLinkLabel: string;
+      whatsappMessage?: string;
     };
   };
   editorial: {

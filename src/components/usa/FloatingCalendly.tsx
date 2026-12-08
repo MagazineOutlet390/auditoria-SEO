@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Calendar } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { getRouteKeyFromPathname } from '../../i18n/routes';
+import { getRouteKeyFromPathname, ROUTES_BY_LANG } from '../../i18n/routes';
 import { SITE_CONFIG } from '../../data/siteData';
 import { trackAnalyticsEvent } from '../../lib/analytics';
 
@@ -17,13 +17,21 @@ export const FloatingCalendly: React.FC = () => {
   const { lang } = useLanguage();
   const [isVisible, setIsVisible] = useState(false);
 
-  const isUsaAgency = getRouteKeyFromPathname(location.pathname) === 'usaAgency';
+  const routeKey = getRouteKeyFromPathname(location.pathname);
+  const isUsaAgency = routeKey === 'usaAgency';
+  const isEnFreeAudit = routeKey === 'freeAudit' && lang === 'en';
   const calendlyUrl = SITE_CONFIG.calendlyUsaUrl;
-  const isEnabled = isUsaAgency && Boolean(calendlyUrl);
+  const hasCalendly = Boolean(calendlyUrl);
+  const isEnabled = (isUsaAgency && hasCalendly) || isEnFreeAudit;
 
   useEffect(() => {
     if (!isEnabled || typeof window === 'undefined' || typeof document === 'undefined') {
       setIsVisible(false);
+      return;
+    }
+
+    if (isEnFreeAudit) {
+      setIsVisible(true);
       return;
     }
 
@@ -105,22 +113,32 @@ export const FloatingCalendly: React.FC = () => {
         window.cancelAnimationFrame(rafId);
       }
     };
-  }, [isEnabled, location.pathname]);
+  }, [isEnabled, isEnFreeAudit, location.pathname]);
 
   if (!isEnabled) {
     return null;
   }
 
-  const label = LABELS[lang] || LABELS.en;
+  const label = isEnFreeAudit ? 'Book a consultation' : LABELS[lang] || LABELS.en;
   const htmlLang = lang === 'es' ? 'es-419' : lang === 'pt' ? 'pt-BR' : 'en-US';
 
   const handleClick = () => {
-    trackAnalyticsEvent('calendly_click', {
+    trackAnalyticsEvent('schedule_consultation_click', {
       page_language: htmlLang,
       cta_location: 'floating_button',
       page_path: location.pathname,
     });
+    if (hasCalendly) {
+      trackAnalyticsEvent('calendly_click', {
+        page_language: htmlLang,
+        cta_location: 'floating_button',
+        page_path: location.pathname,
+      });
+    }
   };
+
+  const buttonClassName =
+    'inline-flex items-center gap-2.5 bg-[#1A73E8] hover:bg-[#174EA6] active:scale-[0.98] text-white px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl border border-white/15 shadow-[0_10px_28px_-6px_rgba(26,115,232,0.45)] hover:shadow-[0_14px_32px_-6px_rgba(23,78,166,0.52)] transition-all duration-200 motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1A73E8]';
 
   return (
     <aside
@@ -132,20 +150,35 @@ export const FloatingCalendly: React.FC = () => {
           : 'opacity-0 translate-y-2 pointer-events-none'
       }`}
     >
-      <a
-        href={calendlyUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        tabIndex={isVisible ? 0 : -1}
-        onClick={handleClick}
-        aria-label={`${label} — Calendly`}
-        className="inline-flex items-center gap-2.5 bg-[#1A73E8] hover:bg-[#174EA6] active:scale-[0.98] text-white px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl border border-white/15 shadow-[0_10px_28px_-6px_rgba(26,115,232,0.45)] hover:shadow-[0_14px_32px_-6px_rgba(23,78,166,0.52)] transition-all duration-200 motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1A73E8]"
-      >
-        <Calendar className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0 text-white" aria-hidden="true" />
-        <span className="font-semibold text-xs sm:text-sm tracking-tight whitespace-nowrap text-white">
-          {label}
-        </span>
-      </a>
+      {hasCalendly ? (
+        <a
+          href={calendlyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={isVisible ? 0 : -1}
+          onClick={handleClick}
+          aria-label={`${label} — Calendly`}
+          className={buttonClassName}
+        >
+          <Calendar className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0 text-white" aria-hidden="true" />
+          <span className="font-semibold text-xs sm:text-sm tracking-tight whitespace-nowrap text-white">
+            {label}
+          </span>
+        </a>
+      ) : (
+        <Link
+          to={`${ROUTES_BY_LANG.en.usaAgency}#consultation`}
+          tabIndex={isVisible ? 0 : -1}
+          onClick={handleClick}
+          aria-label={label}
+          className={buttonClassName}
+        >
+          <Calendar className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0 text-white" aria-hidden="true" />
+          <span className="font-semibold text-xs sm:text-sm tracking-tight whitespace-nowrap text-white">
+            {label}
+          </span>
+        </Link>
+      )}
     </aside>
   );
 };

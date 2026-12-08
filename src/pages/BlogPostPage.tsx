@@ -159,6 +159,15 @@ export const BlogPostPage: React.FC = () => {
     .filter((line) => line.trim().startsWith('### '))
     .map((line) => line.trim().replace('### ', ''));
 
+  const freeAuditPaths = [
+    '/ferramentas/auditoria-seo-gratuita',
+    '/es/herramientas/auditoria-seo-gratuita',
+    '/en/tools/free-seo-audit',
+  ];
+  const hasExistingFreeAuditLink = post.body.some((paragraph) =>
+    freeAuditPaths.some((auditPath) => paragraph.includes(auditPath))
+  );
+
   const articleTitle = post.seoTitle || `${post.title} | Auditoria SEO`;
   const articleDescription = post.metaDescription || post.excerpt;
   const canonicalPath =
@@ -336,6 +345,26 @@ export const BlogPostPage: React.FC = () => {
             );
           })}
         </div>
+
+        {/* Discreet Editorial Tool Link (inserted only if article body does not already link to it) */}
+        {!hasExistingFreeAuditLink && (
+          <aside
+            aria-label={bData.freeAuditCalloutAria}
+            data-testid="blog-free-audit-callout"
+            className="mt-8 rounded-xl border border-slate-200 bg-slate-50/80 px-5 py-4 text-sm sm:text-base text-slate-700 leading-relaxed"
+          >
+            <p>
+              {bData.freeAuditCalloutLead}{' '}
+              <Link
+                to={currentRoutes.freeAudit}
+                className="font-semibold text-[#1A73E8] hover:text-[#174EA6] underline underline-offset-2 transition-colors"
+              >
+                {bData.freeAuditCalloutLink}
+              </Link>
+              .
+            </p>
+          </aside>
+        )}
 
         {/* Internal Contextual Link Callout (Silo Semântico) */}
         <div className="my-12 p-6 rounded-xl bg-blue-50/60 border border-blue-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

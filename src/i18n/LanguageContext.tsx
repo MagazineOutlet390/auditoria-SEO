@@ -73,6 +73,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       { name: t.nav.googleAds, path: routes.googleAds },
       { name: t.nav.modernization, path: routes.modernization },
       { name: t.nav.blog, path: routes.blog },
+      { name: t.nav.freeAudit, path: routes.freeAudit },
       { name: t.nav.usaAgency, path: routes.usaAgency, isUsa: true },
     ];
   }, [lang, t]);
