@@ -408,7 +408,7 @@ export const GSC_REGEX_PT: GscRegexPageContent = {
         {
           title: 'Regex filters in the Performance report (Anúncio oficial)',
           source: 'Google Search Central Blog',
-          url: 'https://developers.google.com/search/blog/2021/04/search-console-performance-report-regex',
+          url: 'https://developers.google.com/search/blog/2021/04/performance-report-data-filtering',
           note: 'Especificação do comportamento parcial por padrão e orientações iniciais de uso para consultas e URLs.',
         },
         {

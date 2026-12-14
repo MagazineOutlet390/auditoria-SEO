@@ -364,7 +364,7 @@ export const GSC_REGEX_ES: GscRegexPageContent = {
         {
           title: 'Regex filters in the Performance report',
           source: 'Google Search Central Blog',
-          url: 'https://developers.google.com/search/blog/2021/04/search-console-performance-report-regex',
+          url: 'https://developers.google.com/search/blog/2021/04/performance-report-data-filtering',
           note: 'Anuncio técnico sobre coincidencia parcial por defecto y aplicaciones iniciales.',
         },
         {

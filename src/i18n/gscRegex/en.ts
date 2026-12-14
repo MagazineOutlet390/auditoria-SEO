@@ -370,7 +370,7 @@ export const GSC_REGEX_EN: GscRegexPageContent = {
         {
           title: 'Regex filters in the Performance report (Launch Announcement)',
           source: 'Google Search Central Blog',
-          url: 'https://developers.google.com/search/blog/2021/04/search-console-performance-report-regex',
+          url: 'https://developers.google.com/search/blog/2021/04/performance-report-data-filtering',
           note: 'Official guidance explaining partial-match defaults and initial query/page Regex use cases.',
         },
         {
