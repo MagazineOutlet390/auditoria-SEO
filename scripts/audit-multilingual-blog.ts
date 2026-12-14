@@ -1,100 +1,30 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { getArticlesByLanguage } from '../src/lib/blogArticles';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { ARTICLES_BY_LANG } from '../src/lib/blogArticles';
+import { TRANSLATED_ARTICLE_SLUGS } from '../src/lib/blogArticles/manifest';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const rootDir = path.resolve(__dirname, '..');
-
-async function runMultilingualAudit() {
-  console.log('================================================================');
-  console.log('AUDITORIA DE LINKS INTERNOS E MULTILÍNGUE DO BLOG');
-  console.log('================================================================\n');
-
-  let passed = true;
-
-  const ptArticles = getArticlesByLanguage('pt');
-  const esArticles = getArticlesByLanguage('es');
-  const enArticles = getArticlesByLanguage('en');
-
-  console.log(`Artigos em Português: ${ptArticles.length}`);
-  console.log(`Artigos em Espanhol: ${esArticles.length}`);
-  console.log(`Artigos em Inglês: ${enArticles.length}`);
-
-  if (ptArticles.length !== 13 || esArticles.length !== 13 || enArticles.length !== 13) {
-    console.error('ERRO: Quantidade de artigos inconsistente entre idiomas!');
-    passed = false;
-  } else {
-    console.log('✔ Todos os 13 artigos possuem versões completas em PT, ES e EN.');
-  }
-
-  // Check each article
-  for (let i = 0; i < ptArticles.length; i++) {
-    const pt = ptArticles[i];
-    const es = esArticles[i];
-    const en = enArticles[i];
-    const slug = pt.slug.current;
-
-    console.log(`\n--- Artigo ${i + 1}: ${slug} ---`);
-    console.log(`[PT] ${pt.title.slice(0, 60)}...`);
-    console.log(`[ES] ${es.title.slice(0, 60)}...`);
-    console.log(`[EN] ${en.title.slice(0, 60)}...`);
-
-    // Verify Spanish has translated content
-    if (es.title === pt.title || es.body[0] === pt.body[0]) {
-      console.error(`ERRO: Artigo ${slug} em espanhol não foi traduzido!`);
-      passed = false;
-    }
-
-    // Verify English has translated content
-    if (en.title === pt.title || en.body[0] === pt.body[0]) {
-      console.error(`ERRO: Artigo ${slug} em inglês não foi traduzido!`);
-      passed = false;
-    }
-
-    // Check for deprecated /servicos-seo in any body
-    const ptBodyStr = pt.body.join(' ');
-    const esBodyStr = es.body.join(' ');
-    const enBodyStr = en.body.join(' ');
-
-    if (ptBodyStr.includes('/servicos-seo') || esBodyStr.includes('/servicos-seo') || enBodyStr.includes('/servicos-seo')) {
-      console.error(`ERRO: Artigo ${slug} contém link antigo /servicos-seo!`);
-      passed = false;
+const origin = 'https://auditoriaseo.com.br';
+const sitemap = readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
+const originals = new Map(ARTICLES_BY_LANG.pt.map(post => [post.slug.current, post]));
+for (const lang of ['pt', 'es', 'en'] as const) {
+  const articles = ARTICLES_BY_LANG[lang];
+  const slugs = new Set(articles.map(article => article.slug.current));
+  assert.equal(slugs.size, articles.length, 'Slug duplicado: ' + lang);
+  assert.ok(slugs.size > 0);
+  if (lang !== 'pt') assert.deepEqual(slugs, TRANSLATED_ARTICLE_SLUGS[lang]);
+  const prefix = origin + (lang === 'pt' ? '' : '/' + lang) + '/blog/';
+  const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]).filter(url => url.startsWith(prefix));
+  assert.deepEqual(listed.sort(), [...slugs].map(slug => prefix + slug).sort());
+  for (const article of articles) {
+    const slug = article.slug.current;
+    const original = originals.get(slug);
+    assert.ok(original, slug);
+    assert.ok(article.title.trim() && article.body[0]?.trim(), slug);
+    assert.ok(!article.body.join(' ').includes('/servicos-seo'), slug);
+    if (lang !== 'pt') {
+      assert.notEqual(original.title, article.title, slug);
+      assert.notEqual(original.body[0], article.body[0], slug);
     }
   }
-
-  // Check sitemap.xml
-  console.log('\n--- Verificação do Sitemap ---');
-  const sitemapXml = fs.readFileSync(path.join(rootDir, 'public/sitemap.xml'), 'utf-8');
-  let missingUrls = 0;
-
-  for (const a of ptArticles) {
-    const slug = a.slug.current;
-    if (!sitemapXml.includes(`<loc>https://auditoriaseo.com.br/blog/${slug}</loc>`)) {
-      console.error(`Falta no sitemap PT: /blog/${slug}`);
-      missingUrls++;
-    }
-    if (!sitemapXml.includes(`<loc>https://auditoriaseo.com.br/es/blog/${slug}</loc>`)) {
-      console.error(`Falta no sitemap ES: /es/blog/${slug}`);
-      missingUrls++;
-    }
-    if (!sitemapXml.includes(`<loc>https://auditoriaseo.com.br/en/blog/${slug}</loc>`)) {
-      console.error(`Falta no sitemap EN: /en/blog/${slug}`);
-      missingUrls++;
-    }
-  }
-
-  if (missingUrls === 0) {
-    console.log('✔ Todas as 39 URLs dos artigos (13 PT + 13 ES + 13 EN) estão presentes no sitemap.xml!');
-  } else {
-    console.error(`ERRO: ${missingUrls} URLs ausentes do sitemap!`);
-    passed = false;
-  }
-
-  console.log('\n================================================================');
-  console.log(passed ? 'RESULTADO FINAL: AUDITORIA PASSOU COM SUCESSO! ✔' : 'RESULTADO FINAL: FALHAS ENCONTRADAS! ✖');
-  console.log('================================================================');
+  console.log(lang, articles.length, 'artigos validados');
 }
-
-runMultilingualAudit().catch(console.error);

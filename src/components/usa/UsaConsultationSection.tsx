@@ -143,11 +143,13 @@ export const UsaConsultationSection: React.FC<UsaConsultationSectionProps> = ({
     setSubmitState('submitting');
 
     const sourceUrl =
-      typeof window !== 'undefined' ? window.location.href : `https://auditoriaseo.com.br${pagePath}`;
+      new URL(pagePath, 'https://auditoriaseo.com.br').origin + pagePath.split(/[?#]/)[0];
 
     try {
       const response = await fetch(SITE_CONFIG.formsubmitUsaUrl, {
         method: 'POST',
+        signal: AbortSignal.timeout(20000),
+        referrerPolicy: 'no-referrer',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',

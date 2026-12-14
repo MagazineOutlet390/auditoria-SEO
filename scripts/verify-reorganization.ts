@@ -27,7 +27,7 @@ async function testReorganization() {
   console.log(`- PT Local SEO Title: "${ptLocalTitle}"`);
   console.log(`- PT Local SEO Description: "${ptLocalDesc}"`);
 
-  if (!ptHomeTitle.includes('Agência de SEO') || !ptLocalTitle.includes('Google Maps')) {
+  if (!ptHomeTitle.includes('Auditoria SEO') || !ptHomeDesc.trim() || !ptLocalDesc.trim() || !ptLocalTitle.includes('Google Maps')) {
     console.error('ERRO: Títulos de Home ou SEO Local incorretos!');
     passed = false;
   } else {
@@ -92,7 +92,7 @@ async function testReorganization() {
   const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf-8');
   const indexTitleMatch = indexHtml.match(/<title>(.*?)<\/title>/);
   console.log(`- HTML Title: "${indexTitleMatch ? indexTitleMatch[1] : ''}"`);
-  if (indexTitleMatch && indexTitleMatch[1].includes('Agência de SEO')) {
+  if (indexTitleMatch && indexTitleMatch[1] === ptHomeTitle) {
     console.log('✔ index.html atualizado.');
   } else {
     console.error('ERRO: index.html com title antigo!');
@@ -102,6 +102,7 @@ async function testReorganization() {
   console.log('\n================================================================');
   console.log(passed ? 'RESULTADO FINAL: TODOS OS TESTES PASSARAM COM SUCESSO! ✔' : 'RESULTADO FINAL: FALHAS ENCONTRADAS! ✖');
   console.log('================================================================');
+  if (!passed) process.exitCode = 1;
 }
 
-testReorganization().catch(console.error);
+await testReorganization();
