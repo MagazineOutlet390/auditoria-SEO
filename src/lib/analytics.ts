@@ -3,6 +3,7 @@ export type AnalyticsEventName =
   | 'calendly_click'
   | 'contact_form_start'
   | 'generate_lead'
+  | 'whatsapp_click'
   | 'email_click'
   | 'service_cta_click'
   | 'regex_generator_use'
@@ -111,4 +112,16 @@ export function trackAnalyticsEvent(
   } catch {
     // Non-blocking analytics failure guard
   }
+}
+
+
+export function trackWhatsAppLink(target: EventTarget | null): void {
+  if (!(target instanceof Element)) return;
+  const anchor = target.closest('a[href]');
+  if (!(anchor instanceof HTMLAnchorElement)) return;
+  if (anchor.protocol !== 'https:' || !['wa.me', 'api.whatsapp.com'].includes(anchor.hostname)) return;
+  trackAnalyticsEvent('whatsapp_click', {
+    page_language: document.documentElement.lang,
+    page_path: window.location.pathname,
+  });
 }

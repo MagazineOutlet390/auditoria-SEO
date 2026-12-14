@@ -78,3 +78,20 @@ for (const [lang, pagePath] of Object.entries({ pt: '/agencia-seo-eua', en: '/en
     assert.equal(JSON.parse(calls[0].body)['Source URL'], 'https://auditoriaseo.com.br' + pagePath);
   });
 }
+
+test('WhatsApp CTA records a click without message, recipient or lead event', async () => {
+  const { trackWhatsAppLink } = await import('../src/lib/analytics.ts');
+  globalThis.Element = window.Element;
+  globalThis.HTMLAnchorElement = window.HTMLAnchorElement;
+  const events = [];
+  window.gtag = (...args) => events.push(args);
+  const anchor = document.createElement('a');
+  anchor.innerHTML = '<span>Contact</span>';
+  anchor.href = 'https://example.test/';
+  trackWhatsAppLink(anchor.firstChild);
+  anchor.href = 'https://wa.me/12345678?text=private-message';
+  trackWhatsAppLink(anchor.firstChild);
+  assert.equal(events.length, 1);
+  assert.equal(events[0][1], 'whatsapp_click');
+  assert.doesNotMatch(JSON.stringify(events), /12345678|private-message/);
+});

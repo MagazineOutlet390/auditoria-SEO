@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { LanguageProvider } from './i18n/LanguageContext';
+import { trackWhatsAppLink } from './lib/analytics';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { FloatingWhatsApp } from './components/common/FloatingWhatsApp';
@@ -46,7 +47,7 @@ const LazyRoutePage: React.FC<{ pageKey: PageComponentKey }> = ({ pageKey }) => 
 export const AppContent: React.FC = () => {
   return (
     <LanguageProvider>
-      <div className="min-h-screen flex flex-col bg-white text-[#202124]">
+      <div className="min-h-screen flex flex-col bg-white text-[#202124]" onClickCapture={event => trackWhatsAppLink(event.target)}>
         {/* Universal Accessible Top Bar */}
         <Header />
 
