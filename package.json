@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "postbuild": "node --test scripts/test-usa-hreflang.mjs && node --import tsx --test scripts/test-consultation.mjs && node --import tsx scripts/verify-reorganization.ts && node --import tsx scripts/audit-multilingual-blog.ts && node --import tsx scripts/audit-metadata.ts"
+    "postbuild": "node --import tsx --test scripts/test-international-validator.mjs && node --test scripts/test-usa-hreflang.mjs && node --import tsx --test scripts/test-consultation.mjs && node --import tsx scripts/verify-reorganization.ts && node --import tsx scripts/audit-multilingual-blog.ts && node --import tsx scripts/audit-metadata.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -22,6 +22,7 @@
     "express": "^4.21.2",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
+    "parse5": "8.1.0",
     "re2js": "^2.10.0",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",

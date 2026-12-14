@@ -13,6 +13,8 @@ export type AnalyticsEventName =
   | 'organic_ctr_calculator_use'
   | 'regex_video_play'
   | 'regex_service_cta_click'
+  | 'validator_start'
+  | 'validator_complete'
   | 'free_audit_submit'
   | 'free_audit_pro_cta_click';
 

@@ -1,3 +1,4 @@
+import { validatorMeta, validatorSchema } from '../src/i18n/validator';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,6 +36,7 @@ type PrerenderPageType =
   | 'modernization'
   | 'usaAgency'
   | 'gscRegex'
+  | 'validator'
   | 'freeAudit'
   | 'blog'
   | 'blogPost'
@@ -80,6 +82,7 @@ function buildPageJsonLd(
       return buildUsaAgencyJsonLd(p.lang, canonicalUrl);
     case 'gscRegex':
       return buildGscRegexJsonLd(p.lang, canonicalUrl);
+    case 'validator': return validatorSchema(p.lang, canonicalUrl);
     case 'freeAudit':
       return buildFreeAuditJsonLd(p.lang, canonicalUrl);
     case 'blog':
@@ -275,6 +278,12 @@ async function prerenderAllPages() {
 
     // Free Single-Page SEO Audit Tool (PT / ES / EN)
     const freeAuditData = FREE_AUDIT_CONTENT_BY_LANG[lang];
+    pages.push({
+      relPath: routes.validator, pageType: 'validator', lang,
+      htmlLang: freeAuditData.htmlLang, ogLocale: freeAuditData.ogLocale,
+      ogLocaleAlternates: freeAuditData.ogLocaleAlternates,
+      ...validatorMeta[lang], hreflangs: getHreflangs(routes.validator),
+    });
     pages.push({
       relPath: routes.freeAudit,
       pageType: 'freeAudit',

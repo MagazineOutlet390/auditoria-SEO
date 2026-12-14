@@ -171,6 +171,9 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link to={currentRoutes.validator} className="hover:text-white transition-colors">{lang === 'en' ? 'International SEO Validator' : 'Validador SEO internacional'}</Link>
+              </li>
+              <li>
                 <Link to={currentRoutes.gscRegex} className="hover:text-white transition-colors">
                   {lang === 'es'
                     ? 'Generador Regex Search Console'

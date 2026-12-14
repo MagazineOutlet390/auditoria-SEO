@@ -14,6 +14,7 @@ export const ROUTES_BY_LANG: Record<Language, RouteMapping> = {
     usaAgency: '/agencia-seo-eua',
     gscRegex: '/regex-google-search-console',
     freeAudit: '/ferramentas/auditoria-seo-gratuita',
+    validator: '/ferramentas/validador-seo-internacional',
   },
   es: {
     home: '/es',
@@ -26,6 +27,7 @@ export const ROUTES_BY_LANG: Record<Language, RouteMapping> = {
     usaAgency: '/es/agencia-seo-estados-unidos',
     gscRegex: '/es/regex-google-search-console',
     freeAudit: '/es/herramientas/auditoria-seo-gratuita',
+    validator: '/es/herramientas/validador-seo-internacional',
   },
   en: {
     home: '/en',
@@ -38,6 +40,7 @@ export const ROUTES_BY_LANG: Record<Language, RouteMapping> = {
     usaAgency: '/en/seo-agency-usa',
     gscRegex: '/en/google-search-console-regex',
     freeAudit: '/en/tools/free-seo-audit',
+    validator: '/en/tools/international-seo-validator',
   },
 };
 
@@ -64,6 +67,7 @@ function isKnownRoutePathname(pathname: string): boolean {
     clean === '/servicos-seo' ||
     clean === '/es/servicios-seo' ||
     clean === '/en/seo-services' ||
+    Object.values(ROUTES_BY_LANG).some(routes => routes.validator === clean) ||
     clean === '/seo-local' ||
     clean === '/es/seo-local' ||
     clean === '/en/local-seo' ||
@@ -109,6 +113,8 @@ export function getRouteKeyFromPathname(pathname: string): keyof RouteMapping {
   ) {
     return 'home';
   }
+
+  if (Object.values(ROUTES_BY_LANG).some(routes => routes.validator === clean)) return 'validator';
 
   if (
     clean === '/seo-local' ||
@@ -230,7 +236,7 @@ export function getHreflangs(currentPathname: string, domain: string = 'https://
   return [
     { lang: 'pt-BR', href: `${domain}${ROUTES_BY_LANG.pt[routeKey] === '/' ? '' : ROUTES_BY_LANG.pt[routeKey]}` },
     { lang: 'es', href: `${domain}${ROUTES_BY_LANG.es[routeKey]}` },
-    { lang: 'en', href: `${domain}${ROUTES_BY_LANG.en[routeKey]}` },
+    { lang: routeKey === 'validator' ? 'en-US' : 'en', href: `${domain}${ROUTES_BY_LANG.en[routeKey]}` },
     { lang: 'x-default', href: `${domain}${ROUTES_BY_LANG.pt[routeKey] === '/' ? '' : ROUTES_BY_LANG.pt[routeKey]}` },
   ];
 }

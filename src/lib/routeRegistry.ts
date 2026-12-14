@@ -1,6 +1,6 @@
 import React from 'react';
 import { Language } from '../i18n/types';
-import { getLanguageFromPathname } from '../i18n/routes';
+import { ROUTES_BY_LANG, getLanguageFromPathname } from '../i18n/routes';
 import { preloadBlogLanguage } from './blogArticles/cache';
 
 export type PageComponentKey =
@@ -10,6 +10,7 @@ export type PageComponentKey =
   | 'modernization'
   | 'usaAgency'
   | 'gscRegex'
+  | 'validator'
   | 'freeAudit'
   | 'blog'
   | 'blogPost'
@@ -26,6 +27,7 @@ const pageLoaders: Record<PageComponentKey, () => Promise<PageComponent>> = {
   modernization: () => import('../pages/ModernizationPage').then((m) => m.ModernizationPage),
   usaAgency: () => import('../pages/UsaSeoAgencyPage').then((m) => m.UsaSeoAgencyPage),
   gscRegex: () => import('../pages/GscRegexPage').then((m) => m.GscRegexPage),
+  validator: () => import('../pages/InternationalValidator').then(m => m.InternationalValidator),
   freeAudit: () => import('../pages/FreeAuditPage').then((m) => m.FreeAuditPage),
   blog: () => import('../pages/BlogListPage').then((m) => m.BlogListPage),
   blogPost: () => import('../pages/BlogPostPage').then((m) => m.BlogPostPage),
@@ -104,6 +106,7 @@ export function matchPageKeyFromPath(pathname: string): PageComponentKey {
     return 'freeAudit';
   }
 
+  if (Object.values(ROUTES_BY_LANG).some(routes => routes.validator === clean)) return 'validator';
   if (clean === '/blog' || clean === '/es/blog' || clean === '/en/blog') {
     return 'blog';
   }
