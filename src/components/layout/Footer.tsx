@@ -228,13 +228,7 @@ export const Footer: React.FC = () => {
             <span className="text-slate-600" aria-hidden="true">·</span>
             <nav aria-label={t.nav.langSelectAria} className="flex items-center gap-2.5">
               {FOOTER_LANGS.map((opt) => {
-                const resolvedHreflang = isUsaAgency
-                  ? opt.code === 'en'
-                    ? 'en-US'
-                    : opt.code === 'es'
-                    ? 'es-419'
-                    : 'pt-BR'
-                  : opt.hreflang;
+                const resolvedHreflang = isUsaAgency && opt.code === 'en' ? 'en-US' : opt.hreflang;
                 return (
                   <Link
                     key={opt.code}

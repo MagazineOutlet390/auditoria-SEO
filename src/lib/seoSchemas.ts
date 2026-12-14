@@ -21,7 +21,6 @@ const PROVIDER_ENTITY = {
     '@type': 'ImageObject',
     url: `${DOMAIN}/icon-512.png`,
   },
-  sameAs: [SITE_CONFIG.whatsappBaseUrl, SITE_CONFIG.googleMapsProfileUrl],
 };
 
 export function buildHomeJsonLd(lang: Language, canonicalUrl: string): Record<string, unknown> {
@@ -49,22 +48,20 @@ export function buildHomeJsonLd(lang: Language, canonicalUrl: string): Record<st
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
+    '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
     name: 'Auditoria SEO',
-    url: canonicalUrl,
-    inLanguage: lang === 'pt' ? 'pt-BR' : lang,
+    url: DOMAIN,
     logo: `${DOMAIN}/icon-512.png`,
     image: `${DOMAIN}/og-image.png`,
     description: t.meta.homeDescription,
     telephone: '+55-19-98933-2087',
     areaServed: lang === 'pt' ? 'BR' : ['BR', 'PY', 'AR', 'CL'],
-    hasMap: SITE_CONFIG.googleMapsProfileUrl,
     founder: {
       '@type': 'Person',
       name: c.methodology.specialistName,
       jobTitle: c.methodology.specialistRole,
     },
-    sameAs: [SITE_CONFIG.whatsappBaseUrl, SITE_CONFIG.googleMapsProfileUrl],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: `${c.auditsSection.title} & ${c.plansSection.title}`,
@@ -89,10 +86,7 @@ export function buildLocalSeoJsonLd(lang: Language, canonicalUrl: string): Recor
     serviceType: 'Local SEO, Google Maps Optimization & Google Business Profile Management',
     url: canonicalUrl,
     inLanguage: lang === 'pt' ? 'pt-BR' : lang,
-    provider: {
-      ...PROVIDER_ENTITY,
-      hasMap: SITE_CONFIG.googleMapsProfileUrl,
-    },
+    provider: PROVIDER_ENTITY,
     areaServed: lang === 'pt' ? 'BR' : ['BR', 'PY', 'AR', 'CL'],
     description: t.meta.localSeoDescription,
   };
@@ -200,7 +194,6 @@ export function buildUsaAgencyJsonLd(lang: Language, canonicalUrl: string): Reco
     '@graph': [
       {
         ...PROVIDER_ENTITY,
-        sameAs: [SITE_CONFIG.googleMapsProfileUrl],
         founder: {
           '@id': `${DOMAIN}/#person-wesley-vieira`,
         },
@@ -307,10 +300,7 @@ export function buildGscRegexJsonLd(lang: Language, canonicalUrl: string): Recor
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        ...PROVIDER_ENTITY,
-        sameAs: [SITE_CONFIG.whatsappBaseUrl, SITE_CONFIG.googleMapsProfileUrl],
-      },
+      PROVIDER_ENTITY,
       {
         '@type': 'Person',
         '@id': `${DOMAIN}/#person-wesley-vieira`,

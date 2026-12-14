@@ -6,10 +6,11 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "generate:seo": "tsx scripts/generate-sitemap.ts",
-    "build": "tsx scripts/generate-sitemap.ts && vite build && tsx scripts/prerender-pages.ts",
+    "build": "node --import tsx scripts/generate-sitemap.ts && vite build && node --import tsx scripts/prerender-pages.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "postbuild": "node --test scripts/test-usa-hreflang.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -24,7 +25,7 @@
     "re2js": "^2.10.0",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
-    "react-router-dom": "^7.18.4",
+    "react-router-dom": "7.18.5",
     "vite": "^8.3.0"
   },
   "devDependencies": {

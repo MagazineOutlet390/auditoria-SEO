@@ -1,5 +1,7 @@
 import { Language, RouteMapping } from './types';
 
+import { hasArticleTranslation } from '../lib/blogArticles/manifest';
+
 export const ROUTES_BY_LANG: Record<Language, RouteMapping> = {
   pt: {
     home: '/',
@@ -190,9 +192,10 @@ export function getEquivalentPath(currentPathname: string, targetLang: Language)
   if (routeKey === 'blogPost') {
     const segments = currentPathname.split('/').filter(Boolean);
     const slug = segments[segments.length - 1];
-    if (targetLang === 'pt') return `/blog/${slug}`;
-    if (targetLang === 'es') return `/es/blog/${slug}`;
-    if (targetLang === 'en') return `/en/blog/${slug}`;
+    if (targetLang !== 'pt' && !hasArticleTranslation(slug, targetLang)) {
+      return ROUTES_BY_LANG[targetLang].blog;
+    }
+    return ROUTES_BY_LANG[targetLang].blog + '/' + slug;
   }
 
   return ROUTES_BY_LANG[targetLang][routeKey];
@@ -208,7 +211,7 @@ export function getHreflangs(currentPathname: string, domain: string = 'https://
     return [
       { lang: 'en-US', href: `${domain}${ROUTES_BY_LANG.en.usaAgency}` },
       { lang: 'pt-BR', href: `${domain}${ROUTES_BY_LANG.pt.usaAgency}` },
-      { lang: 'es-419', href: `${domain}${ROUTES_BY_LANG.es.usaAgency}` },
+      { lang: 'es', href: `${domain}${ROUTES_BY_LANG.es.usaAgency}` },
       { lang: 'x-default', href: `${domain}${ROUTES_BY_LANG.en.usaAgency}` },
     ];
   }
