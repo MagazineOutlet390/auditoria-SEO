@@ -192,11 +192,11 @@ export const EN_GENERAL_ARTICLES: SanityPost[] = [
     title: 'Local SEO: How to Make Your Business Rank in Local Google Searches',
     slug: { current: 'seo-local-como-aparecer-google' },
     excerpt: 'Understand the strategic power of Local SEO. Learn how to connect your website, local landing pages, structured data, and Google Business Profile to dominate local searches in your city.',
-    readingTimeMinutes: 14,
+    readingTimeMinutes: 2,
     category: 'Local SEO',
     tags: ['Local SEO', 'Google Maps', 'Digital Presence', 'Regional Ranking', 'Organic Search'],
     publishedAt: '2026-11-03T08:00:00Z',
-    updatedAt: '2026-11-03T08:00:00Z',
+    updatedAt: '2026-12-14T10:19:00Z',
     author: {
       name: 'Wesley Vieira',
       role: 'Founder of Auditoria SEO & Organic Traffic Strategist',
@@ -211,14 +211,14 @@ export const EN_GENERAL_ARTICLES: SanityPost[] = [
     seoTitle: 'Local SEO: How to Rank Your Business in Your City | Auditoria SEO',
     metaDescription: 'Learn what Local SEO is and how to optimize your website, Google Maps profile, and local schema to win top positions in your metropolitan area.',
     body: [
-      'Local SEO encompasses the technical and content methodologies designed to rank business assets for queries possessing geographic intent.',
+      'Consider a homeowner searching for “well pump repair near me.” A map result can help them call a nearby contractor, while a service page can answer whether the contractor handles their pump type and serves their county. Check both paths from the customer’s point of view.',
       'Unlike traditional national SEO, Local SEO balances organic website strength with real-world Google Maps rankings and the prominent Local 3-Pack display.',
 
       '### Harmonizing Website Data and Business Profiles',
-      'Google verifies entity legitimacy by cross-checking footer data against map listings. Name, Address, and Phone (NAP) uniformity and <code>LocalBusiness</code> schema markup provide essential validation.',
+      'Compare the phone number, hours, and services on your site with your Google Business Profile. If you travel to customers, describe the communities you actually serve. Google identifies relevance, distance, and prominence as factors in <a href="https://support.google.com/business/answer/7091">local rankings</a>. A service-area page can explain your coverage; it cannot change the distance between the searcher and your business.',
 
-      '### Strategic Market Leadership',
-      'Local SEO represents the most cost-effective and enduring acquisition channel for regional businesses seeking continuous client inquiries without perpetual ad spend.',
+      '### Check which cities bring visitors to your site',
+      'In Search Console, filter the Performance report to a service page and compare queries containing the names of the cities you serve. The <a href="/en/google-search-console-regex">Search Console regex tool</a> can group those city names in one filter. This captures queries that name a city; someone searching “near me” may not mention it.',
       'To build a commanding digital footprint with the <a href="/en" class="text-[#1A73E8] font-semibold hover:underline">Auditoria SEO</a> team, explore our dedicated <a href="/en/local-seo" class="text-[#1A73E8] font-semibold hover:underline">Local SEO and Google Maps packages</a>.',
     ],
   },

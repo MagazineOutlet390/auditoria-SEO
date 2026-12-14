@@ -18,7 +18,7 @@ export const EN_AUDIT_GUIDES: SanityPost[] = [
       'Page Optimization',
     ],
     publishedAt: '2026-11-13T10:00:00Z',
-    updatedAt: '2026-11-13T10:00:00Z',
+    updatedAt: '2026-12-14T10:19:00Z',
     author: {
       name: 'Wesley Vieira',
       role: 'Founder of Auditoria SEO & Organic Traffic Strategist',
@@ -110,10 +110,10 @@ export const EN_AUDIT_GUIDES: SanityPost[] = [
 
       '#### Scannable Formatting and Mobile Parity per URL',
       'Because Google evaluates pages primarily on mobile viewports, inspect every audited URL at 360px–414px in responsive DevTools mode. Check that dense paragraphs break into readable 3–4 line blocks, wide tables sit inside horizontally scrollable containers, and adjacent buttons have comfortable tap spacing.',
-      'Verify content parity carefully: headings, comparison tables, FAQs, and internal links present on desktop must stay visible and accessible on mobile rather than getting hidden behind collapsed mobile layouts.',
+      'An accordion can work on a small screen. Check that its text is already in the rendered HTML before you tap it, then expand it and follow a link. Content that loads only after a tap can be missed during indexing. See <a href="https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing">Google’s mobile-first indexing guidance</a>.',
 
       '### Practical On-Page SEO Audit Checklist',
-      'Use this priority matrix to structure page-by-page reviews consistently:',
+      'Start with one service URL in the <a href="/en/tools/free-seo-audit">free single-page audit</a>. In your report, record the affected URL, the observed issue, the proposed change, and how you will verify it. For example, if a well pump repair page has the title “Services,” save the original title and check the rendered title after the edit. Use the matrix below to prioritize the remaining findings.',
       '<div class="overflow-x-auto my-6"><table class="w-full text-sm text-left border border-slate-200 rounded-lg overflow-hidden"><thead class="bg-slate-100 text-slate-900 font-bold"><tr><th class="p-3 border-b border-slate-200">Check</th><th class="p-3 border-b border-slate-200">Practical Verification</th><th class="p-3 border-b border-slate-200">Priority</th></tr></thead><tbody class="divide-y divide-slate-200 bg-white"><tr><td class="p-3 font-semibold text-slate-900">Search intent match</td><td class="p-3">Compare page format and depth against the live Top 5 organic results.</td><td class="p-3 font-semibold text-red-700">Critical</td></tr><tr><td class="p-3 font-semibold text-slate-900"><code>&lt;title&gt;</code> tag</td><td class="p-3">Inspect raw HTML and rendered DOM; confirm uniqueness via <code>site:</code>.</td><td class="p-3 font-semibold text-red-700">Critical</td></tr><tr><td class="p-3 font-semibold text-slate-900">Content quality</td><td class="p-3">Verify direct opening, concrete examples, current facts, zero stuffing.</td><td class="p-3 font-semibold text-red-700">Critical</td></tr><tr><td class="p-3 font-semibold text-slate-900">H1–H3 outline</td><td class="p-3">Confirm one primary H1 and sequential H2/H3 nesting in DevTools.</td><td class="p-3 font-semibold text-amber-700">High</td></tr><tr><td class="p-3 font-semibold text-slate-900">Internal links</td><td class="p-3">Check descriptive anchors, zero 404 targets, and pathways to core pages.</td><td class="p-3 font-semibold text-amber-700">High</td></tr><tr><td class="p-3 font-semibold text-slate-900">Mobile parity</td><td class="p-3">Test at 360px for zero overflow, full content visibility, clear contrast.</td><td class="p-3 font-semibold text-amber-700">High</td></tr><tr><td class="p-3 font-semibold text-slate-900">Meta description</td><td class="p-3">Verify tailored 130–155 char summary on priority commercial and guide URLs.</td><td class="p-3 font-semibold text-blue-700">Recommended</td></tr><tr><td class="p-3 font-semibold text-slate-900">Images & <code>alt</code></td><td class="p-3">Check contextual <code>alt</code> text, lean WebP/AVIF files, explicit dimensions.</td><td class="p-3 font-semibold text-blue-700">Recommended</td></tr></tbody></table></div>',
 
       '### Five Recurring Mistakes and How to Fix Them',

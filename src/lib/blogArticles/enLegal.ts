@@ -13,7 +13,7 @@ export const EN_LEGAL_ARTICLES: SanityPost[] = [
     category: 'SEO for Lawyers',
     tags: ['Law Firm SEO', 'Legal Marketing', 'Google for Lawyers', 'Local SEO for Attorneys', 'Organic Rankings'],
     publishedAt: '2026-11-05T12:00:00Z',
-    updatedAt: '2026-11-05T12:00:00Z',
+    updatedAt: '2026-12-14T10:19:00Z',
     author: {
       name: 'Wesley Vieira',
       role: 'Founder of Auditoria SEO & Organic Traffic Strategist',
@@ -40,15 +40,12 @@ export const EN_LEGAL_ARTICLES: SanityPost[] = [
       'The legal pay-per-click auction is among the most contested search spaces globally. Commercial keywords in high-stakes fields—such as corporate tax, commercial litigation, employment defense, or corporate restructuring—often command tens of dollars per single click.',
       'When a law firm directs its entire acquisition budget to ads, it is merely renting fleeting traffic. In contrast, developing an organic SEO infrastructure is comparable to acquiring prime real estate:',
       '• <strong>Declining marginal cost:</strong> an in-depth technical practice page or insightful legal guide continues generating qualified client inquiries month after month without paying per visit.',
-      '• <strong>Enhanced authority and trust:</strong> search behavior studies demonstrate that sophisticated corporate and high-net-worth clients frequently bypass sponsored ads to click the top organic results, attributing higher credibility and algorithmic merit to unpaid leaders.',
+      '• <strong>Enhanced authority and trust:</strong> a practice page can show prospective clients which matters the team handles, who would work on their case, and how to request a consultation.',
       '• <strong>High-intent audience alignment:</strong> Google searchers are already motivated by an active legal requirement, seeking definitive counsel rather than passive social media distraction.',
 
-      '### Ethics, Deontological Standards, and Dignified Legal Marketing',
-      'Many legal practitioners historically hesitated to embrace digital marketing out of concern for ethics compliance and bar association restrictions. Modern legal advertising regulations consistently affirm that educational, informative content is fully permissible and encouraged when adhering to foundational standards:',
-      '1. <strong>Strictly educational and objective tone:</strong> publications must clarify legal rights, explain procedural frameworks, and inform the public without sensationalism or inciting litigation.',
-      '2. <strong>Prohibition of misleading guarantees:</strong> ethical rules forbid promising specific outcomes, making unverified comparative superiority claims, or aggressive fee discounting.',
-      '3. <strong>Sobriety and visual dignity:</strong> refined visual presentation, clean typography, corporate color palettes, and absence of clickbait gimmicks.',
-      'Organic SEO naturally represents the most ethically compliant marketing channel: rather than interrupting users with unsolicited ads, it structures valuable legal knowledge so it is discoverable at the exact moment a client requests clarification from Google.',
+      '### Review law firm advertising copy before publication',
+      'Have the responsible attorney review the page against the advertising rules that apply where the firm practices. Check descriptions of prior results, testimonials, and claims about specialization. Keep a record of the source for each factual claim and the date of review.',
+
 
       '<figure class="my-8"><img src="/images/blog/pilares-seo-para-advogados.webp" alt="Technical infographic of the 4 Pillars of Law Firm SEO: Technical, Google Maps, Content, and Authority" width="1280" height="720" class="w-full h-auto rounded-xl border border-slate-200 shadow-sm" /><figcaption class="mt-2 text-xs text-slate-500 text-center">The four interconnected pillars required for an enduring law firm SEO architecture.</figcaption></figure>',
 
@@ -82,7 +79,7 @@ export const EN_LEGAL_ARTICLES: SanityPost[] = [
 
       '### Technical Audits and Continuous Optimization for Law Firms',
       'Executing a successful law firm SEO program requires interdisciplinary rigor: lightning-fast web performance, structured data, legally precise editorial standards, and algorithmic vigilance.',
-      '<div class="p-6 my-8 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white shadow-lg"><h4 class="text-xl font-bold text-white mb-2">Ready to position your law firm at the top of Google ethically?</h4><p class="text-slate-300 text-sm mb-4 leading-relaxed">Auditoria SEO delivers comprehensive technical audits, semantic architecture, and continuous growth retainers for law firms aiming to build commanding organic authority.</p><div class="flex flex-wrap gap-3"><a href="/en" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-[#1557b0] text-white font-semibold text-sm transition-colors shadow">Explore Our SEO Plans</a><a href="https://wa.me/5519989332087?text=Hello!%20I%20would%20like%20an%20SEO%20diagnostic%20for%20my%20law%20firm." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors shadow">Message Us on WhatsApp</a></div></div>',
+      '<div class="p-6 my-8 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white shadow-lg"><h4 class="text-xl font-bold text-white mb-2">Need help reviewing your practice pages?</h4><p class="text-slate-300 text-sm mb-4 leading-relaxed">Auditoria SEO delivers comprehensive technical audits, semantic architecture, and continuous growth retainers for law firms aiming to build commanding organic authority.</p><div class="flex flex-wrap gap-3"><a href="/en/seo-agency-usa" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-[#1557b0] text-white font-semibold text-sm transition-colors shadow">Review our US SEO services</a><a href="https://wa.me/5519989332087?text=Hello!%20I%20would%20like%20an%20SEO%20diagnostic%20for%20my%20law%20firm." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors shadow">Message Us on WhatsApp</a></div></div>',
       'Investing in SEO ensures that your partners’ hard-earned reputation is immediately accessible to clients when critical legal counsel is needed.',
     ],
   },
@@ -238,7 +235,7 @@ export const EN_LEGAL_ARTICLES: SanityPost[] = [
     category: 'SEO for Lawyers',
     tags: ['Lawyer Keywords', 'Legal Keyword Research', 'Law Firm SEO', 'Long-Tail Legal', 'Search Intent'],
     publishedAt: '2026-11-05T08:00:00Z',
-    updatedAt: '2026-11-05T08:00:00Z',
+    updatedAt: '2026-12-14T10:19:00Z',
     author: {
       name: 'Wesley Vieira',
       role: 'Founder of Auditoria SEO & Organic Traffic Strategist',
@@ -263,7 +260,7 @@ export const EN_LEGAL_ARTICLES: SanityPost[] = [
       '3. <strong>Transactional & Hiring Intent:</strong> actively seeking counsel (<em>"mergers and acquisitions lawyer in Dallas"</em>). Essential for practice pages and Google Maps.',
 
       '### The Power of Long-Tail Legal Searches',
-      'Specific phrases containing 3 to 5 words account for over 70% of total search volume. They feature lower competition and deliver substantially higher consultation conversion rates.',
+      'For a commercial litigation practice, compare “commercial lease dispute lawyer” with “what happens after a lease default.” One suggests a search for counsel; the other may call for an explainer. Use the <a href="/en/google-search-console-regex">query filter builder</a> to group lease-related searches, then inspect which page appears for each phrase. Use actual consultations to judge lead quality.',
 
       '<div class="p-6 my-8 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white shadow-lg"><h4 class="text-xl font-bold text-white mb-2">Want a tailored legal keyword study for your practice?</h4><p class="text-slate-300 text-sm mb-4 leading-relaxed">Auditoria SEO identifies every high-intent search opportunity in your practice area and market, prioritizing terms that generate qualified prospective clients.</p><div class="flex flex-wrap gap-3"><a href="/en" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-[#1557b0] text-white font-semibold text-sm transition-colors shadow">Explore Our SEO Plans</a><a href="https://wa.me/5519989332087?text=Hello!%20I%20would%20like%20a%20keyword%20study%20for%20my%20law%20firm." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors shadow">Chat on WhatsApp</a></div></div>',
     ],
