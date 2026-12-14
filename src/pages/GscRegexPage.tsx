@@ -37,7 +37,10 @@ const CopyableCodeBlock: React.FC<{
 }> = ({ label, code, note, lang }) => {
   const [copied, setCopied] = useState(false);
 
+  const [copyFailed, setCopyFailed] = useState(false);
+
   const handleCopy = async () => {
+    setCopyFailed(false);
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
@@ -47,7 +50,8 @@ const CopyableCodeBlock: React.FC<{
       });
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Non-blocking fallback
+      setCopied(false);
+      setCopyFailed(true);
     }
   };
 
@@ -78,6 +82,11 @@ const CopyableCodeBlock: React.FC<{
       <pre className="font-mono text-xs sm:text-sm text-emerald-400 overflow-x-auto select-all">
         <code>{code}</code>
       </pre>
+      {copyFailed && (
+        <p role="status" className="mt-2 text-sm text-white">
+          {{ pt: 'Selecione e copie a expressão acima manualmente.', en: 'Select and copy the expression above manually.', es: 'Selecciona y copia manualmente la expresión de arriba.' }[lang]}
+        </p>
+      )}
       {note && <p className="mt-2 text-xs text-slate-400 leading-relaxed">{note}</p>}
     </div>
   );

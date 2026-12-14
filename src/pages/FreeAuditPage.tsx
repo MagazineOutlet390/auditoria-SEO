@@ -367,7 +367,7 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
                       if (validationError) setValidationError(null);
                     }}
                     placeholder={data.tool.urlPlaceholder}
-                    aria-describedby="free-audit-url-hint"
+                    aria-describedby={validationError ? "free-audit-url-hint free-audit-error" : "free-audit-url-hint"}
                     aria-invalid={Boolean(validationError)}
                     className="flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8] focus:border-[#1A73E8] transition-colors disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed"
                   />
@@ -435,6 +435,7 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
 
               {(validationError || turnstileError || apiError) && (
                 <div
+                  id="free-audit-error"
                   role="alert"
                   className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 font-medium flex items-start gap-2.5"
                 >
@@ -1124,6 +1125,9 @@ export const FreeAuditPage: React.FC<FreeAuditPageProps> = ({
               </div>
             ))}
           </dl>
+          <Link to={currentRoutes.gscRegex} className="inline-block text-[#1A73E8] underline">
+            {{ pt: 'Agrupe as consultas desta página com regex no Search Console', en: 'Group this page’s Search Console queries with regex', es: 'Agrupa las consultas de esta página con regex en Search Console' }[lang]}
+          </Link>
         </section>
       </div>
     </main>
